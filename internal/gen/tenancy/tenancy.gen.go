@@ -208,6 +208,30 @@ func (e DocumentSeriesStatus) Valid() bool {
 	}
 }
 
+// Defines values for EntitlementSnapshotOrganisationStatus.
+const (
+	EntitlementSnapshotOrganisationStatusActive    EntitlementSnapshotOrganisationStatus = "active"
+	EntitlementSnapshotOrganisationStatusClosed    EntitlementSnapshotOrganisationStatus = "closed"
+	EntitlementSnapshotOrganisationStatusSuspended EntitlementSnapshotOrganisationStatus = "suspended"
+	EntitlementSnapshotOrganisationStatusTrial     EntitlementSnapshotOrganisationStatus = "trial"
+)
+
+// Valid indicates whether the value is a known member of the EntitlementSnapshotOrganisationStatus enum.
+func (e EntitlementSnapshotOrganisationStatus) Valid() bool {
+	switch e {
+	case EntitlementSnapshotOrganisationStatusActive:
+		return true
+	case EntitlementSnapshotOrganisationStatusClosed:
+		return true
+	case EntitlementSnapshotOrganisationStatusSuspended:
+		return true
+	case EntitlementSnapshotOrganisationStatusTrial:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for GrantInputDirection.
 const (
 	GrantInputDirectionInbound  GrantInputDirection = "inbound"
@@ -652,6 +676,24 @@ func (e RaiseChargeKind) Valid() bool {
 	}
 }
 
+// Defines values for StreamOwnerKind.
+const (
+	StreamOwnerKindBrand  StreamOwnerKind = "brand"
+	StreamOwnerKindOutlet StreamOwnerKind = "outlet"
+)
+
+// Valid indicates whether the value is a known member of the StreamOwnerKind enum.
+func (e StreamOwnerKind) Valid() bool {
+	switch e {
+	case StreamOwnerKindBrand:
+		return true
+	case StreamOwnerKindOutlet:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for SubscriptionState.
 const (
 	SubscriptionStateActive    SubscriptionState = "active"
@@ -859,7 +901,7 @@ type BillingConfiguration struct {
 	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
 	Id Id `json:"id"`
 
-	// PaymentTermsDays Days from the first charge to its due date (default 7).
+	// PaymentTermsDays Days from the start of a charge's period to its due date (default 7).
 	//
 	// Example: 7
 	PaymentTermsDays int `json:"payment_terms_days"`
@@ -1149,7 +1191,7 @@ type CreateBillingConfiguration struct {
 	// Example: 33
 	HostryStateCode StateCode `json:"hostry_state_code"`
 
-	// PaymentTermsDays Days from the first charge to its due date (default 7).
+	// PaymentTermsDays Days from the start of a charge's period to its due date (default 7).
 	//
 	// Example: 7
 	PaymentTermsDays int `json:"payment_terms_days"`
@@ -1501,6 +1543,52 @@ type DocumentSeriesPage struct {
 	NextCursor *string `json:"next_cursor,omitempty"`
 }
 
+// EntitlementSnapshot What an organisation is entitled to at one moment (ADR-0003 section 7, ADR-0008 S5), the shape carried by tenancy `getEntitlements` and by the `entitlements` claim of the offline pack. It never gates trading (ADR-0014 T10): an absent, stale or expired snapshot changes which optional features an app offers, never whether a sale, print or day close completes. Billing state (overdue, unpaid) is not part of it.
+type EntitlementSnapshot struct {
+	// AsOf Instant the snapshot was read from tenancy, UTC.
+	//
+	// Example: 2026-11-24T13:05:11.120Z
+	AsOf time.Time `json:"as_of"`
+
+	// EntitlementsV Version of the snapshot, per organisation, increased by every plan change and every organisation status change. A device keeps the highest version it has seen.
+	//
+	// Example: 3
+	EntitlementsV int `json:"entitlements_v"`
+
+	// Features Feature keys granted, sorted. An app ignores a key it does not know and treats a key that is not listed as not granted.
+	Features []string `json:"features"`
+
+	// Limits Quantities the plan includes, by name. Informational on a device, a limit is never enforced against a sale. Unknown names are ignored.
+	//
+	// Example: {"outlets":1}
+	Limits map[string]int `json:"limits"`
+
+	// OrganisationStatus Lifecycle status of the organisation. `suspended` takes effect on a device only when it holds no day in progress (ADR-0014 A1.2, BR-A1-71).
+	//
+	// Example: active
+	OrganisationStatus EntitlementSnapshotOrganisationStatus `json:"organisation_status"`
+
+	// PlanKey Plan key of the current subscription. Absent when the organisation has no subscription.
+	//
+	// Example: table_service
+	PlanKey *string `json:"plan_key,omitempty"`
+
+	// PlanVersion Plan version of the current subscription. Absent when there is no subscription.
+	//
+	// Example: 1
+	PlanVersion *int `json:"plan_version,omitempty"`
+
+	// ValidUntil Instant after which the snapshot is stale and the device refreshes it when online. Absent in A1 because plan entitlements carry no expiry (BR-A1-61). Stale never removes a feature or blocks trading.
+	//
+	// Example: 2026-12-31T00:00:00Z
+	ValidUntil *time.Time `json:"valid_until,omitempty"`
+}
+
+// EntitlementSnapshotOrganisationStatus Lifecycle status of the organisation. `suspended` takes effect on a device only when it holds no day in progress (ADR-0014 A1.2, BR-A1-71).
+//
+// Example: active
+type EntitlementSnapshotOrganisationStatus string
+
 // GrantInput A scope the proposer offers or asks for.
 type GrantInput struct {
 	// Direction outbound: the caller is the grantor; inbound: the counterparty grants.
@@ -1545,7 +1633,7 @@ type InvoiceReference struct {
 	Number string `json:"number"`
 }
 
-// IssueSeries Issue series codes for a device under the outlet's registration (identity is the only caller). The registration is read from the stored outlet, never from the request.
+// IssueSeries Issue series codes for a device under the outlet's registration (identity is the only caller). The registration is read from the stored outlet, never from the request. For a billing device `doc_types` holds one invoice type and `credit_note` (the pair, see `issueDocumentSeries`); `manual_book` is not a value, books are registered by the owner.
 type IssueSeries struct {
 	// DeviceId Client-generated, time-sortable UUIDv7 in lower-case canonical form (ADR-0003 policy; ULID is not accepted). The row id of an entity whose entity file declares a deterministic id (id.rule uuidv5, ADR-0014) is a UUIDv5 in the same form, so two devices that write the same natural key converge on one row.
 	//
@@ -2720,6 +2808,34 @@ type StateList struct {
 	Items []StateEntry `json:"items"`
 }
 
+// StreamOwner The owner of an outlet or brand stream (ADR-0005 A3.2 row 8).
+type StreamOwner struct {
+	// BrandId The brand of the outlet (equal to stream_id for a brand stream).
+	//
+	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
+	BrandId *Id `json:"brand_id,omitempty"`
+
+	// Kind Which stream the id names.
+	//
+	// Example: outlet
+	Kind StreamOwnerKind `json:"kind"`
+
+	// OrganisationId Client-generated, time-sortable UUIDv7 in lower-case canonical form (ADR-0003 policy; ULID is not accepted). The row id of an entity whose entity file declares a deterministic id (id.rule uuidv5, ADR-0014) is a UUIDv5 in the same form, so two devices that write the same natural key converge on one row.
+	//
+	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
+	OrganisationId Id `json:"organisation_id"`
+
+	// StreamId Client-generated, time-sortable UUIDv7 in lower-case canonical form (ADR-0003 policy; ULID is not accepted). The row id of an entity whose entity file declares a deterministic id (id.rule uuidv5, ADR-0014) is a UUIDv5 in the same form, so two devices that write the same natural key converge on one row.
+	//
+	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
+	StreamId Id `json:"stream_id"`
+}
+
+// StreamOwnerKind Which stream the id names.
+//
+// Example: outlet
+type StreamOwnerKind string
+
 // Subscription A subscription row. One is current per organisation; earlier rows are history. The ledger holds no personal data (BR-A1-27).
 type Subscription struct {
 	// Addons Add-on lines.
@@ -2895,6 +3011,11 @@ type UpdateOrganisationSettings struct {
 
 // UpdateOutlet Change an outlet.
 type UpdateOutlet struct {
+	// BrandId Accepted only when equal to the outlet's current brand; any other value is refused with 409 `outlet_brand_fixed`. An outlet stays in the brand it was created under (ADR-0014 A3.4 item 4).
+	//
+	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
+	BrandId *Id `json:"brand_id,omitempty"`
+
 	// Name Outlet name.
 	//
 	// Example: Main Restaurant
@@ -3049,13 +3170,13 @@ type ValidationFailed = Problem
 
 // CloseDeviceSeriesParams defines parameters for CloseDeviceSeries.
 type CloseDeviceSeriesParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
 // IssueDocumentSeriesParams defines parameters for IssueDocumentSeries.
 type IssueDocumentSeriesParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -3085,7 +3206,7 @@ type CreateBillingConfigurationParams struct {
 	// XVendorClientAddress Network address of the staff member's browser, passed down by the admin service. Trusted only together with the admin service token; used for the audit record alone.
 	XVendorClientAddress *VendorClientAddress `json:"X-Vendor-Client-Address,omitempty"`
 
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -3139,7 +3260,7 @@ type CreateOrganisationParams struct {
 	// XVendorClientAddress Network address of the staff member's browser, passed down by the admin service. Trusted only together with the admin service token; used for the audit record alone.
 	XVendorClientAddress *VendorClientAddress `json:"X-Vendor-Client-Address,omitempty"`
 
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -3172,7 +3293,7 @@ type RaiseChargeParams struct {
 	// XVendorClientAddress Network address of the staff member's browser, passed down by the admin service. Trusted only together with the admin service token; used for the audit record alone.
 	XVendorClientAddress *VendorClientAddress `json:"X-Vendor-Client-Address,omitempty"`
 
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -3187,7 +3308,7 @@ type CancelChargeParams struct {
 	// XVendorClientAddress Network address of the staff member's browser, passed down by the admin service. Trusted only together with the admin service token; used for the audit record alone.
 	XVendorClientAddress *VendorClientAddress `json:"X-Vendor-Client-Address,omitempty"`
 
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -3196,7 +3317,7 @@ type SetChargeInvoiceReferenceParams struct {
 	// XVendorClientAddress Network address of the staff member's browser, passed down by the admin service. Trusted only together with the admin service token; used for the audit record alone.
 	XVendorClientAddress *VendorClientAddress `json:"X-Vendor-Client-Address,omitempty"`
 
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -3217,7 +3338,7 @@ type RecordPaymentParams struct {
 	// XVendorClientAddress Network address of the staff member's browser, passed down by the admin service. Trusted only together with the admin service token; used for the audit record alone.
 	XVendorClientAddress *VendorClientAddress `json:"X-Vendor-Client-Address,omitempty"`
 
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -3226,7 +3347,7 @@ type ReversePaymentParams struct {
 	// XVendorClientAddress Network address of the staff member's browser, passed down by the admin service. Trusted only together with the admin service token; used for the audit record alone.
 	XVendorClientAddress *VendorClientAddress `json:"X-Vendor-Client-Address,omitempty"`
 
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -3235,31 +3356,31 @@ type WaiveChargeParams struct {
 	// XVendorClientAddress Network address of the staff member's browser, passed down by the admin service. Trusted only together with the admin service token; used for the audit record alone.
 	XVendorClientAddress *VendorClientAddress `json:"X-Vendor-Client-Address,omitempty"`
 
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
 // CloseOrganisationParams defines parameters for CloseOrganisation.
 type CloseOrganisationParams struct {
-	// HostryVendorApproval Signed, single-use vendor approval grant from identity (ADR-0014 A1.3, A2.6): a compact JWS, ES256, signed with identity's vendor-realm key (`kid` in the header), 5 minutes. Claims are in the schema VendorApprovalGrantClaims; the subject hash is defined there and checked by the shared vectors in common/vendor-grant.vectors.v1.json. The executing service verifies in this order: signature and kid; typ, realm and aud (the service itself); exp; kind (the one this operation executes); org (equals the path organisation, or absent); approver (equals the subject of the bearer vendor token, which holds the kind's approve permission); the subject hash, recomputed from the path and the service's own stored state, never from a value the caller sends; then jti is inserted into approval_grant_used in the action's own transaction. Refusals are 403 with code grant.required (no header), grant.invalid (signature, kid, typ, realm, aud, kind, org or approver), grant.expired (exp), grant.subject_mismatch or grant.used. The grant never reaches a browser. approval_id is a parameter of the admin facade only; an executing service takes it from the grant.
+	// HostryVendorApproval Signed, single-use vendor approval grant from identity (ADR-0014 A1.3, A2.6): a compact JWS, ES256, signed with identity's vendor-realm key (`kid` in the header), 5 minutes. Claims are in the schema VendorApprovalGrantClaims; the subject hash is defined there and checked by the shared vectors in common/vendor-grant.vectors.v1.json. The executing service verifies in this order: signature and kid; typ, realm and aud (the service itself); exp; kind (the one this operation executes); org (equals the path organisation; the literal platform for a platform-wide kind); approver (equals the subject of the bearer vendor token, which holds the kind's approve permission); the subject hash, recomputed from the path and the service's own stored state, never from a value the caller sends; then jti is inserted into approval_grant_used in the action's own transaction. Refusals are 403 with code grant.required (no header), grant.invalid (signature, kid, typ, realm, aud, kind, org or approver), grant.expired (exp), grant.subject_mismatch or grant.used. The grant never reaches a browser. approval_id is a parameter of the admin facade only; an executing service takes it from the grant.
 	HostryVendorApproval VendorApprovalGrant `json:"Hostry-Vendor-Approval"`
 
 	// XVendorClientAddress Network address of the staff member's browser, passed down by the admin service. Trusted only together with the admin service token; used for the audit record alone.
 	XVendorClientAddress *VendorClientAddress `json:"X-Vendor-Client-Address,omitempty"`
 
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
 // ReinstateOrganisationParams defines parameters for ReinstateOrganisation.
 type ReinstateOrganisationParams struct {
-	// HostryVendorApproval Signed, single-use vendor approval grant from identity (ADR-0014 A1.3, A2.6): a compact JWS, ES256, signed with identity's vendor-realm key (`kid` in the header), 5 minutes. Claims are in the schema VendorApprovalGrantClaims; the subject hash is defined there and checked by the shared vectors in common/vendor-grant.vectors.v1.json. The executing service verifies in this order: signature and kid; typ, realm and aud (the service itself); exp; kind (the one this operation executes); org (equals the path organisation, or absent); approver (equals the subject of the bearer vendor token, which holds the kind's approve permission); the subject hash, recomputed from the path and the service's own stored state, never from a value the caller sends; then jti is inserted into approval_grant_used in the action's own transaction. Refusals are 403 with code grant.required (no header), grant.invalid (signature, kid, typ, realm, aud, kind, org or approver), grant.expired (exp), grant.subject_mismatch or grant.used. The grant never reaches a browser. approval_id is a parameter of the admin facade only; an executing service takes it from the grant.
+	// HostryVendorApproval Signed, single-use vendor approval grant from identity (ADR-0014 A1.3, A2.6): a compact JWS, ES256, signed with identity's vendor-realm key (`kid` in the header), 5 minutes. Claims are in the schema VendorApprovalGrantClaims; the subject hash is defined there and checked by the shared vectors in common/vendor-grant.vectors.v1.json. The executing service verifies in this order: signature and kid; typ, realm and aud (the service itself); exp; kind (the one this operation executes); org (equals the path organisation; the literal platform for a platform-wide kind); approver (equals the subject of the bearer vendor token, which holds the kind's approve permission); the subject hash, recomputed from the path and the service's own stored state, never from a value the caller sends; then jti is inserted into approval_grant_used in the action's own transaction. Refusals are 403 with code grant.required (no header), grant.invalid (signature, kid, typ, realm, aud, kind, org or approver), grant.expired (exp), grant.subject_mismatch or grant.used. The grant never reaches a browser. approval_id is a parameter of the admin facade only; an executing service takes it from the grant.
 	HostryVendorApproval VendorApprovalGrant `json:"Hostry-Vendor-Approval"`
 
 	// XVendorClientAddress Network address of the staff member's browser, passed down by the admin service. Trusted only together with the admin service token; used for the audit record alone.
 	XVendorClientAddress *VendorClientAddress `json:"X-Vendor-Client-Address,omitempty"`
 
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -3274,7 +3395,7 @@ type StartSubscriptionParams struct {
 	// XVendorClientAddress Network address of the staff member's browser, passed down by the admin service. Trusted only together with the admin service token; used for the audit record alone.
 	XVendorClientAddress *VendorClientAddress `json:"X-Vendor-Client-Address,omitempty"`
 
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -3283,7 +3404,7 @@ type ChangeSubscriptionParams struct {
 	// XVendorClientAddress Network address of the staff member's browser, passed down by the admin service. Trusted only together with the admin service token; used for the audit record alone.
 	XVendorClientAddress *VendorClientAddress `json:"X-Vendor-Client-Address,omitempty"`
 
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -3292,19 +3413,19 @@ type CancelSubscriptionParams struct {
 	// XVendorClientAddress Network address of the staff member's browser, passed down by the admin service. Trusted only together with the admin service token; used for the audit record alone.
 	XVendorClientAddress *VendorClientAddress `json:"X-Vendor-Client-Address,omitempty"`
 
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
 // SuspendOrganisationParams defines parameters for SuspendOrganisation.
 type SuspendOrganisationParams struct {
-	// HostryVendorApproval Signed, single-use vendor approval grant from identity (ADR-0014 A1.3, A2.6): a compact JWS, ES256, signed with identity's vendor-realm key (`kid` in the header), 5 minutes. Claims are in the schema VendorApprovalGrantClaims; the subject hash is defined there and checked by the shared vectors in common/vendor-grant.vectors.v1.json. The executing service verifies in this order: signature and kid; typ, realm and aud (the service itself); exp; kind (the one this operation executes); org (equals the path organisation, or absent); approver (equals the subject of the bearer vendor token, which holds the kind's approve permission); the subject hash, recomputed from the path and the service's own stored state, never from a value the caller sends; then jti is inserted into approval_grant_used in the action's own transaction. Refusals are 403 with code grant.required (no header), grant.invalid (signature, kid, typ, realm, aud, kind, org or approver), grant.expired (exp), grant.subject_mismatch or grant.used. The grant never reaches a browser. approval_id is a parameter of the admin facade only; an executing service takes it from the grant.
+	// HostryVendorApproval Signed, single-use vendor approval grant from identity (ADR-0014 A1.3, A2.6): a compact JWS, ES256, signed with identity's vendor-realm key (`kid` in the header), 5 minutes. Claims are in the schema VendorApprovalGrantClaims; the subject hash is defined there and checked by the shared vectors in common/vendor-grant.vectors.v1.json. The executing service verifies in this order: signature and kid; typ, realm and aud (the service itself); exp; kind (the one this operation executes); org (equals the path organisation; the literal platform for a platform-wide kind); approver (equals the subject of the bearer vendor token, which holds the kind's approve permission); the subject hash, recomputed from the path and the service's own stored state, never from a value the caller sends; then jti is inserted into approval_grant_used in the action's own transaction. Refusals are 403 with code grant.required (no header), grant.invalid (signature, kid, typ, realm, aud, kind, org or approver), grant.expired (exp), grant.subject_mismatch or grant.used. The grant never reaches a browser. approval_id is a parameter of the admin facade only; an executing service takes it from the grant.
 	HostryVendorApproval VendorApprovalGrant `json:"Hostry-Vendor-Approval"`
 
 	// XVendorClientAddress Network address of the staff member's browser, passed down by the admin service. Trusted only together with the admin service token; used for the audit record alone.
 	XVendorClientAddress *VendorClientAddress `json:"X-Vendor-Client-Address,omitempty"`
 
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -3313,7 +3434,7 @@ type RejectTaxRegistrationParams struct {
 	// XVendorClientAddress Network address of the staff member's browser, passed down by the admin service. Trusted only together with the admin service token; used for the audit record alone.
 	XVendorClientAddress *VendorClientAddress `json:"X-Vendor-Client-Address,omitempty"`
 
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -3322,7 +3443,7 @@ type VerifyTaxRegistrationParams struct {
 	// XVendorClientAddress Network address of the staff member's browser, passed down by the admin service. Trusted only together with the admin service token; used for the audit record alone.
 	XVendorClientAddress *VendorClientAddress `json:"X-Vendor-Client-Address,omitempty"`
 
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -3343,7 +3464,7 @@ type CreatePlanParams struct {
 	// XVendorClientAddress Network address of the staff member's browser, passed down by the admin service. Trusted only together with the admin service token; used for the audit record alone.
 	XVendorClientAddress *VendorClientAddress `json:"X-Vendor-Client-Address,omitempty"`
 
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -3358,7 +3479,7 @@ type CreatePlanVersionParams struct {
 	// XVendorClientAddress Network address of the staff member's browser, passed down by the admin service. Trusted only together with the admin service token; used for the audit record alone.
 	XVendorClientAddress *VendorClientAddress `json:"X-Vendor-Client-Address,omitempty"`
 
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -3367,7 +3488,7 @@ type ActivatePlanVersionParams struct {
 	// XVendorClientAddress Network address of the staff member's browser, passed down by the admin service. Trusted only together with the admin service token; used for the audit record alone.
 	XVendorClientAddress *VendorClientAddress `json:"X-Vendor-Client-Address,omitempty"`
 
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -3376,7 +3497,7 @@ type RetirePlanVersionParams struct {
 	// XVendorClientAddress Network address of the staff member's browser, passed down by the admin service. Trusted only together with the admin service token; used for the audit record alone.
 	XVendorClientAddress *VendorClientAddress `json:"X-Vendor-Client-Address,omitempty"`
 
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -3391,7 +3512,7 @@ type ListBrandsParams struct {
 
 // CreateBrandParams defines parameters for CreateBrand.
 type CreateBrandParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -3415,13 +3536,13 @@ type ListDocumentSeriesParamsStatus string
 
 // CloseDocumentSeriesUnreconciledParams defines parameters for CloseDocumentSeriesUnreconciled.
 type CloseDocumentSeriesUnreconciledParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
 // AcceptLinkParams defines parameters for AcceptLink.
 type AcceptLinkParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -3439,7 +3560,7 @@ type ListLinksParams struct {
 
 // ProposeLinkParams defines parameters for ProposeLink.
 type ProposeLinkParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -3454,61 +3575,61 @@ type ListLinkActivityParams struct {
 
 // ProposeLinkAmendmentParams defines parameters for ProposeLinkAmendment.
 type ProposeLinkAmendmentParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
 // DecideLinkAmendmentParams defines parameters for DecideLinkAmendment.
 type DecideLinkAmendmentParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
 // ConfirmLinkParams defines parameters for ConfirmLink.
 type ConfirmLinkParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
 // DeclineLinkParams defines parameters for DeclineLink.
 type DeclineLinkParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
 // RemoveLinkGrantParams defines parameters for RemoveLinkGrant.
 type RemoveLinkGrantParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
 // ReissueLinkInvitationParams defines parameters for ReissueLinkInvitation.
 type ReissueLinkInvitationParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
 // ReacceptLinkParams defines parameters for ReacceptLink.
 type ReacceptLinkParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
 // RevokeLinkParams defines parameters for RevokeLink.
 type RevokeLinkParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
 // ResumeLinkParams defines parameters for ResumeLink.
 type ResumeLinkParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
 // SuspendLinkParams defines parameters for SuspendLink.
 type SuspendLinkParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -3523,19 +3644,19 @@ type ListManualBookSeriesParams struct {
 
 // RegisterManualBookSeriesParams defines parameters for RegisterManualBookSeries.
 type RegisterManualBookSeriesParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
 // UpdateOrganisationSettingsParams defines parameters for UpdateOrganisationSettings.
 type UpdateOrganisationSettingsParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
 // UpdateCurrentOrganisationParams defines parameters for UpdateCurrentOrganisation.
 type UpdateCurrentOrganisationParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -3553,19 +3674,19 @@ type ListOutletsParams struct {
 
 // CreateOutletParams defines parameters for CreateOutlet.
 type CreateOutletParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
 // UpdateOutletParams defines parameters for UpdateOutlet.
 type UpdateOutletParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
 // ChangeOutletTaxRegistrationParams defines parameters for ChangeOutletTaxRegistration.
 type ChangeOutletTaxRegistrationParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -3580,19 +3701,19 @@ type ListTaxRegistrationsParams struct {
 
 // CreateTaxRegistrationParams defines parameters for CreateTaxRegistration.
 type CreateTaxRegistrationParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
 // UpdateTaxRegistrationParams defines parameters for UpdateTaxRegistration.
 type UpdateTaxRegistrationParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
 // CloseTaxRegistrationParams defines parameters for CloseTaxRegistration.
 type CloseTaxRegistrationParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -3787,6 +3908,13 @@ func WithRequestEditorFn(fn RequestEditorFn) ClientOption {
 // The interface specification for the client above.
 type ClientInterface interface {
 
+	// ListDeviceSeries Every series ever issued to a device
+	//
+	// Sync gateway directory question (ADR-0005 A3.2 row 8). By device, not by code: a code is unique per tax registration and an organisation may hold several. Series id, code, document type, state and registration of every series ever issued to the device, closed ones included. The service token names the tenant. The gateway caches it for 60 seconds and drops it on tenancy.series.issued and tenancy.series.closed.
+	//
+	// Corresponds with GET /internal/v1/devices/{device_id}/series (the `ListDeviceSeries` operationId).
+	ListDeviceSeries(ctx context.Context, deviceId Id, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// CloseDeviceSeriesWithBody Close a device's series
 	//
 	// Takes any type of body and a specified content type.
@@ -3803,7 +3931,7 @@ type ClientInterface interface {
 
 	// IssueDocumentSeriesWithBody Issue series codes for a device
 	//
-	// The service token names the tenant it acts for; it must equal the outlet's tenant. Identity is the only caller, at device activation or when billing is granted.
+	// The service token names the tenant it acts for; it must equal the outlet's tenant. Identity is the only caller, at device activation or when billing is granted. **A billing device (pos, waiter) gets a pair in one transaction: a numbered invoice series (`tax_invoice`, or `bill_of_supply` or `plain_bill` by the registration kind) AND a `credit_note` series under the same registration and in the same state (soak finding F5).** A request with an invoice type and no `credit_note` is 422 `series.credit_note_required` and issues nothing; a `credit_note` alone is accepted (a device that already holds its invoice series). Both rows carry one `issued_at`; `tenancy.series.issued` is published once per series. Codes are issued once per device and registration, so a repeat returns the same pair. **`manual_book` is never issued here:** a paper book belongs to the registration and its outlets, not to a device (`registerManualBookSeries`); every billing device of a listed outlet receives the active books entry-only in its pack, and the sync gateway reads them from `listOutletManualBookSeries` (sync/protocol-v1.md, Manual-book entries).
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -3812,17 +3940,38 @@ type ClientInterface interface {
 
 	// IssueDocumentSeries Issue series codes for a device
 	//
-	// The service token names the tenant it acts for; it must equal the outlet's tenant. Identity is the only caller, at device activation or when billing is granted.
+	// The service token names the tenant it acts for; it must equal the outlet's tenant. Identity is the only caller, at device activation or when billing is granted. **A billing device (pos, waiter) gets a pair in one transaction: a numbered invoice series (`tax_invoice`, or `bill_of_supply` or `plain_bill` by the registration kind) AND a `credit_note` series under the same registration and in the same state (soak finding F5).** A request with an invoice type and no `credit_note` is 422 `series.credit_note_required` and issues nothing; a `credit_note` alone is accepted (a device that already holds its invoice series). Both rows carry one `issued_at`; `tenancy.series.issued` is published once per series. Codes are issued once per device and registration, so a repeat returns the same pair. **`manual_book` is never issued here:** a paper book belongs to the registration and its outlets, not to a device (`registerManualBookSeries`); every billing device of a listed outlet receives the active books entry-only in its pack, and the sync gateway reads them from `listOutletManualBookSeries` (sync/protocol-v1.md, Manual-book entries).
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /internal/v1/document-series-issuances (the `IssueDocumentSeries` operationId).
 	IssueDocumentSeries(ctx context.Context, params *IssueDocumentSeriesParams, body IssueDocumentSeriesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetEntitlements The caller organisation's current entitlement snapshot
+	//
+	// Directory question of identity (offline pack, ADR-0014 T10). The service token names the tenant; there is no organisation id in the path. Plan features and included quantities of the current subscription plus the organisation status. Billing state (overdue, unpaid charges) never appears and never changes the answer (ADR-0008 S5, BR-A1-60): an organisation with every charge overdue gets the same snapshot. An organisation with no subscription gets an empty `features` list, not an error. Identity refreshes on `tenancy.subscription.changed` and `tenancy.organisation.status_changed`.
+	//
+	// Corresponds with GET /internal/v1/entitlements (the `GetEntitlements` operationId).
+	GetEntitlements(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetLinkDecision Link decision for go-auth
 	//
 	// Corresponds with GET /internal/v1/link-decisions (the `GetLinkDecision` operationId).
 	GetLinkDecision(ctx context.Context, params *GetLinkDecisionParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListOutletManualBookSeries Registered paper bill books of an outlet
+	//
+	// Directory question of the sync gateway and of identity (offline pack). The books of the outlet's tax registration that list the outlet, active and closed, with their codes. The sync gateway carries each as an entry-only `manual_book` series in its register, so a typed paper-book number of that code is accepted and not held as `foreign_series` (sync/protocol-v1.md, Manual-book entries). Cached 60 seconds and dropped on `tenancy.manual_book.registered`. The service token names the tenant; 404 when the outlet is not the tenant's.
+	//
+	// Corresponds with GET /internal/v1/outlets/{outlet_id}/manual-book-series (the `ListOutletManualBookSeries` operationId).
+	ListOutletManualBookSeries(ctx context.Context, outletId Id, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetStreamOwner Which organisation owns an outlet or brand stream
+	//
+	// Sync gateway directory question (ADR-0005 A3.2 row 8): whether an outlet or brand id belongs to the token's tenant. 404 when it does not exist or belongs to another tenant. Found answers are cached without expiry. Also the outlet read of identity at device activation (ADR-0014 A3.4 item 1): for an outlet the answer carries its `brand_id`, which identity stores on the device row and signs into the credential. An outlet never changes brand, so the answer never changes.
+	//
+	// Corresponds with GET /internal/v1/stream-owners/{stream_id} (the `GetStreamOwner` operationId).
+	GetStreamOwner(ctx context.Context, streamId Id, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListBillingConfigurations List Hostry GST configuration versions
 	//
@@ -3892,7 +4041,7 @@ type ClientInterface interface {
 
 	// RaiseChargeWithBody Raise a charge
 	//
-	// A second charge for a period that already has an open or paid charge is refused 409 duplicate_period unless it is an extra charge with a reason (BR-A1-31). GST is taken from the billing configuration at this moment and stored.
+	// A second charge for a period that already has an open or paid charge is refused 409 duplicate_period unless it is an extra charge with a reason (BR-A1-31). GST is taken from the billing configuration at this moment and stored. The due date is the period start plus payment_terms_days of the billing configuration in effect at the period start (provisional; the plan-seeded examples and the charge-overdue world follow this rule).
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -3901,7 +4050,7 @@ type ClientInterface interface {
 
 	// RaiseCharge Raise a charge
 	//
-	// A second charge for a period that already has an open or paid charge is refused 409 duplicate_period unless it is an extra charge with a reason (BR-A1-31). GST is taken from the billing configuration at this moment and stored.
+	// A second charge for a period that already has an open or paid charge is refused 409 duplicate_period unless it is an extra charge with a reason (BR-A1-31). GST is taken from the billing configuration at this moment and stored. The due date is the period start plus payment_terms_days of the billing configuration in effect at the period start (provisional; the plan-seeded examples and the charge-overdue world follow this rule).
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -4394,7 +4543,7 @@ type ClientInterface interface {
 
 	// RegisterManualBookSeriesWithBody Register a paper bill book as an entry-only series
 	//
-	// strong_only (owner). The series is issued, so the foreign-series rule of ADR-0003 A1.5 holds unchanged; billing devices of the named outlets receive it entry-only in the offline pack. The code must be unique per GSTIN against device series codes; the control stays off until a book is registered. x-provisional pending the CA answer on a parallel series (P2B-6).
+	// strong_only (owner). The series is issued, so the foreign-series rule of ADR-0003 A1.5 holds unchanged for any other code; billing devices of the named outlets receive the book entry-only in the offline pack (`manual_books`), and the sync gateway's register knows it through `listOutletManualBookSeries` and `tenancy.manual_book.registered`, so a typed paper-book number of this code is a known entry, not a `foreign_series` hold (sync/protocol-v1.md, Manual-book entries). The code must be unique per GSTIN against device series codes; the control stays off until a book is registered. x-provisional pending the CA answer on a parallel series (P2B-6).
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4403,7 +4552,7 @@ type ClientInterface interface {
 
 	// RegisterManualBookSeries Register a paper bill book as an entry-only series
 	//
-	// strong_only (owner). The series is issued, so the foreign-series rule of ADR-0003 A1.5 holds unchanged; billing devices of the named outlets receive it entry-only in the offline pack. The code must be unique per GSTIN against device series codes; the control stays off until a book is registered. x-provisional pending the CA answer on a parallel series (P2B-6).
+	// strong_only (owner). The series is issued, so the foreign-series rule of ADR-0003 A1.5 holds unchanged for any other code; billing devices of the named outlets receive the book entry-only in the offline pack (`manual_books`), and the sync gateway's register knows it through `listOutletManualBookSeries` and `tenancy.manual_book.registered`, so a typed paper-book number of this code is a known entry, not a `foreign_series` hold (sync/protocol-v1.md, Manual-book entries). The code must be unique per GSTIN against device series codes; the control stays off until a book is registered. x-provisional pending the CA answer on a parallel series (P2B-6).
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -4474,12 +4623,16 @@ type ClientInterface interface {
 
 	// UpdateOutletWithBody Change an outlet
 	//
+	// An outlet never changes brand (ADR-0014 A3.4 item 4): a `brand_id` other than the current one is refused with 409 `outlet_brand_fixed`. Moving an outlet between brands needs its own ruling.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PATCH /v1/outlets/{outlet_id} (the `UpdateOutlet` operationId).
 	UpdateOutletWithBody(ctx context.Context, outletId Id, params *UpdateOutletParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateOutlet Change an outlet
+	//
+	// An outlet never changes brand (ADR-0014 A3.4 item 4): a `brand_id` other than the current one is refused with 409 `outlet_brand_fixed`. Moving an outlet between brands needs its own ruling.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -4577,6 +4730,23 @@ type ClientInterface interface {
 	CloseTaxRegistration(ctx context.Context, registrationId Id, params *CloseTaxRegistrationParams, body CloseTaxRegistrationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 }
 
+// ListDeviceSeries Every series ever issued to a device
+//
+// Sync gateway directory question (ADR-0005 A3.2 row 8). By device, not by code: a code is unique per tax registration and an organisation may hold several. Series id, code, document type, state and registration of every series ever issued to the device, closed ones included. The service token names the tenant. The gateway caches it for 60 seconds and drops it on tenancy.series.issued and tenancy.series.closed.
+//
+// Corresponds with GET /internal/v1/devices/{device_id}/series (the `ListDeviceSeries` operationId).
+func (c *Client) ListDeviceSeries(ctx context.Context, deviceId Id, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListDeviceSeriesRequest(c.Server, deviceId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // CloseDeviceSeriesWithBody Close a device's series
 //
 // Takes any type of body and a specified content type.
@@ -4613,7 +4783,7 @@ func (c *Client) CloseDeviceSeries(ctx context.Context, deviceId Id, params *Clo
 
 // IssueDocumentSeriesWithBody Issue series codes for a device
 //
-// The service token names the tenant it acts for; it must equal the outlet's tenant. Identity is the only caller, at device activation or when billing is granted.
+// The service token names the tenant it acts for; it must equal the outlet's tenant. Identity is the only caller, at device activation or when billing is granted. **A billing device (pos, waiter) gets a pair in one transaction: a numbered invoice series (`tax_invoice`, or `bill_of_supply` or `plain_bill` by the registration kind) AND a `credit_note` series under the same registration and in the same state (soak finding F5).** A request with an invoice type and no `credit_note` is 422 `series.credit_note_required` and issues nothing; a `credit_note` alone is accepted (a device that already holds its invoice series). Both rows carry one `issued_at`; `tenancy.series.issued` is published once per series. Codes are issued once per device and registration, so a repeat returns the same pair. **`manual_book` is never issued here:** a paper book belongs to the registration and its outlets, not to a device (`registerManualBookSeries`); every billing device of a listed outlet receives the active books entry-only in its pack, and the sync gateway reads them from `listOutletManualBookSeries` (sync/protocol-v1.md, Manual-book entries).
 //
 // Takes any type of body and a specified content type.
 //
@@ -4632,7 +4802,7 @@ func (c *Client) IssueDocumentSeriesWithBody(ctx context.Context, params *IssueD
 
 // IssueDocumentSeries Issue series codes for a device
 //
-// The service token names the tenant it acts for; it must equal the outlet's tenant. Identity is the only caller, at device activation or when billing is granted.
+// The service token names the tenant it acts for; it must equal the outlet's tenant. Identity is the only caller, at device activation or when billing is granted. **A billing device (pos, waiter) gets a pair in one transaction: a numbered invoice series (`tax_invoice`, or `bill_of_supply` or `plain_bill` by the registration kind) AND a `credit_note` series under the same registration and in the same state (soak finding F5).** A request with an invoice type and no `credit_note` is 422 `series.credit_note_required` and issues nothing; a `credit_note` alone is accepted (a device that already holds its invoice series). Both rows carry one `issued_at`; `tenancy.series.issued` is published once per series. Codes are issued once per device and registration, so a repeat returns the same pair. **`manual_book` is never issued here:** a paper book belongs to the registration and its outlets, not to a device (`registerManualBookSeries`); every billing device of a listed outlet receives the active books entry-only in its pack, and the sync gateway reads them from `listOutletManualBookSeries` (sync/protocol-v1.md, Manual-book entries).
 //
 // Takes a body of the `application/json` content type.
 //
@@ -4649,11 +4819,62 @@ func (c *Client) IssueDocumentSeries(ctx context.Context, params *IssueDocumentS
 	return c.Client.Do(req)
 }
 
+// GetEntitlements The caller organisation's current entitlement snapshot
+//
+// Directory question of identity (offline pack, ADR-0014 T10). The service token names the tenant; there is no organisation id in the path. Plan features and included quantities of the current subscription plus the organisation status. Billing state (overdue, unpaid charges) never appears and never changes the answer (ADR-0008 S5, BR-A1-60): an organisation with every charge overdue gets the same snapshot. An organisation with no subscription gets an empty `features` list, not an error. Identity refreshes on `tenancy.subscription.changed` and `tenancy.organisation.status_changed`.
+//
+// Corresponds with GET /internal/v1/entitlements (the `GetEntitlements` operationId).
+func (c *Client) GetEntitlements(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetEntitlementsRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetLinkDecision Link decision for go-auth
 //
 // Corresponds with GET /internal/v1/link-decisions (the `GetLinkDecision` operationId).
 func (c *Client) GetLinkDecision(ctx context.Context, params *GetLinkDecisionParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetLinkDecisionRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListOutletManualBookSeries Registered paper bill books of an outlet
+//
+// Directory question of the sync gateway and of identity (offline pack). The books of the outlet's tax registration that list the outlet, active and closed, with their codes. The sync gateway carries each as an entry-only `manual_book` series in its register, so a typed paper-book number of that code is accepted and not held as `foreign_series` (sync/protocol-v1.md, Manual-book entries). Cached 60 seconds and dropped on `tenancy.manual_book.registered`. The service token names the tenant; 404 when the outlet is not the tenant's.
+//
+// Corresponds with GET /internal/v1/outlets/{outlet_id}/manual-book-series (the `ListOutletManualBookSeries` operationId).
+func (c *Client) ListOutletManualBookSeries(ctx context.Context, outletId Id, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListOutletManualBookSeriesRequest(c.Server, outletId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetStreamOwner Which organisation owns an outlet or brand stream
+//
+// Sync gateway directory question (ADR-0005 A3.2 row 8): whether an outlet or brand id belongs to the token's tenant. 404 when it does not exist or belongs to another tenant. Found answers are cached without expiry. Also the outlet read of identity at device activation (ADR-0014 A3.4 item 1): for an outlet the answer carries its `brand_id`, which identity stores on the device row and signs into the credential. An outlet never changes brand, so the answer never changes.
+//
+// Corresponds with GET /internal/v1/stream-owners/{stream_id} (the `GetStreamOwner` operationId).
+func (c *Client) GetStreamOwner(ctx context.Context, streamId Id, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetStreamOwnerRequest(c.Server, streamId)
 	if err != nil {
 		return nil, err
 	}
@@ -4832,7 +5053,7 @@ func (c *Client) ListCharges(ctx context.Context, organisationId Id, params *Lis
 
 // RaiseChargeWithBody Raise a charge
 //
-// A second charge for a period that already has an open or paid charge is refused 409 duplicate_period unless it is an extra charge with a reason (BR-A1-31). GST is taken from the billing configuration at this moment and stored.
+// A second charge for a period that already has an open or paid charge is refused 409 duplicate_period unless it is an extra charge with a reason (BR-A1-31). GST is taken from the billing configuration at this moment and stored. The due date is the period start plus payment_terms_days of the billing configuration in effect at the period start (provisional; the plan-seeded examples and the charge-overdue world follow this rule).
 //
 // Takes any type of body and a specified content type.
 //
@@ -4851,7 +5072,7 @@ func (c *Client) RaiseChargeWithBody(ctx context.Context, organisationId Id, par
 
 // RaiseCharge Raise a charge
 //
-// A second charge for a period that already has an open or paid charge is refused 409 duplicate_period unless it is an extra charge with a reason (BR-A1-31). GST is taken from the billing configuration at this moment and stored.
+// A second charge for a period that already has an open or paid charge is refused 409 duplicate_period unless it is an extra charge with a reason (BR-A1-31). GST is taken from the billing configuration at this moment and stored. The due date is the period start plus payment_terms_days of the billing configuration in effect at the period start (provisional; the plan-seeded examples and the charge-overdue world follow this rule).
 //
 // Takes a body of the `application/json` content type.
 //
@@ -6034,7 +6255,7 @@ func (c *Client) ListManualBookSeries(ctx context.Context, params *ListManualBoo
 
 // RegisterManualBookSeriesWithBody Register a paper bill book as an entry-only series
 //
-// strong_only (owner). The series is issued, so the foreign-series rule of ADR-0003 A1.5 holds unchanged; billing devices of the named outlets receive it entry-only in the offline pack. The code must be unique per GSTIN against device series codes; the control stays off until a book is registered. x-provisional pending the CA answer on a parallel series (P2B-6).
+// strong_only (owner). The series is issued, so the foreign-series rule of ADR-0003 A1.5 holds unchanged for any other code; billing devices of the named outlets receive the book entry-only in the offline pack (`manual_books`), and the sync gateway's register knows it through `listOutletManualBookSeries` and `tenancy.manual_book.registered`, so a typed paper-book number of this code is a known entry, not a `foreign_series` hold (sync/protocol-v1.md, Manual-book entries). The code must be unique per GSTIN against device series codes; the control stays off until a book is registered. x-provisional pending the CA answer on a parallel series (P2B-6).
 //
 // Takes any type of body and a specified content type.
 //
@@ -6053,7 +6274,7 @@ func (c *Client) RegisterManualBookSeriesWithBody(ctx context.Context, params *R
 
 // RegisterManualBookSeries Register a paper bill book as an entry-only series
 //
-// strong_only (owner). The series is issued, so the foreign-series rule of ADR-0003 A1.5 holds unchanged; billing devices of the named outlets receive it entry-only in the offline pack. The code must be unique per GSTIN against device series codes; the control stays off until a book is registered. x-provisional pending the CA answer on a parallel series (P2B-6).
+// strong_only (owner). The series is issued, so the foreign-series rule of ADR-0003 A1.5 holds unchanged for any other code; billing devices of the named outlets receive the book entry-only in the offline pack (`manual_books`), and the sync gateway's register knows it through `listOutletManualBookSeries` and `tenancy.manual_book.registered`, so a typed paper-book number of this code is a known entry, not a `foreign_series` hold (sync/protocol-v1.md, Manual-book entries). The code must be unique per GSTIN against device series codes; the control stays off until a book is registered. x-provisional pending the CA answer on a parallel series (P2B-6).
 //
 // Takes a body of the `application/json` content type.
 //
@@ -6234,6 +6455,8 @@ func (c *Client) GetOutlet(ctx context.Context, outletId Id, reqEditors ...Reque
 
 // UpdateOutletWithBody Change an outlet
 //
+// An outlet never changes brand (ADR-0014 A3.4 item 4): a `brand_id` other than the current one is refused with 409 `outlet_brand_fixed`. Moving an outlet between brands needs its own ruling.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PATCH /v1/outlets/{outlet_id} (the `UpdateOutlet` operationId).
@@ -6250,6 +6473,8 @@ func (c *Client) UpdateOutletWithBody(ctx context.Context, outletId Id, params *
 }
 
 // UpdateOutlet Change an outlet
+//
+// An outlet never changes brand (ADR-0014 A3.4 item 4): a `brand_id` other than the current one is refused with 409 `outlet_brand_fixed`. Moving an outlet between brands needs its own ruling.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -6476,6 +6701,40 @@ func (c *Client) CloseTaxRegistration(ctx context.Context, registrationId Id, pa
 	return c.Client.Do(req)
 }
 
+// NewListDeviceSeriesRequest constructs an http.Request for the ListDeviceSeries method
+func NewListDeviceSeriesRequest(server string, deviceId Id) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "device_id", deviceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/internal/v1/devices/" + pathParam0 + "/series"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewCloseDeviceSeriesRequest calls the generic CloseDeviceSeries builder with application/json body
 func NewCloseDeviceSeriesRequest(server string, deviceId Id, params *CloseDeviceSeriesParams, body CloseDeviceSeriesJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -6589,6 +6848,33 @@ func NewIssueDocumentSeriesRequestWithBody(server string, params *IssueDocumentS
 	return req, nil
 }
 
+// NewGetEntitlementsRequest constructs an http.Request for the GetEntitlements method
+func NewGetEntitlementsRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/internal/v1/entitlements"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetLinkDecisionRequest constructs an http.Request for the GetLinkDecision method
 func NewGetLinkDecisionRequest(server string, params *GetLinkDecisionParams) (*http.Request, error) {
 	var err error
@@ -6637,6 +6923,74 @@ func NewGetLinkDecisionRequest(server string, params *GetLinkDecisionParams) (*h
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
 		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListOutletManualBookSeriesRequest constructs an http.Request for the ListOutletManualBookSeries method
+func NewListOutletManualBookSeriesRequest(server string, outletId Id) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "outlet_id", outletId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/internal/v1/outlets/" + pathParam0 + "/manual-book-series"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetStreamOwnerRequest constructs an http.Request for the GetStreamOwner method
+func NewGetStreamOwnerRequest(server string, streamId Id) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "stream_id", streamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/internal/v1/stream-owners/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -11054,6 +11408,15 @@ func WithBaseURL(baseURL string) ClientOption {
 // ClientWithResponsesInterface is the interface specification for the client with responses above.
 type ClientWithResponsesInterface interface {
 
+	// ListDeviceSeriesWithResponse Every series ever issued to a device
+	//
+	// Sync gateway directory question (ADR-0005 A3.2 row 8). By device, not by code: a code is unique per tax registration and an organisation may hold several. Series id, code, document type, state and registration of every series ever issued to the device, closed ones included. The service token names the tenant. The gateway caches it for 60 seconds and drops it on tenancy.series.issued and tenancy.series.closed.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /internal/v1/devices/{device_id}/series (the `ListDeviceSeries` operationId).
+	ListDeviceSeriesWithResponse(ctx context.Context, deviceId Id, reqEditors ...RequestEditorFn) (*ListDeviceSeriesResponse, error)
+
 	// CloseDeviceSeriesWithBodyWithResponse Close a device's series
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -11070,7 +11433,7 @@ type ClientWithResponsesInterface interface {
 
 	// IssueDocumentSeriesWithBodyWithResponse Issue series codes for a device
 	//
-	// The service token names the tenant it acts for; it must equal the outlet's tenant. Identity is the only caller, at device activation or when billing is granted.
+	// The service token names the tenant it acts for; it must equal the outlet's tenant. Identity is the only caller, at device activation or when billing is granted. **A billing device (pos, waiter) gets a pair in one transaction: a numbered invoice series (`tax_invoice`, or `bill_of_supply` or `plain_bill` by the registration kind) AND a `credit_note` series under the same registration and in the same state (soak finding F5).** A request with an invoice type and no `credit_note` is 422 `series.credit_note_required` and issues nothing; a `credit_note` alone is accepted (a device that already holds its invoice series). Both rows carry one `issued_at`; `tenancy.series.issued` is published once per series. Codes are issued once per device and registration, so a repeat returns the same pair. **`manual_book` is never issued here:** a paper book belongs to the registration and its outlets, not to a device (`registerManualBookSeries`); every billing device of a listed outlet receives the active books entry-only in its pack, and the sync gateway reads them from `listOutletManualBookSeries` (sync/protocol-v1.md, Manual-book entries).
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -11079,12 +11442,21 @@ type ClientWithResponsesInterface interface {
 
 	// IssueDocumentSeriesWithResponse Issue series codes for a device
 	//
-	// The service token names the tenant it acts for; it must equal the outlet's tenant. Identity is the only caller, at device activation or when billing is granted.
+	// The service token names the tenant it acts for; it must equal the outlet's tenant. Identity is the only caller, at device activation or when billing is granted. **A billing device (pos, waiter) gets a pair in one transaction: a numbered invoice series (`tax_invoice`, or `bill_of_supply` or `plain_bill` by the registration kind) AND a `credit_note` series under the same registration and in the same state (soak finding F5).** A request with an invoice type and no `credit_note` is 422 `series.credit_note_required` and issues nothing; a `credit_note` alone is accepted (a device that already holds its invoice series). Both rows carry one `issued_at`; `tenancy.series.issued` is published once per series. Codes are issued once per device and registration, so a repeat returns the same pair. **`manual_book` is never issued here:** a paper book belongs to the registration and its outlets, not to a device (`registerManualBookSeries`); every billing device of a listed outlet receives the active books entry-only in its pack, and the sync gateway reads them from `listOutletManualBookSeries` (sync/protocol-v1.md, Manual-book entries).
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /internal/v1/document-series-issuances (the `IssueDocumentSeries` operationId).
 	IssueDocumentSeriesWithResponse(ctx context.Context, params *IssueDocumentSeriesParams, body IssueDocumentSeriesJSONRequestBody, reqEditors ...RequestEditorFn) (*IssueDocumentSeriesResponse, error)
+
+	// GetEntitlementsWithResponse The caller organisation's current entitlement snapshot
+	//
+	// Directory question of identity (offline pack, ADR-0014 T10). The service token names the tenant; there is no organisation id in the path. Plan features and included quantities of the current subscription plus the organisation status. Billing state (overdue, unpaid charges) never appears and never changes the answer (ADR-0008 S5, BR-A1-60): an organisation with every charge overdue gets the same snapshot. An organisation with no subscription gets an empty `features` list, not an error. Identity refreshes on `tenancy.subscription.changed` and `tenancy.organisation.status_changed`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /internal/v1/entitlements (the `GetEntitlements` operationId).
+	GetEntitlementsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetEntitlementsResponse, error)
 
 	// GetLinkDecisionWithResponse Link decision for go-auth
 	//
@@ -11092,6 +11464,24 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /internal/v1/link-decisions (the `GetLinkDecision` operationId).
 	GetLinkDecisionWithResponse(ctx context.Context, params *GetLinkDecisionParams, reqEditors ...RequestEditorFn) (*GetLinkDecisionResponse, error)
+
+	// ListOutletManualBookSeriesWithResponse Registered paper bill books of an outlet
+	//
+	// Directory question of the sync gateway and of identity (offline pack). The books of the outlet's tax registration that list the outlet, active and closed, with their codes. The sync gateway carries each as an entry-only `manual_book` series in its register, so a typed paper-book number of that code is accepted and not held as `foreign_series` (sync/protocol-v1.md, Manual-book entries). Cached 60 seconds and dropped on `tenancy.manual_book.registered`. The service token names the tenant; 404 when the outlet is not the tenant's.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /internal/v1/outlets/{outlet_id}/manual-book-series (the `ListOutletManualBookSeries` operationId).
+	ListOutletManualBookSeriesWithResponse(ctx context.Context, outletId Id, reqEditors ...RequestEditorFn) (*ListOutletManualBookSeriesResponse, error)
+
+	// GetStreamOwnerWithResponse Which organisation owns an outlet or brand stream
+	//
+	// Sync gateway directory question (ADR-0005 A3.2 row 8): whether an outlet or brand id belongs to the token's tenant. 404 when it does not exist or belongs to another tenant. Found answers are cached without expiry. Also the outlet read of identity at device activation (ADR-0014 A3.4 item 1): for an outlet the answer carries its `brand_id`, which identity stores on the device row and signs into the credential. An outlet never changes brand, so the answer never changes.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /internal/v1/stream-owners/{stream_id} (the `GetStreamOwner` operationId).
+	GetStreamOwnerWithResponse(ctx context.Context, streamId Id, reqEditors ...RequestEditorFn) (*GetStreamOwnerResponse, error)
 
 	// ListBillingConfigurationsWithResponse List Hostry GST configuration versions
 	//
@@ -11173,7 +11563,7 @@ type ClientWithResponsesInterface interface {
 
 	// RaiseChargeWithBodyWithResponse Raise a charge
 	//
-	// A second charge for a period that already has an open or paid charge is refused 409 duplicate_period unless it is an extra charge with a reason (BR-A1-31). GST is taken from the billing configuration at this moment and stored.
+	// A second charge for a period that already has an open or paid charge is refused 409 duplicate_period unless it is an extra charge with a reason (BR-A1-31). GST is taken from the billing configuration at this moment and stored. The due date is the period start plus payment_terms_days of the billing configuration in effect at the period start (provisional; the plan-seeded examples and the charge-overdue world follow this rule).
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -11182,7 +11572,7 @@ type ClientWithResponsesInterface interface {
 
 	// RaiseChargeWithResponse Raise a charge
 	//
-	// A second charge for a period that already has an open or paid charge is refused 409 duplicate_period unless it is an extra charge with a reason (BR-A1-31). GST is taken from the billing configuration at this moment and stored.
+	// A second charge for a period that already has an open or paid charge is refused 409 duplicate_period unless it is an extra charge with a reason (BR-A1-31). GST is taken from the billing configuration at this moment and stored. The due date is the period start plus payment_terms_days of the billing configuration in effect at the period start (provisional; the plan-seeded examples and the charge-overdue world follow this rule).
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -11711,7 +12101,7 @@ type ClientWithResponsesInterface interface {
 
 	// RegisterManualBookSeriesWithBodyWithResponse Register a paper bill book as an entry-only series
 	//
-	// strong_only (owner). The series is issued, so the foreign-series rule of ADR-0003 A1.5 holds unchanged; billing devices of the named outlets receive it entry-only in the offline pack. The code must be unique per GSTIN against device series codes; the control stays off until a book is registered. x-provisional pending the CA answer on a parallel series (P2B-6).
+	// strong_only (owner). The series is issued, so the foreign-series rule of ADR-0003 A1.5 holds unchanged for any other code; billing devices of the named outlets receive the book entry-only in the offline pack (`manual_books`), and the sync gateway's register knows it through `listOutletManualBookSeries` and `tenancy.manual_book.registered`, so a typed paper-book number of this code is a known entry, not a `foreign_series` hold (sync/protocol-v1.md, Manual-book entries). The code must be unique per GSTIN against device series codes; the control stays off until a book is registered. x-provisional pending the CA answer on a parallel series (P2B-6).
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -11720,7 +12110,7 @@ type ClientWithResponsesInterface interface {
 
 	// RegisterManualBookSeriesWithResponse Register a paper bill book as an entry-only series
 	//
-	// strong_only (owner). The series is issued, so the foreign-series rule of ADR-0003 A1.5 holds unchanged; billing devices of the named outlets receive it entry-only in the offline pack. The code must be unique per GSTIN against device series codes; the control stays off until a book is registered. x-provisional pending the CA answer on a parallel series (P2B-6).
+	// strong_only (owner). The series is issued, so the foreign-series rule of ADR-0003 A1.5 holds unchanged for any other code; billing devices of the named outlets receive the book entry-only in the offline pack (`manual_books`), and the sync gateway's register knows it through `listOutletManualBookSeries` and `tenancy.manual_book.registered`, so a typed paper-book number of this code is a known entry, not a `foreign_series` hold (sync/protocol-v1.md, Manual-book entries). The code must be unique per GSTIN against device series codes; the control stays off until a book is registered. x-provisional pending the CA answer on a parallel series (P2B-6).
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -11799,12 +12189,16 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateOutletWithBodyWithResponse Change an outlet
 	//
+	// An outlet never changes brand (ADR-0014 A3.4 item 4): a `brand_id` other than the current one is refused with 409 `outlet_brand_fixed`. Moving an outlet between brands needs its own ruling.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /v1/outlets/{outlet_id} (the `UpdateOutlet` operationId).
 	UpdateOutletWithBodyWithResponse(ctx context.Context, outletId Id, params *UpdateOutletParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateOutletResponse, error)
 
 	// UpdateOutletWithResponse Change an outlet
+	//
+	// An outlet never changes brand (ADR-0014 A3.4 item 4): a `brand_id` other than the current one is refused with 409 `outlet_brand_fixed`. Moving an outlet between brands needs its own ruling.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -11908,6 +12302,68 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PUT /v1/tax-registrations/{registration_id}/closure (the `CloseTaxRegistration` operationId).
 	CloseTaxRegistrationWithResponse(ctx context.Context, registrationId Id, params *CloseTaxRegistrationParams, body CloseTaxRegistrationJSONRequestBody, reqEditors ...RequestEditorFn) (*CloseTaxRegistrationResponse, error)
+}
+
+type ListDeviceSeriesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SeriesIssuance
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Unauthorized
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Forbidden
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *NotFound
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListDeviceSeriesResponse) GetJSON200() *SeriesIssuance {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r ListDeviceSeriesResponse) GetApplicationproblemJSON401() *Unauthorized {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r ListDeviceSeriesResponse) GetApplicationproblemJSON403() *Forbidden {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r ListDeviceSeriesResponse) GetApplicationproblemJSON404() *NotFound {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r ListDeviceSeriesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListDeviceSeriesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListDeviceSeriesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListDeviceSeriesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
 }
 
 type CloseDeviceSeriesResponse struct {
@@ -12055,6 +12511,61 @@ func (r IssueDocumentSeriesResponse) ContentType() string {
 	return ""
 }
 
+type GetEntitlementsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *EntitlementSnapshot
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Unauthorized
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Forbidden
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetEntitlementsResponse) GetJSON200() *EntitlementSnapshot {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r GetEntitlementsResponse) GetApplicationproblemJSON401() *Unauthorized {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r GetEntitlementsResponse) GetApplicationproblemJSON403() *Forbidden {
+	return r.ApplicationproblemJSON403
+}
+
+// GetBody returns the raw response body bytes
+func (r GetEntitlementsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetEntitlementsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetEntitlementsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetEntitlementsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetLinkDecisionResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -12111,6 +12622,130 @@ func (r GetLinkDecisionResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetLinkDecisionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListOutletManualBookSeriesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ManualBookSeriesPage
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Unauthorized
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Forbidden
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *NotFound
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListOutletManualBookSeriesResponse) GetJSON200() *ManualBookSeriesPage {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r ListOutletManualBookSeriesResponse) GetApplicationproblemJSON401() *Unauthorized {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r ListOutletManualBookSeriesResponse) GetApplicationproblemJSON403() *Forbidden {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r ListOutletManualBookSeriesResponse) GetApplicationproblemJSON404() *NotFound {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r ListOutletManualBookSeriesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListOutletManualBookSeriesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListOutletManualBookSeriesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListOutletManualBookSeriesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetStreamOwnerResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *StreamOwner
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Unauthorized
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Forbidden
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *NotFound
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetStreamOwnerResponse) GetJSON200() *StreamOwner {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r GetStreamOwnerResponse) GetApplicationproblemJSON401() *Unauthorized {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r GetStreamOwnerResponse) GetApplicationproblemJSON403() *Forbidden {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r GetStreamOwnerResponse) GetApplicationproblemJSON404() *NotFound {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r GetStreamOwnerResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetStreamOwnerResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetStreamOwnerResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetStreamOwnerResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -16184,6 +16819,8 @@ type UpdateOutletResponse struct {
 	ApplicationproblemJSON403 *Forbidden
 	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
 	ApplicationproblemJSON404 *NotFound
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
 	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
 	ApplicationproblemJSON422 *ValidationFailed
 }
@@ -16206,6 +16843,11 @@ func (r UpdateOutletResponse) GetApplicationproblemJSON403() *Forbidden {
 // GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
 func (r UpdateOutletResponse) GetApplicationproblemJSON404() *NotFound {
 	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r UpdateOutletResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
 }
 
 // GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
@@ -16759,6 +17401,21 @@ func (r CloseTaxRegistrationResponse) ContentType() string {
 	return ""
 }
 
+// ListDeviceSeriesWithResponse Every series ever issued to a device
+//
+// Sync gateway directory question (ADR-0005 A3.2 row 8). By device, not by code: a code is unique per tax registration and an organisation may hold several. Series id, code, document type, state and registration of every series ever issued to the device, closed ones included. The service token names the tenant. The gateway caches it for 60 seconds and drops it on tenancy.series.issued and tenancy.series.closed.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /internal/v1/devices/{device_id}/series (the `ListDeviceSeries` operationId).
+func (c *ClientWithResponses) ListDeviceSeriesWithResponse(ctx context.Context, deviceId Id, reqEditors ...RequestEditorFn) (*ListDeviceSeriesResponse, error) {
+	rsp, err := c.ListDeviceSeries(ctx, deviceId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListDeviceSeriesResponse(rsp)
+}
+
 // CloseDeviceSeriesWithBodyWithResponse Close a device's series
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -16787,7 +17444,7 @@ func (c *ClientWithResponses) CloseDeviceSeriesWithResponse(ctx context.Context,
 
 // IssueDocumentSeriesWithBodyWithResponse Issue series codes for a device
 //
-// The service token names the tenant it acts for; it must equal the outlet's tenant. Identity is the only caller, at device activation or when billing is granted.
+// The service token names the tenant it acts for; it must equal the outlet's tenant. Identity is the only caller, at device activation or when billing is granted. **A billing device (pos, waiter) gets a pair in one transaction: a numbered invoice series (`tax_invoice`, or `bill_of_supply` or `plain_bill` by the registration kind) AND a `credit_note` series under the same registration and in the same state (soak finding F5).** A request with an invoice type and no `credit_note` is 422 `series.credit_note_required` and issues nothing; a `credit_note` alone is accepted (a device that already holds its invoice series). Both rows carry one `issued_at`; `tenancy.series.issued` is published once per series. Codes are issued once per device and registration, so a repeat returns the same pair. **`manual_book` is never issued here:** a paper book belongs to the registration and its outlets, not to a device (`registerManualBookSeries`); every billing device of a listed outlet receives the active books entry-only in its pack, and the sync gateway reads them from `listOutletManualBookSeries` (sync/protocol-v1.md, Manual-book entries).
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -16802,7 +17459,7 @@ func (c *ClientWithResponses) IssueDocumentSeriesWithBodyWithResponse(ctx contex
 
 // IssueDocumentSeriesWithResponse Issue series codes for a device
 //
-// The service token names the tenant it acts for; it must equal the outlet's tenant. Identity is the only caller, at device activation or when billing is granted.
+// The service token names the tenant it acts for; it must equal the outlet's tenant. Identity is the only caller, at device activation or when billing is granted. **A billing device (pos, waiter) gets a pair in one transaction: a numbered invoice series (`tax_invoice`, or `bill_of_supply` or `plain_bill` by the registration kind) AND a `credit_note` series under the same registration and in the same state (soak finding F5).** A request with an invoice type and no `credit_note` is 422 `series.credit_note_required` and issues nothing; a `credit_note` alone is accepted (a device that already holds its invoice series). Both rows carry one `issued_at`; `tenancy.series.issued` is published once per series. Codes are issued once per device and registration, so a repeat returns the same pair. **`manual_book` is never issued here:** a paper book belongs to the registration and its outlets, not to a device (`registerManualBookSeries`); every billing device of a listed outlet receives the active books entry-only in its pack, and the sync gateway reads them from `listOutletManualBookSeries` (sync/protocol-v1.md, Manual-book entries).
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -16813,6 +17470,21 @@ func (c *ClientWithResponses) IssueDocumentSeriesWithResponse(ctx context.Contex
 		return nil, err
 	}
 	return ParseIssueDocumentSeriesResponse(rsp)
+}
+
+// GetEntitlementsWithResponse The caller organisation's current entitlement snapshot
+//
+// Directory question of identity (offline pack, ADR-0014 T10). The service token names the tenant; there is no organisation id in the path. Plan features and included quantities of the current subscription plus the organisation status. Billing state (overdue, unpaid charges) never appears and never changes the answer (ADR-0008 S5, BR-A1-60): an organisation with every charge overdue gets the same snapshot. An organisation with no subscription gets an empty `features` list, not an error. Identity refreshes on `tenancy.subscription.changed` and `tenancy.organisation.status_changed`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /internal/v1/entitlements (the `GetEntitlements` operationId).
+func (c *ClientWithResponses) GetEntitlementsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetEntitlementsResponse, error) {
+	rsp, err := c.GetEntitlements(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetEntitlementsResponse(rsp)
 }
 
 // GetLinkDecisionWithResponse Link decision for go-auth
@@ -16826,6 +17498,36 @@ func (c *ClientWithResponses) GetLinkDecisionWithResponse(ctx context.Context, p
 		return nil, err
 	}
 	return ParseGetLinkDecisionResponse(rsp)
+}
+
+// ListOutletManualBookSeriesWithResponse Registered paper bill books of an outlet
+//
+// Directory question of the sync gateway and of identity (offline pack). The books of the outlet's tax registration that list the outlet, active and closed, with their codes. The sync gateway carries each as an entry-only `manual_book` series in its register, so a typed paper-book number of that code is accepted and not held as `foreign_series` (sync/protocol-v1.md, Manual-book entries). Cached 60 seconds and dropped on `tenancy.manual_book.registered`. The service token names the tenant; 404 when the outlet is not the tenant's.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /internal/v1/outlets/{outlet_id}/manual-book-series (the `ListOutletManualBookSeries` operationId).
+func (c *ClientWithResponses) ListOutletManualBookSeriesWithResponse(ctx context.Context, outletId Id, reqEditors ...RequestEditorFn) (*ListOutletManualBookSeriesResponse, error) {
+	rsp, err := c.ListOutletManualBookSeries(ctx, outletId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListOutletManualBookSeriesResponse(rsp)
+}
+
+// GetStreamOwnerWithResponse Which organisation owns an outlet or brand stream
+//
+// Sync gateway directory question (ADR-0005 A3.2 row 8): whether an outlet or brand id belongs to the token's tenant. 404 when it does not exist or belongs to another tenant. Found answers are cached without expiry. Also the outlet read of identity at device activation (ADR-0014 A3.4 item 1): for an outlet the answer carries its `brand_id`, which identity stores on the device row and signs into the credential. An outlet never changes brand, so the answer never changes.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /internal/v1/stream-owners/{stream_id} (the `GetStreamOwner` operationId).
+func (c *ClientWithResponses) GetStreamOwnerWithResponse(ctx context.Context, streamId Id, reqEditors ...RequestEditorFn) (*GetStreamOwnerResponse, error) {
+	rsp, err := c.GetStreamOwner(ctx, streamId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetStreamOwnerResponse(rsp)
 }
 
 // ListBillingConfigurationsWithResponse List Hostry GST configuration versions
@@ -16968,7 +17670,7 @@ func (c *ClientWithResponses) ListChargesWithResponse(ctx context.Context, organ
 
 // RaiseChargeWithBodyWithResponse Raise a charge
 //
-// A second charge for a period that already has an open or paid charge is refused 409 duplicate_period unless it is an extra charge with a reason (BR-A1-31). GST is taken from the billing configuration at this moment and stored.
+// A second charge for a period that already has an open or paid charge is refused 409 duplicate_period unless it is an extra charge with a reason (BR-A1-31). GST is taken from the billing configuration at this moment and stored. The due date is the period start plus payment_terms_days of the billing configuration in effect at the period start (provisional; the plan-seeded examples and the charge-overdue world follow this rule).
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -16983,7 +17685,7 @@ func (c *ClientWithResponses) RaiseChargeWithBodyWithResponse(ctx context.Contex
 
 // RaiseChargeWithResponse Raise a charge
 //
-// A second charge for a period that already has an open or paid charge is refused 409 duplicate_period unless it is an extra charge with a reason (BR-A1-31). GST is taken from the billing configuration at this moment and stored.
+// A second charge for a period that already has an open or paid charge is refused 409 duplicate_period unless it is an extra charge with a reason (BR-A1-31). GST is taken from the billing configuration at this moment and stored. The due date is the period start plus payment_terms_days of the billing configuration in effect at the period start (provisional; the plan-seeded examples and the charge-overdue world follow this rule).
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -17926,7 +18628,7 @@ func (c *ClientWithResponses) ListManualBookSeriesWithResponse(ctx context.Conte
 
 // RegisterManualBookSeriesWithBodyWithResponse Register a paper bill book as an entry-only series
 //
-// strong_only (owner). The series is issued, so the foreign-series rule of ADR-0003 A1.5 holds unchanged; billing devices of the named outlets receive it entry-only in the offline pack. The code must be unique per GSTIN against device series codes; the control stays off until a book is registered. x-provisional pending the CA answer on a parallel series (P2B-6).
+// strong_only (owner). The series is issued, so the foreign-series rule of ADR-0003 A1.5 holds unchanged for any other code; billing devices of the named outlets receive the book entry-only in the offline pack (`manual_books`), and the sync gateway's register knows it through `listOutletManualBookSeries` and `tenancy.manual_book.registered`, so a typed paper-book number of this code is a known entry, not a `foreign_series` hold (sync/protocol-v1.md, Manual-book entries). The code must be unique per GSTIN against device series codes; the control stays off until a book is registered. x-provisional pending the CA answer on a parallel series (P2B-6).
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -17941,7 +18643,7 @@ func (c *ClientWithResponses) RegisterManualBookSeriesWithBodyWithResponse(ctx c
 
 // RegisterManualBookSeriesWithResponse Register a paper bill book as an entry-only series
 //
-// strong_only (owner). The series is issued, so the foreign-series rule of ADR-0003 A1.5 holds unchanged; billing devices of the named outlets receive it entry-only in the offline pack. The code must be unique per GSTIN against device series codes; the control stays off until a book is registered. x-provisional pending the CA answer on a parallel series (P2B-6).
+// strong_only (owner). The series is issued, so the foreign-series rule of ADR-0003 A1.5 holds unchanged for any other code; billing devices of the named outlets receive the book entry-only in the offline pack (`manual_books`), and the sync gateway's register knows it through `listOutletManualBookSeries` and `tenancy.manual_book.registered`, so a typed paper-book number of this code is a known entry, not a `foreign_series` hold (sync/protocol-v1.md, Manual-book entries). The code must be unique per GSTIN against device series codes; the control stays off until a book is registered. x-provisional pending the CA answer on a parallel series (P2B-6).
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -18086,6 +18788,8 @@ func (c *ClientWithResponses) GetOutletWithResponse(ctx context.Context, outletI
 
 // UpdateOutletWithBodyWithResponse Change an outlet
 //
+// An outlet never changes brand (ADR-0014 A3.4 item 4): a `brand_id` other than the current one is refused with 409 `outlet_brand_fixed`. Moving an outlet between brands needs its own ruling.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /v1/outlets/{outlet_id} (the `UpdateOutlet` operationId).
@@ -18098,6 +18802,8 @@ func (c *ClientWithResponses) UpdateOutletWithBodyWithResponse(ctx context.Conte
 }
 
 // UpdateOutletWithResponse Change an outlet
+//
+// An outlet never changes brand (ADR-0014 A3.4 item 4): a `brand_id` other than the current one is refused with 409 `outlet_brand_fixed`. Moving an outlet between brands needs its own ruling.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -18280,6 +18986,53 @@ func (c *ClientWithResponses) CloseTaxRegistrationWithResponse(ctx context.Conte
 	return ParseCloseTaxRegistrationResponse(rsp)
 }
 
+// ParseListDeviceSeriesResponse parses an HTTP response from a ListDeviceSeriesWithResponse call
+func ParseListDeviceSeriesResponse(rsp *http.Response) (*ListDeviceSeriesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListDeviceSeriesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SeriesIssuance
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseCloseDeviceSeriesResponse parses an HTTP response from a CloseDeviceSeriesWithResponse call
 func ParseCloseDeviceSeriesResponse(rsp *http.Response) (*CloseDeviceSeriesResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -18395,6 +19148,46 @@ func ParseIssueDocumentSeriesResponse(rsp *http.Response) (*IssueDocumentSeriesR
 	return response, nil
 }
 
+// ParseGetEntitlementsResponse parses an HTTP response from a GetEntitlementsWithResponse call
+func ParseGetEntitlementsResponse(rsp *http.Response) (*GetEntitlementsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetEntitlementsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EntitlementSnapshot
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetLinkDecisionResponse parses an HTTP response from a GetLinkDecisionWithResponse call
 func ParseGetLinkDecisionResponse(rsp *http.Response) (*GetLinkDecisionResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -18411,6 +19204,100 @@ func ParseGetLinkDecisionResponse(rsp *http.Response) (*GetLinkDecisionResponse,
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest LinkDecision
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListOutletManualBookSeriesResponse parses an HTTP response from a ListOutletManualBookSeriesWithResponse call
+func ParseListOutletManualBookSeriesResponse(rsp *http.Response) (*ListOutletManualBookSeriesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListOutletManualBookSeriesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ManualBookSeriesPage
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetStreamOwnerResponse parses an HTTP response from a GetStreamOwnerWithResponse call
+func ParseGetStreamOwnerResponse(rsp *http.Response) (*GetStreamOwnerResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetStreamOwnerResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest StreamOwner
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -21660,6 +22547,13 @@ func ParseUpdateOutletResponse(rsp *http.Response) (*UpdateOutletResponse, error
 			return nil, err
 		}
 		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest ValidationFailed

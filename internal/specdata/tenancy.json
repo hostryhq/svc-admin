@@ -21,7 +21,9 @@
   "registration-spare-verified",
   "registration-verified",
   "series-issued",
-  "subscribed"
+  "subscribed",
+  "subscribed-annual-listed",
+  "subscribed-uncharged"
  ],
  "operations": [
   {
@@ -559,7 +561,7 @@
    "method": "PUT",
    "path": "/internal/v1/vendor/organisations/{organisation_id}/subscription",
    "permission": "admin.subscription.manage",
-   "world": "subscribed",
+   "world": "subscribed-annual-listed",
    "service_callers": [
     "admin"
    ],
@@ -577,7 +579,7 @@
       "default": {
        "addons": [],
        "agreed_price": {
-        "amount_paise": 129900,
+        "amount_paise": 1299000,
         "currency": "INR"
        },
        "cancel_at_period_end": false,
@@ -2207,6 +2209,66 @@
    ]
   },
   {
+   "id": "getEntitlements",
+   "method": "GET",
+   "path": "/internal/v1/entitlements",
+   "permission": "entitlement.directory.read",
+   "world": "subscribed",
+   "service_callers": [
+    "identity"
+   ],
+   "security": [
+    [
+     "serviceAuth"
+    ]
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "content_type": "application/json",
+     "examples": {
+      "default": {
+       "as_of": "2026-11-24T13:05:11.120Z",
+       "entitlements_v": 3,
+       "features": [
+        "restaurant.core"
+       ],
+       "limits": {
+        "outlets": 1
+       },
+       "organisation_status": "active",
+       "plan_key": "table_service",
+       "plan_version": 1
+      }
+     }
+    },
+    {
+     "status": 401,
+     "content_type": "application/problem+json",
+     "examples": {
+      "default": {
+       "code": "auth.invalid_token",
+       "status": 401,
+       "title": "Authentication required",
+       "type": "urn:hostry:problem:auth.invalid_token"
+      }
+     }
+    },
+    {
+     "status": 403,
+     "content_type": "application/problem+json",
+     "examples": {
+      "default": {
+       "code": "forbidden",
+       "status": 403,
+       "title": "Permission denied",
+       "type": "urn:hostry:problem:forbidden"
+      }
+     }
+    }
+   ]
+  },
+  {
    "id": "getLink",
    "method": "GET",
    "path": "/v1/links/{link_id}",
@@ -2819,6 +2881,72 @@
    ]
   },
   {
+   "id": "getStreamOwner",
+   "method": "GET",
+   "path": "/internal/v1/stream-owners/{stream_id}",
+   "permission": "series.directory.read",
+   "world": "base",
+   "service_callers": [
+    "sync",
+    "identity"
+   ],
+   "security": [
+    [
+     "serviceAuth"
+    ]
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "content_type": "application/json",
+     "examples": {
+      "default": {
+       "brand_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a6a",
+       "kind": "outlet",
+       "organisation_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a60",
+       "stream_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a61"
+      }
+     }
+    },
+    {
+     "status": 401,
+     "content_type": "application/problem+json",
+     "examples": {
+      "default": {
+       "code": "auth.invalid_token",
+       "status": 401,
+       "title": "Authentication required",
+       "type": "urn:hostry:problem:auth.invalid_token"
+      }
+     }
+    },
+    {
+     "status": 403,
+     "content_type": "application/problem+json",
+     "examples": {
+      "default": {
+       "code": "forbidden",
+       "status": 403,
+       "title": "Permission denied",
+       "type": "urn:hostry:problem:forbidden"
+      }
+     }
+    },
+    {
+     "status": 404,
+     "content_type": "application/problem+json",
+     "examples": {
+      "default": {
+       "code": "not_found",
+       "status": 404,
+       "title": "Not found",
+       "type": "urn:hostry:problem:not_found"
+      }
+     }
+    }
+   ]
+  },
+  {
    "id": "getTaxRegistration",
    "method": "GET",
    "path": "/v1/tax-registrations/{registration_id}",
@@ -3353,6 +3481,89 @@
    ]
   },
   {
+   "id": "listDeviceSeries",
+   "method": "GET",
+   "path": "/internal/v1/devices/{device_id}/series",
+   "permission": "series.directory.read",
+   "world": "series-issued",
+   "service_callers": [
+    "sync"
+   ],
+   "security": [
+    [
+     "serviceAuth"
+    ]
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "content_type": "application/json",
+     "examples": {
+      "default": {
+       "items": [
+        {
+         "code": "A7K",
+         "device_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5e",
+         "doc_type": "tax_invoice",
+         "id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a6c",
+         "issued_at": "2026-11-24T13:15:11.120Z",
+         "outlet_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a61",
+         "status": "active",
+         "tax_registration_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a6b"
+        },
+        {
+         "code": "A7M",
+         "device_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5e",
+         "doc_type": "credit_note",
+         "id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a95",
+         "issued_at": "2026-11-24T13:15:11.120Z",
+         "outlet_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a61",
+         "status": "active",
+         "tax_registration_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a6b"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "status": 401,
+     "content_type": "application/problem+json",
+     "examples": {
+      "default": {
+       "code": "auth.invalid_token",
+       "status": 401,
+       "title": "Authentication required",
+       "type": "urn:hostry:problem:auth.invalid_token"
+      }
+     }
+    },
+    {
+     "status": 403,
+     "content_type": "application/problem+json",
+     "examples": {
+      "default": {
+       "code": "forbidden",
+       "status": 403,
+       "title": "Permission denied",
+       "type": "urn:hostry:problem:forbidden"
+      }
+     }
+    },
+    {
+     "status": 404,
+     "content_type": "application/problem+json",
+     "examples": {
+      "default": {
+       "code": "not_found",
+       "status": 404,
+       "title": "Not found",
+       "type": "urn:hostry:problem:not_found"
+      }
+     }
+    }
+   ]
+  },
+  {
    "id": "listDocumentSeries",
    "method": "GET",
    "path": "/v1/document-series",
@@ -3793,6 +4004,80 @@
        "status": 422,
        "title": "Validation failed",
        "type": "urn:hostry:problem:validation"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "listOutletManualBookSeries",
+   "method": "GET",
+   "path": "/internal/v1/outlets/{outlet_id}/manual-book-series",
+   "permission": "series.directory.read",
+   "world": "book-registered",
+   "service_callers": [
+    "sync",
+    "identity"
+   ],
+   "security": [
+    [
+     "serviceAuth"
+    ]
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "content_type": "application/json",
+     "examples": {
+      "default": {
+       "items": [
+        {
+         "code": "BKB",
+         "created_at": "2026-11-24T13:05:11.120Z",
+         "id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f8051",
+         "outlet_ids": [
+          "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a61"
+         ],
+         "status": "active",
+         "tax_registration_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a6b"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "status": 401,
+     "content_type": "application/problem+json",
+     "examples": {
+      "default": {
+       "code": "auth.invalid_token",
+       "status": 401,
+       "title": "Authentication required",
+       "type": "urn:hostry:problem:auth.invalid_token"
+      }
+     }
+    },
+    {
+     "status": 403,
+     "content_type": "application/problem+json",
+     "examples": {
+      "default": {
+       "code": "forbidden",
+       "status": 403,
+       "title": "Permission denied",
+       "type": "urn:hostry:problem:forbidden"
+      }
+     }
+    },
+    {
+     "status": 404,
+     "content_type": "application/problem+json",
+     "examples": {
+      "default": {
+       "code": "not_found",
+       "status": 404,
+       "title": "Not found",
+       "type": "urn:hostry:problem:not_found"
       }
      }
     }
@@ -4247,7 +4532,7 @@
    "method": "POST",
    "path": "/internal/v1/vendor/organisations/{organisation_id}/charges",
    "permission": "admin.subscription.manage",
-   "world": "plan-active",
+   "world": "subscribed-uncharged",
    "service_callers": [
     "admin"
    ],
@@ -4566,6 +4851,7 @@
    "method": "POST",
    "path": "/v1/manual-book-series",
    "permission": "series.manual_book.register",
+   "world": "registration-verified",
    "security": [],
    "responses": [
     {
@@ -6016,6 +6302,18 @@
        "status": 404,
        "title": "Not found",
        "type": "urn:hostry:problem:not_found"
+      }
+     }
+    },
+    {
+     "status": 409,
+     "content_type": "application/problem+json",
+     "examples": {
+      "default": {
+       "code": "outlet_brand_fixed",
+       "status": 409,
+       "title": "An outlet cannot change brand",
+       "type": "urn:hostry:problem:outlet_brand_fixed"
       }
      }
     },

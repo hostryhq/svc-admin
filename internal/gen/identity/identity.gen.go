@@ -18,6 +18,30 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// Defines values for ActivationCodeSummaryState.
+const (
+	ActivationCodeSummaryStateLapsed   ActivationCodeSummaryState = "lapsed"
+	ActivationCodeSummaryStatePending  ActivationCodeSummaryState = "pending"
+	ActivationCodeSummaryStateRedeemed ActivationCodeSummaryState = "redeemed"
+	ActivationCodeSummaryStateRevoked  ActivationCodeSummaryState = "revoked"
+)
+
+// Valid indicates whether the value is a known member of the ActivationCodeSummaryState enum.
+func (e ActivationCodeSummaryState) Valid() bool {
+	switch e {
+	case ActivationCodeSummaryStateLapsed:
+		return true
+	case ActivationCodeSummaryStatePending:
+		return true
+	case ActivationCodeSummaryStateRedeemed:
+		return true
+	case ActivationCodeSummaryStateRevoked:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ApprovalKind.
 const (
 	ApprovalKindDeviceRevokeOverQuota ApprovalKind = "device_revoke_over_quota"
@@ -51,24 +75,24 @@ func (e ApprovalKind) Valid() bool {
 	}
 }
 
-// Defines values for ApprovalRequestMethod.
+// Defines values for ApprovalRequestRequestMethod.
 const (
-	ApprovalRequestMethodDELETE ApprovalRequestMethod = "DELETE"
-	ApprovalRequestMethodPATCH  ApprovalRequestMethod = "PATCH"
-	ApprovalRequestMethodPOST   ApprovalRequestMethod = "POST"
-	ApprovalRequestMethodPUT    ApprovalRequestMethod = "PUT"
+	ApprovalRequestRequestMethodDELETE ApprovalRequestRequestMethod = "DELETE"
+	ApprovalRequestRequestMethodPATCH  ApprovalRequestRequestMethod = "PATCH"
+	ApprovalRequestRequestMethodPOST   ApprovalRequestRequestMethod = "POST"
+	ApprovalRequestRequestMethodPUT    ApprovalRequestRequestMethod = "PUT"
 )
 
-// Valid indicates whether the value is a known member of the ApprovalRequestMethod enum.
-func (e ApprovalRequestMethod) Valid() bool {
+// Valid indicates whether the value is a known member of the ApprovalRequestRequestMethod enum.
+func (e ApprovalRequestRequestMethod) Valid() bool {
 	switch e {
-	case ApprovalRequestMethodDELETE:
+	case ApprovalRequestRequestMethodDELETE:
 		return true
-	case ApprovalRequestMethodPATCH:
+	case ApprovalRequestRequestMethodPATCH:
 		return true
-	case ApprovalRequestMethodPOST:
+	case ApprovalRequestRequestMethodPOST:
 		return true
-	case ApprovalRequestMethodPUT:
+	case ApprovalRequestRequestMethodPUT:
 		return true
 	default:
 		return false
@@ -186,24 +210,24 @@ func (e CodeHalfPosition) Valid() bool {
 	}
 }
 
-// Defines values for CreateApprovalRequestMethod.
+// Defines values for CreateApprovalRequestRequestMethod.
 const (
-	CreateApprovalRequestMethodDELETE CreateApprovalRequestMethod = "DELETE"
-	CreateApprovalRequestMethodPATCH  CreateApprovalRequestMethod = "PATCH"
-	CreateApprovalRequestMethodPOST   CreateApprovalRequestMethod = "POST"
-	CreateApprovalRequestMethodPUT    CreateApprovalRequestMethod = "PUT"
+	CreateApprovalRequestRequestMethodDELETE CreateApprovalRequestRequestMethod = "DELETE"
+	CreateApprovalRequestRequestMethodPATCH  CreateApprovalRequestRequestMethod = "PATCH"
+	CreateApprovalRequestRequestMethodPOST   CreateApprovalRequestRequestMethod = "POST"
+	CreateApprovalRequestRequestMethodPUT    CreateApprovalRequestRequestMethod = "PUT"
 )
 
-// Valid indicates whether the value is a known member of the CreateApprovalRequestMethod enum.
-func (e CreateApprovalRequestMethod) Valid() bool {
+// Valid indicates whether the value is a known member of the CreateApprovalRequestRequestMethod enum.
+func (e CreateApprovalRequestRequestMethod) Valid() bool {
 	switch e {
-	case CreateApprovalRequestMethodDELETE:
+	case CreateApprovalRequestRequestMethodDELETE:
 		return true
-	case CreateApprovalRequestMethodPATCH:
+	case CreateApprovalRequestRequestMethodPATCH:
 		return true
-	case CreateApprovalRequestMethodPOST:
+	case CreateApprovalRequestRequestMethodPOST:
 		return true
-	case CreateApprovalRequestMethodPUT:
+	case CreateApprovalRequestRequestMethodPUT:
 		return true
 	default:
 		return false
@@ -288,6 +312,24 @@ func (e DeviceKind) Valid() bool {
 	}
 }
 
+// Defines values for DeviceRecoveryState.
+const (
+	DeviceRecoveryStateClosed DeviceRecoveryState = "closed"
+	DeviceRecoveryStateOpen   DeviceRecoveryState = "open"
+)
+
+// Valid indicates whether the value is a known member of the DeviceRecoveryState enum.
+func (e DeviceRecoveryState) Valid() bool {
+	switch e {
+	case DeviceRecoveryStateClosed:
+		return true
+	case DeviceRecoveryStateOpen:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for DeviceState.
 const (
 	DeviceStateActive  DeviceState = "active"
@@ -348,6 +390,48 @@ func (e DeviceTokenTyp) Valid() bool {
 	}
 }
 
+// Defines values for EntitlementSnapshotOrganisationStatus.
+const (
+	EntitlementSnapshotOrganisationStatusActive    EntitlementSnapshotOrganisationStatus = "active"
+	EntitlementSnapshotOrganisationStatusClosed    EntitlementSnapshotOrganisationStatus = "closed"
+	EntitlementSnapshotOrganisationStatusSuspended EntitlementSnapshotOrganisationStatus = "suspended"
+	EntitlementSnapshotOrganisationStatusTrial     EntitlementSnapshotOrganisationStatus = "trial"
+)
+
+// Valid indicates whether the value is a known member of the EntitlementSnapshotOrganisationStatus enum.
+func (e EntitlementSnapshotOrganisationStatus) Valid() bool {
+	switch e {
+	case EntitlementSnapshotOrganisationStatusActive:
+		return true
+	case EntitlementSnapshotOrganisationStatusClosed:
+		return true
+	case EntitlementSnapshotOrganisationStatusSuspended:
+		return true
+	case EntitlementSnapshotOrganisationStatusTrial:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for HubPackMemberStatus.
+const (
+	HubPackMemberStatusActive    HubPackMemberStatus = "active"
+	HubPackMemberStatusSuspended HubPackMemberStatus = "suspended"
+)
+
+// Valid indicates whether the value is a known member of the HubPackMemberStatus enum.
+func (e HubPackMemberStatus) Valid() bool {
+	switch e {
+	case HubPackMemberStatusActive:
+		return true
+	case HubPackMemberStatusSuspended:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for InvitationStatus.
 const (
 	InvitationStatusAccepted  InvitationStatus = "accepted"
@@ -366,6 +450,30 @@ func (e InvitationStatus) Valid() bool {
 	case InvitationStatusExpired:
 		return true
 	case InvitationStatusPending:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for IssuerEnv.
+const (
+	Ci   IssuerEnv = "ci"
+	Dev  IssuerEnv = "dev"
+	Live IssuerEnv = "live"
+	Test IssuerEnv = "test"
+)
+
+// Valid indicates whether the value is a known member of the IssuerEnv enum.
+func (e IssuerEnv) Valid() bool {
+	switch e {
+	case Ci:
+		return true
+	case Dev:
+		return true
+	case Live:
+		return true
+	case Test:
 		return true
 	default:
 		return false
@@ -681,6 +789,24 @@ func (e RequesterVerification) Valid() bool {
 	}
 }
 
+// Defines values for RevocationReason.
+const (
+	RevocationReasonKeyLost RevocationReason = "key_lost"
+	RevocationReasonRevoked RevocationReason = "revoked"
+)
+
+// Valid indicates whether the value is a known member of the RevocationReason enum.
+func (e RevocationReason) Valid() bool {
+	switch e {
+	case RevocationReasonKeyLost:
+		return true
+	case RevocationReasonRevoked:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for RevocationSubjectType.
 const (
 	RevocationSubjectTypeDevice  RevocationSubjectType = "device"
@@ -735,6 +861,24 @@ func (e StartSupportSessionMode) Valid() bool {
 	case StartSupportSessionModeAct:
 		return true
 	case StartSupportSessionModeView:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for StoreProtection.
+const (
+	Protected   StoreProtection = "protected"
+	Unprotected StoreProtection = "unprotected"
+)
+
+// Valid indicates whether the value is a known member of the StoreProtection enum.
+func (e StoreProtection) Valid() bool {
+	switch e {
+	case Protected:
+		return true
+	case Unprotected:
 		return true
 	default:
 		return false
@@ -1058,7 +1202,7 @@ func (e ListAuditEntriesParamsActorKind) Valid() bool {
 
 // ActivateDevice Activate a new device with a code. No OTP is spent and the manager session never touches the device.
 type ActivateDevice struct {
-	// ActivationCode The code from createActivationCode.
+	// ActivationCode The code from createActivationCode, or a recovery code from createDeviceRecoveryCode (then the new device takes the old device's outlet and kind, the old device becomes revoked with reason key_lost and `recovery` is present in the answer).
 	//
 	// Example: 7QK3M9XD
 	ActivationCode string `json:"activation_code"`
@@ -1068,7 +1212,7 @@ type ActivateDevice struct {
 	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
 	Id Id `json:"id"`
 
-	// KeyProtection Protection tier of the device key, reported by the device at registration. Information, not proof, and no permission depends on it (ADR-0005 A1).
+	// KeyProtection Protection tier of the device key, reported by the device at registration. Information, not proof, and no permission depends on it (ADR-0005 A1). The hub's `dev` key file (CI and the soak, ADR-0002 A3.2 item 3) reports os-software here and `store` unprotected in its credential.
 	//
 	// Example: hardware
 	KeyProtection KeyProtection `json:"key_protection"`
@@ -1090,6 +1234,11 @@ type ActivateDevice struct {
 
 	// PublicKey Public key as a JWK (RFC 7517), P-256 only. Private key material is never sent.
 	PublicKey PublicJwk `json:"public_key"`
+
+	// Store Optional; absent means `unprotected`, which identity refuses outside HOSTRY_ENV dev, test and ci. Fixed for the life of the device id and signed into the credential (ADR-0002 A3.5 item 1).
+	//
+	// Example: protected
+	Store *StoreProtection `json:"store,omitempty"`
 }
 
 // ActivationCode An activation code; the code itself is shown once.
@@ -1120,6 +1269,58 @@ type ActivationCode struct {
 	OutletId Id `json:"outlet_id"`
 }
 
+// ActivationCodePage A page of activation codes.
+type ActivationCodePage struct {
+	// Items Codes on this page.
+	Items []ActivationCodeSummary `json:"items"`
+
+	// NextCursor Opaque cursor for the next page; absent when there are no more results.
+	NextCursor *string `json:"next_cursor,omitempty"`
+}
+
+// ActivationCodeSummary An activation code without its value, as the owner sees it.
+type ActivationCodeSummary struct {
+	// CreatedAt RFC 3339 instant in UTC.
+	//
+	// Example: 2026-11-24T13:05:11.120Z
+	CreatedAt Timestamp `json:"created_at"`
+
+	// CreatedBy Client-generated, time-sortable UUIDv7 in lower-case canonical form (ADR-0003 policy; ULID is not accepted). The row id of an entity whose entity file declares a deterministic id (id.rule uuidv5, ADR-0014) is a UUIDv5 in the same form, so two devices that write the same natural key converge on one row.
+	//
+	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
+	CreatedBy Id `json:"created_by"`
+
+	// ExpiresAt RFC 3339 instant in UTC.
+	//
+	// Example: 2026-11-24T13:05:11.120Z
+	ExpiresAt Timestamp `json:"expires_at"`
+
+	// Id Client-generated, time-sortable UUIDv7 in lower-case canonical form (ADR-0003 policy; ULID is not accepted). The row id of an entity whose entity file declares a deterministic id (id.rule uuidv5, ADR-0014) is a UUIDv5 in the same form, so two devices that write the same natural key converge on one row.
+	//
+	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
+	Id Id `json:"id"`
+
+	// Kind Device kind (ADR-0005 section 4).
+	//
+	// Example: pos
+	Kind DeviceKind `json:"kind"`
+
+	// OutletId Client-generated, time-sortable UUIDv7 in lower-case canonical form (ADR-0003 policy; ULID is not accepted). The row id of an entity whose entity file declares a deterministic id (id.rule uuidv5, ADR-0014) is a UUIDv5 in the same form, so two devices that write the same natural key converge on one row.
+	//
+	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
+	OutletId Id `json:"outlet_id"`
+
+	// State pending (can still be redeemed), revoked, redeemed or lapsed. The list holds pending codes only.
+	//
+	// Example: pending
+	State ActivationCodeSummaryState `json:"state"`
+}
+
+// ActivationCodeSummaryState pending (can still be redeemed), revoked, redeemed or lapsed. The list holds pending codes only.
+//
+// Example: pending
+type ActivationCodeSummaryState string
+
 // ApprovalDecision Result of an approval decision. The approver receives their half once; sign_in_code approvals only.
 type ApprovalDecision struct {
 	// Approval A two-person approval record. Phone numbers appear only masked.
@@ -1128,18 +1329,18 @@ type ApprovalDecision struct {
 	// CodeHalf Half of a vendor-assisted sign-in code, shown once. The requester gets characters 1 to 4, the approver 5 to 8.
 	CodeHalf *CodeHalf `json:"code_half,omitempty"`
 
-	// Grant Signed, single-use grant (vendor realm, type vendor_approval, 5 minutes) for the kinds executed by another service (ADR-0014 A1.3). Its claims are the approval id, kind, organisation or none, requester, approver and a subject hash over the fields named per kind: organisation id and target status for org_suspend, org_reinstate and org_close; rule-set id, content hash and effective date for tax_rule_set_publish. The admin service passes it to the executing service and never to the browser. If the executor refuses, the approval stays approved and a fresh grant can be issued until it lapses.
+	// Grant Signed, single-use grant (vendor realm, type vendor_approval, 5 minutes) for the kinds executed by another service (ADR-0014 A1.3). Its claims are the approval id, kind, organisation (the literal platform for tax_rule_set_publish), requester, approver and a subject hash over the fields named per kind: organisation id and target status for org_suspend, org_reinstate and org_close; rule-set id, content hash and effective date for tax_rule_set_publish. The admin service passes it to the executing service and never to the browser. If the executor refuses, the approval stays approved and a fresh grant can be issued with issueVendorApprovalGrant until the approval lapses.
 	Grant *VendorApprovalGrant `json:"grant,omitempty"`
 }
 
-// ApprovalKind What the two-person approval authorises. org_suspend, org_reinstate and org_close are executed by tenancy and tax_rule_set_publish by billing, with a vendor approval grant from the approval decision (ADR-0014 A1.3); they lapse after 24 hours, and tax_rule_set_publish concerns no organisation.
+// ApprovalKind What the two-person approval authorises. org_suspend, org_reinstate and org_close are executed by tenancy and tax_rule_set_publish by billing, with a vendor approval grant from the approval decision (ADR-0014 A1.3); they lapse after 24 hours, and tax_rule_set_publish concerns no organisation (its grant carries org platform).
 //
 // Example: sign_in_code
 type ApprovalKind string
 
 // ApprovalRequest A pending, approved, rejected or lapsed caution approval. The approval token is returned once, to the requester, when approved.
 type ApprovalRequest struct {
-	// ApprovalToken ES256 approval token, 5 minutes, single use; present once on approval. Claims: typ approval, sid, op (operationId), bh (hash of the request body) and th (target hash over method, path and bh). Sent on the repeated request in the Hostry-Approval header.
+	// ApprovalToken ES256 approval token, 5 minutes, single use; present once on approval. Claims: typ approval, sid, op (operationId), bh (hash of the request body), th (lower-case hex SHA-256 over METHOD, newline, concrete path, newline, bh in go-auth encoding) and lbl (the subject). Sent on the repeated request in the Hostry-Approval header.
 	//
 	// Example: tok_example_approval
 	ApprovalToken *string `json:"approval_token,omitempty"`
@@ -1164,20 +1365,20 @@ type ApprovalRequest struct {
 	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
 	Id Id `json:"id"`
 
-	// Method HTTP method of the operation the approval releases; part of the target the token binds to.
-	//
-	// Example: POST
-	Method ApprovalRequestMethod `json:"method"`
-
 	// OperationId operationId of the refused operation.
 	//
 	// Example: createMember
 	OperationId string `json:"operation_id"`
 
-	// Path Request path with its ids exactly as the repeated request will send it, no query string; part of the target.
+	// RequestMethod HTTP method the approval is bound to (claim th).
+	//
+	// Example: POST
+	RequestMethod ApprovalRequestRequestMethod `json:"request_method"`
+
+	// RequestPath Concrete path, with its ids exactly as the repeated request will send it and no query string, that the approval is bound to (claim th).
 	//
 	// Example: /v1/members
-	Path string `json:"path"`
+	RequestPath string `json:"request_path"`
 
 	// State Request state.
 	//
@@ -1189,14 +1390,14 @@ type ApprovalRequest struct {
 	// Example: Add member Latha (Cashier at Main Restaurant)
 	Subject string `json:"subject"`
 
-	// TargetHash Hash of the whole target (claim th): "sha256:" and the lower-case hex SHA-256 over the UTF-8 text METHOD, newline, path, newline, the 64 hex digits of body_hash without its prefix. The token releases only a request whose method, path and body reproduce it (security review H1).
-	TargetHash string `json:"target_hash"`
+	// TargetHash Optional echo of the whole-target hash (claim th): "sha256:" and the lower-case hex SHA-256 over the UTF-8 text request_method, newline, request_path, newline, the 64 hex digits of body_hash without its prefix. The token releases only a request whose method, path and body reproduce it (security review H1).
+	TargetHash *string `json:"target_hash,omitempty"`
 }
 
-// ApprovalRequestMethod HTTP method of the operation the approval releases; part of the target the token binds to.
+// ApprovalRequestRequestMethod HTTP method the approval is bound to (claim th).
 //
 // Example: POST
-type ApprovalRequestMethod string
+type ApprovalRequestRequestMethod string
 
 // ApprovalRequestState Request state.
 //
@@ -1347,23 +1548,29 @@ type CreateActivationCode struct {
 
 // CreateApprovalRequest File a refused operation for approval from another binding or owner (ADR-0005 A2.2). The approver sees what will happen, built from the stored operation, never from requester text.
 type CreateApprovalRequest struct {
-	// Method HTTP method of the repeated request. When absent identity takes it from operation_id.
-	Method *CreateApprovalRequestMethod `json:"method,omitempty"`
-
 	// OperationId operationId of the refused operation.
 	//
 	// Example: createMember
 	OperationId string `json:"operation_id"`
 
-	// Path Path of the repeated request with its ids as it will be sent. When absent identity takes the route of operation_id, which is only possible for an operation without path parameters; otherwise the request is refused 422.
-	Path *string `json:"path,omitempty"`
-
 	// RequestBody The exact body that will be repeated with the approval token.
 	RequestBody map[string]any `json:"request_body"`
+
+	// RequestMethod HTTP method of the refused request. The approval token is bound to it (claim th).
+	//
+	// Example: POST
+	RequestMethod CreateApprovalRequestRequestMethod `json:"request_method"`
+
+	// RequestPath Concrete path of the refused request, with every path parameter filled in (for example /v1/members/0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a9e/owner-role), as it will be sent. The approval token is bound to method, this path and the body (claim th), so an approval for one resource cannot release the same operation on another.
+	//
+	// Example: /v1/members
+	RequestPath string `json:"request_path"`
 }
 
-// CreateApprovalRequestMethod HTTP method of the repeated request. When absent identity takes it from operation_id.
-type CreateApprovalRequestMethod string
+// CreateApprovalRequestRequestMethod HTTP method of the refused request. The approval token is bound to it (claim th).
+//
+// Example: POST
+type CreateApprovalRequestRequestMethod string
 
 // CreateMember Add a member. With a mobile number the person is invited; the response is identical whether or not the number has an account.
 type CreateMember struct {
@@ -1455,7 +1662,7 @@ type CreateVendorApproval struct {
 	// Example: 2026-12-01
 	EffectiveDate *openapi_types.Date `json:"effective_date,omitempty"`
 
-	// Kind What the two-person approval authorises. org_suspend, org_reinstate and org_close are executed by tenancy and tax_rule_set_publish by billing, with a vendor approval grant from the approval decision (ADR-0014 A1.3); they lapse after 24 hours, and tax_rule_set_publish concerns no organisation.
+	// Kind What the two-person approval authorises. org_suspend, org_reinstate and org_close are executed by tenancy and tax_rule_set_publish by billing, with a vendor approval grant from the approval decision (ADR-0014 A1.3); they lapse after 24 hours, and tax_rule_set_publish concerns no organisation (its grant carries org platform).
 	//
 	// Example: sign_in_code
 	Kind ApprovalKind `json:"kind"`
@@ -1474,6 +1681,11 @@ type CreateVendorApproval struct {
 	//
 	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
 	OrganisationId *Id `json:"organisation_id,omitempty"`
+
+	// OwnerExportOffered org_close only: the requester confirms the owner was offered an export (BR-A1-72); recorded with the approval and echoed on the record so the approver sees it.
+	//
+	// Example: true
+	OwnerExportOffered *bool `json:"owner_export_offered,omitempty"`
 
 	// Reason Free-text reason, 10 to 500 characters. Stays with the owning record; never placed in events.
 	//
@@ -1554,7 +1766,7 @@ type Device struct {
 	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
 	Id Id `json:"id"`
 
-	// KeyProtection Protection tier of the device key, reported by the device at registration. Information, not proof, and no permission depends on it (ADR-0005 A1).
+	// KeyProtection Protection tier of the device key, reported by the device at registration. Information, not proof, and no permission depends on it (ADR-0005 A1). The hub's `dev` key file (CI and the soak, ADR-0002 A3.2 item 3) reports os-software here and `store` unprotected in its credential.
 	//
 	// Example: hardware
 	KeyProtection KeyProtection `json:"key_protection"`
@@ -1588,6 +1800,11 @@ type Device struct {
 	//
 	// Example: active
 	State DeviceState `json:"state"`
+
+	// Store Whether the device's local store is protected: `protected` is an encrypted store (SQLCipher with a keystore-held key on a device; the hub's column encryption with a tier other than `dev`), `unprotected` anything else (the browser build, a hub with a `dev` key file). Declared by the build at activation, signed into the credential, fixed for the life of the device id (ADR-0002 A3.5 item 1). It is the build's own statement: it guards against a wrong build, not a modified one. Identity refuses `unprotected` outside HOSTRY_ENV dev, test and ci (422 store.unprotected_refused). Another origin's personal data goes only to `protected` devices.
+	//
+	// Example: protected
+	Store *StoreProtection `json:"store,omitempty"`
 }
 
 // DeviceActivation A newly registered device with its first offline pack.
@@ -1597,6 +1814,55 @@ type DeviceActivation struct {
 
 	// OfflinePack A signed offline pack. Clients verify jws and use only its payload.
 	OfflinePack OfflinePack `json:"offline_pack"`
+
+	// Recovery Present only when the code was a recovery code: the record that ties the new device to the old one (state open).
+	Recovery *DeviceRecovery `json:"recovery,omitempty"`
+}
+
+// DeviceCredential The identity-signed credential of a device as the offline pack carries it (ADR-0005 A3.2 row 1). `not_after` is not part of this answer; the gateway ignores it. `brand_id` and `store` are always present (ADR-0014 A3.4, ADR-0002 A3.5 item 1); the gateway's cache has no expiry because both are fixed for the life of the device id.
+type DeviceCredential struct {
+	// BrandId Brand of the outlet, read from tenancy when the device was activated, stored on the device row and signed into the credential; never re-read (ADR-0014 A3.4). The gateway caches the credential with no expiry and judges a device's stream binding from it, not from a tenancy call.
+	//
+	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
+	BrandId Id `json:"brand_id"`
+
+	// DeviceId Client-generated, time-sortable UUIDv7 in lower-case canonical form (ADR-0003 policy; ULID is not accepted). The row id of an entity whose entity file declares a deterministic id (id.rule uuidv5, ADR-0014) is a UUIDv5 in the same form, so two devices that write the same natural key converge on one row.
+	//
+	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
+	DeviceId Id `json:"device_id"`
+
+	// Kid Key id.
+	//
+	// Example: dev-4a5e-1
+	Kid string `json:"kid"`
+
+	// Kind Device kind (ADR-0005 section 4).
+	//
+	// Example: pos
+	Kind DeviceKind `json:"kind"`
+
+	// OutletId Client-generated, time-sortable UUIDv7 in lower-case canonical form (ADR-0003 policy; ULID is not accepted). The row id of an entity whose entity file declares a deterministic id (id.rule uuidv5, ADR-0014) is a UUIDv5 in the same form, so two devices that write the same natural key converge on one row.
+	//
+	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
+	OutletId Id `json:"outlet_id"`
+
+	// Pub Uncompressed X9.62 P-256 point, base64url (the sync wire form of the key).
+	Pub string `json:"pub"`
+
+	// Recovers Old device this one adopted by key-loss recovery (ADR-0002 A1.3).
+	//
+	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
+	Recovers *Id `json:"recovers,omitempty"`
+
+	// Store Whether the device's local store is protected: `protected` is an encrypted store (SQLCipher with a keystore-held key on a device; the hub's column encryption with a tier other than `dev`), `unprotected` anything else (the browser build, a hub with a `dev` key file). Declared by the build at activation, signed into the credential, fixed for the life of the device id (ADR-0002 A3.5 item 1). It is the build's own statement: it guards against a wrong build, not a modified one. Identity refuses `unprotected` outside HOSTRY_ENV dev, test and ci (422 store.unprotected_refused). Another origin's personal data goes only to `protected` devices.
+	//
+	// Example: protected
+	Store StoreProtection `json:"store"`
+
+	// TenantId Organisation.
+	//
+	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
+	TenantId Id `json:"tenant_id"`
 }
 
 // DeviceGrant Device token request for unattended devices (KDS, hub): the device role applies.
@@ -1648,6 +1914,44 @@ type DevicePage struct {
 	// NextCursor Opaque cursor for the next page; absent when there are no more results.
 	NextCursor *string `json:"next_cursor,omitempty"`
 }
+
+// DeviceRecovery A key-loss recovery record (ADR-0002 A1.3; ADR-0005 A3.2 row 4). Never carries the recovery code.
+type DeviceRecovery struct {
+	// ApproverId Member who approved the recovery.
+	//
+	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
+	ApproverId Id `json:"approver_id"`
+
+	// Id Client-generated, time-sortable UUIDv7 in lower-case canonical form (ADR-0003 policy; ULID is not accepted). The row id of an entity whose entity file declares a deterministic id (id.rule uuidv5, ADR-0014) is a UUIDv5 in the same form, so two devices that write the same natural key converge on one row.
+	//
+	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
+	Id Id `json:"id"`
+
+	// NewDeviceId Client-generated, time-sortable UUIDv7 in lower-case canonical form (ADR-0003 policy; ULID is not accepted). The row id of an entity whose entity file declares a deterministic id (id.rule uuidv5, ADR-0014) is a UUIDv5 in the same form, so two devices that write the same natural key converge on one row.
+	//
+	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
+	NewDeviceId Id `json:"new_device_id"`
+
+	// OldDeviceId Client-generated, time-sortable UUIDv7 in lower-case canonical form (ADR-0003 policy; ULID is not accepted). The row id of an entity whose entity file declares a deterministic id (id.rule uuidv5, ADR-0014) is a UUIDv5 in the same form, so two devices that write the same natural key converge on one row.
+	//
+	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
+	OldDeviceId Id `json:"old_device_id"`
+
+	// RecoveredAt RFC 3339 instant in UTC.
+	//
+	// Example: 2026-11-24T13:05:11.120Z
+	RecoveredAt Timestamp `json:"recovered_at"`
+
+	// State open until the old device's drain is recorded, then closed.
+	//
+	// Example: open
+	State DeviceRecoveryState `json:"state"`
+}
+
+// DeviceRecoveryState open until the old device's drain is recorded, then closed.
+//
+// Example: open
+type DeviceRecoveryState string
 
 // DeviceState Device lifecycle state: active, then revoked, then drained, then wiped; or revoked, then lost.
 //
@@ -1710,6 +2014,72 @@ type DrainRequest struct {
 	DeviceId Id `json:"device_id"`
 }
 
+// DrainSeries The last document number of one series, as the device stated it.
+type DrainSeries struct {
+	// Fy Financial year, four digits.
+	//
+	// Example: 2627
+	Fy string `json:"fy"`
+
+	// LastNumber Last running number the device allocated from the series; 0 when it never used it.
+	//
+	// Example: 123
+	LastNumber int `json:"last_number"`
+
+	// SeriesId Client-generated, time-sortable UUIDv7 in lower-case canonical form (ADR-0003 policy; ULID is not accepted). The row id of an entity whose entity file declares a deterministic id (id.rule uuidv5, ADR-0014) is a UUIDv5 in the same form, so two devices that write the same natural key converge on one row.
+	//
+	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
+	SeriesId Id `json:"series_id"`
+}
+
+// DrainStatement The device-signed list of everything a revoked device holds and its last document numbers (ADR-0005 A3.3, domain tag `hostry-drain-v1`). Ordinary drain: `by` = `origin`, signed with the revoked device's key. Key loss: `by` = the adopting device, `rec` = the recovery id, signed with the new key.
+type DrainStatement struct {
+	// At Signing time, RFC 3339 UTC.
+	At string `json:"at"`
+
+	// By Signing device id.
+	By string `json:"by"`
+
+	// Kid Signing key id.
+	Kid string `json:"kid"`
+
+	// Origin The drained device.
+	Origin string `json:"origin"`
+
+	// Rec Recovery record id (key loss only).
+	Rec *string `json:"rec,omitempty"`
+
+	// Series Every series in the device's pack, in the fields of a `series_close` record; 0 when never used.
+	Series []struct {
+		// Code Three-character series code.
+		Code string `json:"code"`
+
+		// Fy Financial year, four digits.
+		Fy string `json:"fy"`
+
+		// LastNumber Last running number allocated from the series, 0 when never used.
+		LastNumber int64 `json:"last_number"`
+
+		// SeriesId Series id.
+		SeriesId string `json:"series_id"`
+	} `json:"series"`
+
+	// Sig ES256 of "hostry-drain-v1\n" + canonical JSON of the statement without `sig`.
+	Sig string `json:"sig"`
+
+	// Streams Every stream in which the device's log holds an own-origin op, with its head.
+	Streams []struct {
+		// H Hash of that op.
+		H string `json:"h"`
+
+		// Seq Last own-origin seq in the stream.
+		Seq int64 `json:"seq"`
+
+		// Stream Stream.
+		Stream string `json:"stream"`
+	} `json:"streams"`
+}
+
 // DrainToken The only credential a revoked device receives: valid 5 minutes for quarantine upload and the wipe-order endpoint.
 type DrainToken struct {
 	// AccessToken ES256 drain token, not refreshable.
@@ -1723,6 +2093,157 @@ type DrainToken struct {
 	ExpiresAt Timestamp `json:"expires_at"`
 }
 
+// EntitlementSnapshot What an organisation is entitled to at one moment (ADR-0003 section 7, ADR-0008 S5), the shape carried by tenancy `getEntitlements` and by the `entitlements` claim of the offline pack. It never gates trading (ADR-0014 T10): an absent, stale or expired snapshot changes which optional features an app offers, never whether a sale, print or day close completes. Billing state (overdue, unpaid) is not part of it.
+type EntitlementSnapshot struct {
+	// AsOf Instant the snapshot was read from tenancy, UTC.
+	//
+	// Example: 2026-11-24T13:05:11.120Z
+	AsOf time.Time `json:"as_of"`
+
+	// EntitlementsV Version of the snapshot, per organisation, increased by every plan change and every organisation status change. A device keeps the highest version it has seen.
+	//
+	// Example: 3
+	EntitlementsV int `json:"entitlements_v"`
+
+	// Features Feature keys granted, sorted. An app ignores a key it does not know and treats a key that is not listed as not granted.
+	Features []string `json:"features"`
+
+	// Limits Quantities the plan includes, by name. Informational on a device, a limit is never enforced against a sale. Unknown names are ignored.
+	//
+	// Example: {"outlets":1}
+	Limits map[string]int `json:"limits"`
+
+	// OrganisationStatus Lifecycle status of the organisation. `suspended` takes effect on a device only when it holds no day in progress (ADR-0014 A1.2, BR-A1-71).
+	//
+	// Example: active
+	OrganisationStatus EntitlementSnapshotOrganisationStatus `json:"organisation_status"`
+
+	// PlanKey Plan key of the current subscription. Absent when the organisation has no subscription.
+	//
+	// Example: table_service
+	PlanKey *string `json:"plan_key,omitempty"`
+
+	// PlanVersion Plan version of the current subscription. Absent when there is no subscription.
+	//
+	// Example: 1
+	PlanVersion *int `json:"plan_version,omitempty"`
+
+	// ValidUntil Instant after which the snapshot is stale and the device refreshes it when online. Absent in A1 because plan entitlements carry no expiry (BR-A1-61). Stale never removes a feature or blocks trading.
+	//
+	// Example: 2026-12-31T00:00:00Z
+	ValidUntil *time.Time `json:"valid_until,omitempty"`
+}
+
+// EntitlementSnapshotOrganisationStatus Lifecycle status of the organisation. `suspended` takes effect on a device only when it holds no day in progress (ADR-0014 A1.2, BR-A1-71).
+//
+// Example: active
+type EntitlementSnapshotOrganisationStatus string
+
+// HubPackClaims Payload of the signed offline pack of a device of kind `hub` (ADR-0002 A3.4 item 3). Holds its LAN credential, `pack_v`, member ids with status and permissions, the outlet's revoked device ids, the intent table version, the current and next identity keys, the gateway's op-signing key, `issued_at` and `offline_valid_until`. It never holds display names, PIN verifiers or salts, series codes or manual books, so it carries no secret and the hub may show it to a device it refuses as revoked (ADR-0005 section 4 item 2). The hub fetches it at every cloud contact with a device-key assertion (getDeviceOfflinePack) and never hands packs to devices.
+//
+// Example: {"device":{"brand_id":"0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a6a","credential":"cred.jws.example","device_id":"0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5f","kid":"dev-4a5f-1","kind":"hub","outlet_id":"0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a61","public_key":{"crv":"P-256","kty":"EC","x":"f83OJ3D2xF1Bg8vub9tLe1gHMzV76e8Tus9uPHvRVEU","y":"x_FEzRu9m36HLN_tue659LNpXW6pCyStikYjKIWI5a0"},"store":"protected"},"identity_public_keys":[{"alg":"ES256","crv":"P-256","kid":"k-2026-09","kty":"EC","use":"sig","x":"f83OJ3D2xF1Bg8vub9tLe1gHMzV76e8Tus9uPHvRVEU","y":"x_FEzRu9m36HLN_tue659LNpXW6pCyStikYjKIWI5a0"}],"intent_table_version":3,"issued_at":"2026-11-24T13:05:11.120Z","issuer_env":"dev","members":[{"member_id":"0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a64","permissions":["order.create"],"status":"active"}],"offline_valid_until":"2026-12-08T13:05:11.120Z","op_signing_public_key":{"alg":"ES256","crv":"P-256","kid":"o-2026-09","kty":"EC","use":"sig","x":"f83OJ3D2xF1Bg8vub9tLe1gHMzV76e8Tus9uPHvRVEU","y":"x_FEzRu9m36HLN_tue659LNpXW6pCyStikYjKIWI5a0"},"organisation_id":"0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a60","pack_v":7,"peers":[{"credential":"cred.jws.example","device_id":"0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5e","kid":"dev-4a5e-1","kind":"pos","public_key":{"crv":"P-256","kty":"EC","x":"f83OJ3D2xF1Bg8vub9tLe1gHMzV76e8Tus9uPHvRVEU","y":"x_FEzRu9m36HLN_tue659LNpXW6pCyStikYjKIWI5a0"},"store":"protected"}],"revoked_device_ids":[]}
+type HubPackClaims struct {
+	// Device The device's own credential, as identity signs it for the sync gateway (the same `kid`, `brand_id`, `kind` and `store` as `getDeviceCredential`). The offline shell stamps `kid` into the seals and endorsements it makes and `brand_id` into the stream it may write (ADR-0005 A3.2 row 1, ADR-0014 A3.4). `credential` is the same credential as the LAN credential (ADR-0002 A3.4 item 1); every pack of every kind carries the device's own.
+	Device PackDevice `json:"device"`
+
+	// IdentityPublicKeys Current and next identity public keys.
+	IdentityPublicKeys []Jwk `json:"identity_public_keys"`
+
+	// IntentTableVersion Version of the signed intent table.
+	//
+	// Example: 3
+	IntentTableVersion int `json:"intent_table_version"`
+
+	// IssuedAt RFC 3339 instant in UTC.
+	//
+	// Example: 2026-11-24T13:05:11.120Z
+	IssuedAt Timestamp `json:"issued_at"`
+
+	// IssuerEnv The environment of the identity that signed the pack (its HOSTRY_ENV), claimed in every pack. A build that is not a development build refuses a pack whose `issuer_env` is not `live`; a browser build refuses any pack whose `issuer_env` is not `dev` when it is itself a development build, and refuses every non-`live` issuer otherwise. The claim is signed with the pack, so a pack from a dev issuer cannot pass for a live one.
+	//
+	// Example: dev
+	IssuerEnv IssuerEnv `json:"issuer_env"`
+
+	// Members Members allowed at the outlet, ids only.
+	Members []HubPackMember `json:"members"`
+
+	// OfflineValidUntil RFC 3339 instant in UTC.
+	//
+	// Example: 2026-11-24T13:05:11.120Z
+	OfflineValidUntil Timestamp `json:"offline_valid_until"`
+
+	// OpSigningPublicKey One published signing key (RFC 7517).
+	OpSigningPublicKey Jwk `json:"op_signing_public_key"`
+
+	// OrganisationId Client-generated, time-sortable UUIDv7 in lower-case canonical form (ADR-0003 policy; ULID is not accepted). The row id of an entity whose entity file declares a deterministic id (id.rule uuidv5, ADR-0014) is a UUIDv5 in the same form, so two devices that write the same natural key converge on one row.
+	//
+	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
+	OrganisationId Id `json:"organisation_id"`
+
+	// PackV Pack version.
+	//
+	// Example: 7
+	PackV int `json:"pack_v"`
+
+	// Peers The other devices of the outlet as identity knows them at issue (active, not revoked, any kind but `hub`), so a device can relay to a peer tablet-to-tablet with no cloud contact first. Each entry is the same data as that peer's own `PackDevice`; an entry holds no member data. A peer revoked later is learned from `revoked_device_ids` of a newer pack or from the cloud.
+	Peers []HubPackPeer `json:"peers"`
+
+	// RevokedDeviceIds Revoked device ids for the outlet.
+	RevokedDeviceIds []Id `json:"revoked_device_ids"`
+}
+
+// HubPackMember A member as a hub pack lists it, for the structural checks of ADR-0002 S8 only. No display name, PIN salt, verifier or version; a hub holds nothing a PIN guess could use.
+type HubPackMember struct {
+	// MemberId Client-generated, time-sortable UUIDv7 in lower-case canonical form (ADR-0003 policy; ULID is not accepted). The row id of an entity whose entity file declares a deterministic id (id.rule uuidv5, ADR-0014) is a UUIDv5 in the same form, so two devices that write the same natural key converge on one row.
+	//
+	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
+	MemberId Id `json:"member_id"`
+
+	// Permissions Effective permission strings at this outlet.
+	Permissions []string `json:"permissions"`
+
+	// Status Member state.
+	//
+	// Example: active
+	Status HubPackMemberStatus `json:"status"`
+}
+
+// HubPackMemberStatus Member state.
+//
+// Example: active
+type HubPackMemberStatus string
+
+// HubPackPeer A peer device of the hub's outlet as a hub pack lists it, so offline tablet-to-tablet relay needs no cloud contact first. The same facts as the peer's `PackDevice`, without its outlet and brand (those are the hub's).
+type HubPackPeer struct {
+	// Credential The peer's identity-signed LAN credential as a compact JWS (as `PackDevice.credential`), with `not_after` = this pack's `offline_valid_until`.
+	//
+	// Example: cred.jws.example
+	Credential string `json:"credential"`
+
+	// DeviceId Client-generated, time-sortable UUIDv7 in lower-case canonical form (ADR-0003 policy; ULID is not accepted). The row id of an entity whose entity file declares a deterministic id (id.rule uuidv5, ADR-0014) is a UUIDv5 in the same form, so two devices that write the same natural key converge on one row.
+	//
+	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
+	DeviceId Id `json:"device_id"`
+
+	// Kid Key id of the peer's own credential (one key per device id for life, ADR-0002 S7).
+	//
+	// Example: dev-4a5e-1
+	Kid string `json:"kid"`
+
+	// Kind Device kind (ADR-0005 section 4).
+	//
+	// Example: pos
+	Kind DeviceKind `json:"kind"`
+
+	// PublicKey Public key as a JWK (RFC 7517), P-256 only. Private key material is never sent.
+	PublicKey PublicJwk `json:"public_key"`
+
+	// Store Whether the device's local store is protected: `protected` is an encrypted store (SQLCipher with a keystore-held key on a device; the hub's column encryption with a tier other than `dev`), `unprotected` anything else (the browser build, a hub with a `dev` key file). Declared by the build at activation, signed into the credential, fixed for the life of the device id (ADR-0002 A3.5 item 1). It is the build's own statement: it guards against a wrong build, not a modified one. Identity refuses `unprotected` outside HOSTRY_ENV dev, test and ci (422 store.unprotected_refused). Another origin's personal data goes only to `protected` devices.
+	//
+	// Example: protected
+	Store StoreProtection `json:"store"`
+}
+
 // Id Client-generated, time-sortable UUIDv7 in lower-case canonical form (ADR-0003 policy; ULID is not accepted). The row id of an entity whose entity file declares a deterministic id (id.rule uuidv5, ADR-0014) is a UUIDv5 in the same form, so two devices that write the same natural key converge on one row.
 //
 // Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
@@ -1732,6 +2253,11 @@ type Id = string
 //
 // Example: pending
 type InvitationStatus string
+
+// IssuerEnv The environment of the identity that signed the pack (its HOSTRY_ENV), claimed in every pack. A build that is not a development build refuses a pack whose `issuer_env` is not `live`; a browser build refuses any pack whose `issuer_env` is not `dev` when it is itself a development build, and refuses every non-`live` issuer otherwise. The claim is signed with the pack, so a pack from a dev issuer cannot pass for a live one.
+//
+// Example: dev
+type IssuerEnv string
 
 // Jwk One published signing key (RFC 7517).
 type Jwk struct {
@@ -1797,7 +2323,7 @@ type Jwks struct {
 	Keys []Jwk `json:"keys"`
 }
 
-// KeyProtection Protection tier of the device key, reported by the device at registration. Information, not proof, and no permission depends on it (ADR-0005 A1).
+// KeyProtection Protection tier of the device key, reported by the device at registration. Information, not proof, and no permission depends on it (ADR-0005 A1). The hub's `dev` key file (CI and the soak, ADR-0002 A3.2 item 3) reports os-software here and `store` unprotected in its credential.
 //
 // Example: hardware
 type KeyProtection string
@@ -1846,6 +2372,32 @@ type Member struct {
 // Example: active
 type MemberStatus string
 
+// MemberGrants A member's status and effective permissions at an outlet now (ADR-0005 A3.2 row 3).
+type MemberGrants struct {
+	// MemberId Client-generated, time-sortable UUIDv7 in lower-case canonical form (ADR-0003 policy; ULID is not accepted). The row id of an entity whose entity file declares a deterministic id (id.rule uuidv5, ADR-0014) is a UUIDv5 in the same form, so two devices that write the same natural key converge on one row.
+	//
+	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
+	MemberId Id `json:"member_id"`
+
+	// OutletId Client-generated, time-sortable UUIDv7 in lower-case canonical form (ADR-0003 policy; ULID is not accepted). The row id of an entity whose entity file declares a deterministic id (id.rule uuidv5, ADR-0014) is a UUIDv5 in the same form, so two devices that write the same natural key converge on one row.
+	//
+	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
+	OutletId Id `json:"outlet_id"`
+
+	// Permissions Effective permission strings at the outlet now; empty for a removed member.
+	Permissions []string `json:"permissions"`
+
+	// RemovedAt When the member was removed, when removed.
+	//
+	// Example: 2026-11-24T13:05:11.120Z
+	RemovedAt *Timestamp `json:"removed_at,omitempty"`
+
+	// Status Member state (as in a pack).
+	//
+	// Example: active
+	Status string `json:"status"`
+}
+
 // MemberPage A page of members.
 type MemberPage struct {
 	// Items Members on this page.
@@ -1880,15 +2432,15 @@ type MobileMasked = string
 
 // OfflinePack A signed offline pack. Clients verify jws and use only its payload.
 type OfflinePack struct {
-	// Claims Payload of the signed offline pack (ADR-0005 section 6, A2.6).
-	Claims OfflinePackClaims `json:"claims"`
+	// Claims OfflinePackClaims for every device kind but `hub`; HubPackClaims for a `hub` (ADR-0002 A3.4 item 3).
+	Claims OfflinePack_Claims `json:"claims"`
 
 	// IssuedAt RFC 3339 instant in UTC.
 	//
 	// Example: 2026-11-24T13:05:11.120Z
 	IssuedAt Timestamp `json:"issued_at"`
 
-	// Jws Compact ES256 JWS whose payload is OfflinePackClaims.
+	// Jws Compact ES256 JWS whose payload is OfflinePackClaims, or HubPackClaims for a hub. Header `{"alg":"ES256","kid":<kid>,"typ":"hostry-pack+jws"}`; payload = the RFC 8785 JSON of the claims. It is signed with an identity key published in `identity_public_keys` (the claim of every pack: the current and the next key, also served by the identity JWKS), so a hub or device verifies the whole pack with keys it already holds and refuses a pack whose `kid` is not among them. The `credential` strings inside are themselves JWS (`hostry-cred+jws`) under the same keys.
 	//
 	// Example: pack.jws.example
 	Jws string `json:"jws"`
@@ -1904,6 +2456,11 @@ type OfflinePack struct {
 	PackV int `json:"pack_v"`
 }
 
+// OfflinePack_Claims OfflinePackClaims for every device kind but `hub`; HubPackClaims for a `hub` (ADR-0002 A3.4 item 3).
+type OfflinePack_Claims struct {
+	union json.RawMessage
+}
+
 // OfflinePackClaims Payload of the signed offline pack (ADR-0005 section 6, A2.6).
 type OfflinePackClaims struct {
 	// CatalogueVersion Permission catalogue version.
@@ -1911,26 +2468,11 @@ type OfflinePackClaims struct {
 	// Example: 1
 	CatalogueVersion int `json:"catalogue_version"`
 
-	// Device The device's own credential.
-	Device struct {
-		// DeviceId Client-generated, time-sortable UUIDv7 in lower-case canonical form (ADR-0003 policy; ULID is not accepted). The row id of an entity whose entity file declares a deterministic id (id.rule uuidv5, ADR-0014) is a UUIDv5 in the same form, so two devices that write the same natural key converge on one row.
-		//
-		// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
-		DeviceId Id `json:"device_id"`
+	// Device The device's own credential, as identity signs it for the sync gateway (the same `kid`, `brand_id`, `kind` and `store` as `getDeviceCredential`). The offline shell stamps `kid` into the seals and endorsements it makes and `brand_id` into the stream it may write (ADR-0005 A3.2 row 1, ADR-0014 A3.4). `credential` is the same credential as the LAN credential (ADR-0002 A3.4 item 1); every pack of every kind carries the device's own.
+	Device PackDevice `json:"device"`
 
-		// Kind Device kind (ADR-0005 section 4).
-		//
-		// Example: pos
-		Kind DeviceKind `json:"kind"`
-
-		// OutletId Client-generated, time-sortable UUIDv7 in lower-case canonical form (ADR-0003 policy; ULID is not accepted). The row id of an entity whose entity file declares a deterministic id (id.rule uuidv5, ADR-0014) is a UUIDv5 in the same form, so two devices that write the same natural key converge on one row.
-		//
-		// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
-		OutletId Id `json:"outlet_id"`
-
-		// PublicKey Public key as a JWK (RFC 7517), P-256 only. Private key material is never sent.
-		PublicKey PublicJwk `json:"public_key"`
-	} `json:"device"`
+	// Entitlements The organisation's entitlement snapshot when the pack was issued (tenancy `getEntitlements`), refreshed into a newer pack on `tenancy.subscription.changed`. Optional so an older pack still validates; an app treats an absent snapshot as "no optional feature known" and still trades (ADR-0014 T10). Never gates a sale, print or day close.
+	Entitlements *EntitlementSnapshot `json:"entitlements,omitempty"`
 
 	// IdentityPublicKeys Current and next identity public keys.
 	IdentityPublicKeys []Jwk `json:"identity_public_keys"`
@@ -1949,6 +2491,14 @@ type OfflinePackClaims struct {
 	//
 	// Example: 2026-11-24T13:05:11.120Z
 	IssuedAt Timestamp `json:"issued_at"`
+
+	// IssuerEnv The environment of the identity that signed the pack (its HOSTRY_ENV), claimed in every pack. A build that is not a development build refuses a pack whose `issuer_env` is not `live`; a browser build refuses any pack whose `issuer_env` is not `dev` when it is itself a development build, and refuses every non-`live` issuer otherwise. The claim is signed with the pack, so a pack from a dev issuer cannot pass for a live one.
+	//
+	// Example: dev
+	IssuerEnv IssuerEnv `json:"issuer_env"`
+
+	// ManualBooks The active paper bill books of the device outlet (tenancy `listOutletManualBookSeries`), entry-only. A device refuses to record a typed number whose code is in neither `series` nor here. Absent or empty when the outlet has none.
+	ManualBooks *[]PackManualBook `json:"manual_books,omitempty"`
 
 	// Members Members allowed at the outlet.
 	Members []PackMember `json:"members"`
@@ -2119,6 +2669,79 @@ type OwnerStatusList struct {
 	Items []OwnerStatusItem `json:"items"`
 }
 
+// PackDevice The device's own credential, as identity signs it for the sync gateway (the same `kid`, `brand_id`, `kind` and `store` as `getDeviceCredential`). The offline shell stamps `kid` into the seals and endorsements it makes and `brand_id` into the stream it may write (ADR-0005 A3.2 row 1, ADR-0014 A3.4). `credential` is the same credential as the LAN credential (ADR-0002 A3.4 item 1); every pack of every kind carries the device's own.
+type PackDevice struct {
+	// BrandId Brand of the outlet, read from tenancy at activation and fixed for the device's life (ADR-0014 A3.4).
+	//
+	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
+	BrandId Id `json:"brand_id"`
+
+	// Credential The LAN credential: the device's identity-signed credential as a compact JWS (ES256, header typ `hostry-cred+jws` and the identity `kid`; payload the RFC 8785 JSON of the Credential in sync/protocol-v1.md, `LAN credential`), with `not_after` = the pack's `offline_valid_until` and the `store` claim. It holds no member data, so a device may show it to any peer, and a hub may show it to a device it refuses. Re-issued with every pack.
+	//
+	// Example: cred.jws.example
+	Credential string `json:"credential"`
+
+	// DeviceId Client-generated, time-sortable UUIDv7 in lower-case canonical form (ADR-0003 policy; ULID is not accepted). The row id of an entity whose entity file declares a deterministic id (id.rule uuidv5, ADR-0014) is a UUIDv5 in the same form, so two devices that write the same natural key converge on one row.
+	//
+	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
+	DeviceId Id `json:"device_id"`
+
+	// Kid Key id of the device's own credential, the one the gateway holds for `device_id` (one key per device id for life, ADR-0002 S7). A seal, endorsement or drain statement the device makes names this `kid`.
+	//
+	// Example: dev-4a5e-1
+	Kid string `json:"kid"`
+
+	// Kind Device kind (ADR-0005 section 4).
+	//
+	// Example: pos
+	Kind DeviceKind `json:"kind"`
+
+	// OutletId Client-generated, time-sortable UUIDv7 in lower-case canonical form (ADR-0003 policy; ULID is not accepted). The row id of an entity whose entity file declares a deterministic id (id.rule uuidv5, ADR-0014) is a UUIDv5 in the same form, so two devices that write the same natural key converge on one row.
+	//
+	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
+	OutletId Id `json:"outlet_id"`
+
+	// PublicKey Public key as a JWK (RFC 7517), P-256 only. Private key material is never sent.
+	PublicKey PublicJwk `json:"public_key"`
+
+	// Store Whether the device's local store is protected: `protected` is an encrypted store (SQLCipher with a keystore-held key on a device; the hub's column encryption with a tier other than `dev`), `unprotected` anything else (the browser build, a hub with a `dev` key file). Declared by the build at activation, signed into the credential, fixed for the life of the device id (ADR-0002 A3.5 item 1). It is the build's own statement: it guards against a wrong build, not a modified one. Identity refuses `unprotected` outside HOSTRY_ENV dev, test and ci (422 store.unprotected_refused). Another origin's personal data goes only to `protected` devices.
+	//
+	// Example: protected
+	Store StoreProtection `json:"store"`
+}
+
+// PackGrants What one issued pack version granted to a device (ADR-0005 A3.2 row 2).
+type PackGrants struct {
+	// IssuedAt RFC 3339 instant in UTC.
+	//
+	// Example: 2026-11-24T13:05:11.120Z
+	IssuedAt Timestamp `json:"issued_at"`
+
+	// Members Each member listed in the pack with the permissions it granted.
+	Members []struct {
+		// MemberId Client-generated, time-sortable UUIDv7 in lower-case canonical form (ADR-0003 policy; ULID is not accepted). The row id of an entity whose entity file declares a deterministic id (id.rule uuidv5, ADR-0014) is a UUIDv5 in the same form, so two devices that write the same natural key converge on one row.
+		//
+		// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
+		MemberId Id `json:"member_id"`
+
+		// Permissions Permission strings the pack granted the member at the device outlet.
+		Permissions []string `json:"permissions"`
+	} `json:"members"`
+
+	// OfflineValidUntil RFC 3339 instant in UTC.
+	//
+	// Example: 2026-11-24T13:05:11.120Z
+	OfflineValidUntil Timestamp `json:"offline_valid_until"`
+
+	// PackV Pack version.
+	//
+	// Example: 7
+	PackV int `json:"pack_v"`
+
+	// SeriesCodes Series codes of that pack version.
+	SeriesCodes []string `json:"series_codes"`
+}
+
 // PackHistoryCheck Was the member and/or series code issued to the device in the given pack?
 type PackHistoryCheck struct {
 	// DeviceId Client-generated, time-sortable UUIDv7 in lower-case canonical form (ADR-0003 policy; ULID is not accepted). The row id of an entity whose entity file declares a deterministic id (id.rule uuidv5, ADR-0014) is a UUIDv5 in the same form, so two devices that write the same natural key converge on one row.
@@ -2131,10 +2754,10 @@ type PackHistoryCheck struct {
 	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
 	MemberId *Id `json:"member_id,omitempty"`
 
-	// PackV Pack version.
+	// PackV Pack version. Absent means any pack issued to the device (ADR-0005 A3.2 row 7; the quarantine case).
 	//
 	// Example: 7
-	PackV int `json:"pack_v"`
+	PackV *int `json:"pack_v,omitempty"`
 
 	// SeriesCode Series code to look up.
 	//
@@ -2158,6 +2781,19 @@ type PackHistoryVerdict struct {
 	//
 	// Example: true
 	SeriesIssued bool `json:"series_issued"`
+}
+
+// PackManualBook A registered paper bill book the device may type pages from (ADR-0014 A1.6 item 4). Typed, never allocated.
+type PackManualBook struct {
+	// Code The book's own prefix, 1 to 6 capitals and digits, unique per GSTIN.
+	//
+	// Example: BKB
+	Code string `json:"code"`
+
+	// TaxRegistrationId Client-generated, time-sortable UUIDv7 in lower-case canonical form (ADR-0003 policy; ULID is not accepted). The row id of an entity whose entity file declares a deterministic id (id.rule uuidv5, ADR-0014) is a UUIDv5 in the same form, so two devices that write the same natural key converge on one row.
+	//
+	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
+	TaxRegistrationId Id `json:"tax_registration_id"`
 }
 
 // PackMember A member usable at the device outlet. Verifier fields appear only for device kinds that offer PIN login.
@@ -2206,7 +2842,7 @@ type PackMember struct {
 // Example: active
 type PackMemberStatus string
 
-// PackSeries A document-series code given to the device (ADR-0003 section 1a).
+// PackSeries A document-series code given to the device (ADR-0003 section 1a). A billing device holds an invoice series and a `credit_note` series (tenancy `issueDocumentSeries`), and one entry-only `manual_book` row for every active paper bill book of its outlet, listed apart in `manual_books` (typed, never allocated; sync/protocol-v1.md, Manual-book entries).
 type PackSeries struct {
 	// Code Series code, unique per tax registration.
 	//
@@ -2440,6 +3076,11 @@ type ProofVerdict struct {
 	// Example: verified
 	Label ProofVerdictLabel `json:"label"`
 
+	// Locked True when the member and device pair is locked by the failed-proof cap (ADR-0005 A2.1 item 5: 10 failed proofs in 24 hours, or 5 in 15 minutes). A locked pair is answered without a check, so the answer is never an oracle for the proof; label is unverified. The count is kept by identity and shared by the pin grant and this operation; a successful sign-in never clears the 24-hour count. Absent means false.
+	//
+	// Example: false
+	Locked *bool `json:"locked,omitempty"`
+
 	// Valid Whether the proof verifies for that pin_v.
 	//
 	// Example: true
@@ -2457,6 +3098,16 @@ type ProofVerification struct {
 	//
 	// Example: sha256:cf03a846706f29a88ba61a212f79e7c224142fdd5df92fc1d7ed8bb1283fb8c8
 	ActionHash *string `json:"action_hash,omitempty"`
+
+	// ApprovalId Approval record id (kind approval). Taken, with the fields below, from the approval record of the `approval.grant` op (ADR-0005 section 8, A3.1 item 2); all are bound by the action proof.
+	//
+	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
+	ApprovalId *Id `json:"approval_id,omitempty"`
+
+	// ApprovedAt Time of the approval record (kind approval).
+	//
+	// Example: 2026-11-24T13:05:11.120Z
+	ApprovedAt *Timestamp `json:"approved_at,omitempty"`
 
 	// DeviceId Client-generated, time-sortable UUIDv7 in lower-case canonical form (ADR-0003 policy; ULID is not accepted). The row id of an entity whose entity file declares a deterministic id (id.rule uuidv5, ADR-0014) is a UUIDv5 in the same form, so two devices that write the same natural key converge on one row.
 	//
@@ -2483,6 +3134,11 @@ type ProofVerification struct {
 	// Example: 7
 	PackV int `json:"pack_v"`
 
+	// Permission Permission the approval cites (kind approval).
+	//
+	// Example: bill.void
+	Permission *string `json:"permission,omitempty"`
+
 	// PinV PIN version of the proof.
 	//
 	// Example: 2
@@ -2493,10 +3149,21 @@ type ProofVerification struct {
 	// Example: proof.example
 	Proof string `json:"proof"`
 
+	// Reason Reason on the approval record (kind approval).
+	Reason *string `json:"reason,omitempty"`
+
+	// RequesterId Member who asked for the approval; equal to member_id for an own sensitive action (kind approval).
+	//
+	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
+	RequesterId *Id `json:"requester_id,omitempty"`
+
 	// SessionId Client-generated, time-sortable UUIDv7 in lower-case canonical form (ADR-0003 policy; ULID is not accepted). The row id of an entity whose entity file declares a deterministic id (id.rule uuidv5, ADR-0014) is a UUIDv5 in the same form, so two devices that write the same natural key converge on one row.
 	//
 	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
 	SessionId *Id `json:"session_id,omitempty"`
+
+	// Target Target record the approval is for (kind approval).
+	Target *string `json:"target,omitempty"`
 }
 
 // ProofVerificationKind Proof kind.
@@ -2544,8 +3211,14 @@ type Reason = string
 
 // RecordDrain Drain report from the sync gateway.
 type RecordDrain struct {
-	// DrainedThrough Sequence stored per device stream.
+	// DrainedThrough Head per device stream, copied from the statement's `streams` (the same streams, the same `seq`).
 	DrainedThrough []StreamSequence `json:"drained_through"`
+
+	// Series The last number per series, copied from the device-signed statement (ADR-0005 A3.3 item 5). Must be exactly the series identity issued to the device (422 drain.series_mismatch, vendor alert, nothing recorded). Empty only for a device that never held a series (kds, hub).
+	Series *[]DrainSeries `json:"series,omitempty"`
+
+	// Statement The device-signed drain statement the report rests on. `series` must list exactly the series identity issued to the device (a billing device holds a pair: its tax-invoice series and its credit-note series), each with the statement's own number.
+	Statement *DrainStatement `json:"statement,omitempty"`
 }
 
 // RecoveryCancellation Cancel a pending owner recovery.
@@ -2554,6 +3227,39 @@ type RecoveryCancellation struct {
 	//
 	// Example: Not requested by me.
 	Reason *string `json:"reason,omitempty"`
+}
+
+// RecoveryCode A key-loss recovery code; the code itself is shown once (ADR-0002 A1.3 item 2).
+type RecoveryCode struct {
+	// Code 8 characters from a 32-symbol alphabet (40 bits), 10 minutes, single use; redeemed at activateDevice.
+	//
+	// Example: 7QK3M9XD
+	Code string `json:"code"`
+
+	// ExpiresAt RFC 3339 instant in UTC.
+	//
+	// Example: 2026-11-24T13:05:11.120Z
+	ExpiresAt Timestamp `json:"expires_at"`
+
+	// Id Client-generated, time-sortable UUIDv7 in lower-case canonical form (ADR-0003 policy; ULID is not accepted). The row id of an entity whose entity file declares a deterministic id (id.rule uuidv5, ADR-0014) is a UUIDv5 in the same form, so two devices that write the same natural key converge on one row.
+	//
+	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
+	Id Id `json:"id"`
+
+	// Kind Kind the new device takes (the old device's).
+	//
+	// Example: pos
+	Kind DeviceKind `json:"kind"`
+
+	// OldDeviceId The device that lost its key; the code is bound to it.
+	//
+	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
+	OldDeviceId Id `json:"old_device_id"`
+
+	// OutletId Client-generated, time-sortable UUIDv7 in lower-case canonical form (ADR-0003 policy; ULID is not accepted). The row id of an entity whose entity file declares a deterministic id (id.rule uuidv5, ADR-0014) is a UUIDv5 in the same form, so two devices that write the same natural key converge on one row.
+	//
+	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
+	OutletId Id `json:"outlet_id"`
 }
 
 // RefreshSession Rotate a refresh token. The proof is signed by the device key, so a copied token is useless elsewhere.
@@ -2581,7 +3287,7 @@ type RegisterDevice struct {
 	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
 	Id Id `json:"id"`
 
-	// KeyProtection Protection tier of the device key, reported by the device at registration. Information, not proof, and no permission depends on it (ADR-0005 A1).
+	// KeyProtection Protection tier of the device key, reported by the device at registration. Information, not proof, and no permission depends on it (ADR-0005 A1). The hub's `dev` key file (CI and the soak, ADR-0002 A3.2 item 3) reports os-software here and `store` unprotected in its credential.
 	//
 	// Example: hardware
 	KeyProtection KeyProtection `json:"key_protection"`
@@ -2613,6 +3319,11 @@ type RegisterDevice struct {
 
 	// PublicKey Public key as a JWK (RFC 7517), P-256 only. Private key material is never sent.
 	PublicKey PublicJwk `json:"public_key"`
+
+	// Store Optional; absent means `unprotected`. Fixed for the life of the device id.
+	//
+	// Example: protected
+	Store *StoreProtection `json:"store,omitempty"`
 }
 
 // RejectVendorApproval Reject or cancel an approval.
@@ -2640,6 +3351,16 @@ type Revocation struct {
 	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
 	OrganisationId Id `json:"organisation_id"`
 
+	// Reason Why a device was revoked (ADR-0005 A3.2 row 5). `key_lost` is a revocation by recovery (the old device of a key-loss recovery) and carries `recovery_id`; absent on a session. The gateway's only source of revocation.
+	//
+	// Example: revoked
+	Reason *RevocationReason `json:"reason,omitempty"`
+
+	// RecoveryId The recovery record, present when reason is key_lost.
+	//
+	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
+	RecoveryId *Id `json:"recovery_id,omitempty"`
+
 	// RevokedAt RFC 3339 instant in UTC.
 	//
 	// Example: 2026-11-24T13:05:11.120Z
@@ -2655,6 +3376,11 @@ type Revocation struct {
 	// Example: device
 	SubjectType RevocationSubjectType `json:"subject_type"`
 }
+
+// RevocationReason Why a device was revoked (ADR-0005 A3.2 row 5). `key_lost` is a revocation by recovery (the old device of a key-loss recovery) and carries `recovery_id`; absent on a session. The gateway's only source of revocation.
+//
+// Example: revoked
+type RevocationReason string
 
 // RevocationSubjectType What was revoked.
 //
@@ -2794,6 +3520,34 @@ type Session struct {
 	Tokens TokenPair `json:"tokens"`
 }
 
+// SessionFacts Fixed facts of a strong session (ADR-0005 A3.2 row 6). The end arrives on listRevocations.
+type SessionFacts struct {
+	// DeviceId Client-generated, time-sortable UUIDv7 in lower-case canonical form (ADR-0003 policy; ULID is not accepted). The row id of an entity whose entity file declares a deterministic id (id.rule uuidv5, ADR-0014) is a UUIDv5 in the same form, so two devices that write the same natural key converge on one row.
+	//
+	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
+	DeviceId *Id `json:"device_id,omitempty"`
+
+	// EndedAt When the session ended or was revoked, when it has.
+	//
+	// Example: 2026-11-24T13:05:11.120Z
+	EndedAt *Timestamp `json:"ended_at,omitempty"`
+
+	// IssuedAt RFC 3339 instant in UTC.
+	//
+	// Example: 2026-11-24T13:05:11.120Z
+	IssuedAt Timestamp `json:"issued_at"`
+
+	// MemberId Client-generated, time-sortable UUIDv7 in lower-case canonical form (ADR-0003 policy; ULID is not accepted). The row id of an entity whose entity file declares a deterministic id (id.rule uuidv5, ADR-0014) is a UUIDv5 in the same form, so two devices that write the same natural key converge on one row.
+	//
+	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
+	MemberId Id `json:"member_id"`
+
+	// SessionId Client-generated, time-sortable UUIDv7 in lower-case canonical form (ADR-0003 policy; ULID is not accepted). The row id of an entity whose entity file declares a deterministic id (id.rule uuidv5, ADR-0014) is a UUIDv5 in the same form, so two devices that write the same natural key converge on one row.
+	//
+	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
+	SessionId Id `json:"session_id"`
+}
+
 // SetPin Set or change a PIN. The body is excluded from every log and trace.
 type SetPin struct {
 	// DeviceId Client-generated, time-sortable UUIDv7 in lower-case canonical form (ADR-0003 policy; ULID is not accepted). The row id of an entity whose entity file declares a deterministic id (id.rule uuidv5, ADR-0014) is a UUIDv5 in the same form, so two devices that write the same natural key converge on one row.
@@ -2844,6 +3598,11 @@ type StartSupportSession struct {
 //
 // Example: view
 type StartSupportSessionMode string
+
+// StoreProtection Whether the device's local store is protected: `protected` is an encrypted store (SQLCipher with a keystore-held key on a device; the hub's column encryption with a tier other than `dev`), `unprotected` anything else (the browser build, a hub with a `dev` key file). Declared by the build at activation, signed into the credential, fixed for the life of the device id (ADR-0002 A3.5 item 1). It is the build's own statement: it guards against a wrong build, not a modified one. Identity refuses `unprotected` outside HOSTRY_ENV dev, test and ci (422 store.unprotected_refused). Another origin's personal data goes only to `protected` devices.
+//
+// Example: protected
+type StoreProtection string
 
 // StreamSequence Highest sequence of one device stream.
 type StreamSequence struct {
@@ -3134,7 +3893,7 @@ type VendorApproval struct {
 	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
 	Id Id `json:"id"`
 
-	// Kind What the two-person approval authorises. org_suspend, org_reinstate and org_close are executed by tenancy and tax_rule_set_publish by billing, with a vendor approval grant from the approval decision (ADR-0014 A1.3); they lapse after 24 hours, and tax_rule_set_publish concerns no organisation.
+	// Kind What the two-person approval authorises. org_suspend, org_reinstate and org_close are executed by tenancy and tax_rule_set_publish by billing, with a vendor approval grant from the approval decision (ADR-0014 A1.3); they lapse after 24 hours, and tax_rule_set_publish concerns no organisation (its grant carries org platform).
 	//
 	// Example: sign_in_code
 	Kind ApprovalKind `json:"kind"`
@@ -3149,6 +3908,11 @@ type VendorApproval struct {
 	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
 	OrganisationId *Id `json:"organisation_id,omitempty"`
 
+	// OwnerExportOffered org_close only: whether the requester confirmed the owner was offered an export (BR-A1-72); shown to the approver. Absent for every other kind.
+	//
+	// Example: true
+	OwnerExportOffered *bool `json:"owner_export_offered,omitempty"`
+
 	// Reason The requester's reason, shown to the approver (Admin A0 AC 90).
 	//
 	// Example: Owner phoned to report a lost tablet.
@@ -3159,12 +3923,17 @@ type VendorApproval struct {
 	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
 	RequestedBy Id `json:"requested_by"`
 
+	// RuleSetId The tax rule set the approval would publish (tax_rule_set_publish only); absent for every other kind.
+	//
+	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
+	RuleSetId *Id `json:"rule_set_id,omitempty"`
+
 	// State Approval state.
 	//
 	// Example: pending
 	State VendorApprovalState `json:"state"`
 
-	// Subject Human-readable statement of what approving will do, built from the stored fields, for example "Suspend organisation Example Hospitality". The approver is shown this, never requester text.
+	// Subject Human-readable statement of what approving will do, built from the stored fields, for example "Suspend organisation 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a60". Identity holds no organisation name, so an organisation is named by its id here; the admin panel shows the name beside it from tenancy. The approver is shown this, never requester text.
 	Subject *string `json:"subject,omitempty"`
 
 	// SubjectId Client-generated, time-sortable UUIDv7 in lower-case canonical form (ADR-0003 policy; ULID is not accepted). The row id of an entity whose entity file declares a deterministic id (id.rule uuidv5, ADR-0014) is a UUIDv5 in the same form, so two devices that write the same natural key converge on one row.
@@ -3188,7 +3957,7 @@ type VendorApproval struct {
 // Example: pending
 type VendorApprovalState string
 
-// VendorApprovalGrant Signed, single-use grant (vendor realm, type vendor_approval, 5 minutes) for the kinds executed by another service (ADR-0014 A1.3). Its claims are the approval id, kind, organisation or none, requester, approver and a subject hash over the fields named per kind: organisation id and target status for org_suspend, org_reinstate and org_close; rule-set id, content hash and effective date for tax_rule_set_publish. The admin service passes it to the executing service and never to the browser. If the executor refuses, the approval stays approved and a fresh grant can be issued until it lapses.
+// VendorApprovalGrant Signed, single-use grant (vendor realm, type vendor_approval, 5 minutes) for the kinds executed by another service (ADR-0014 A1.3). Its claims are the approval id, kind, organisation (the literal platform for tax_rule_set_publish), requester, approver and a subject hash over the fields named per kind: organisation id and target status for org_suspend, org_reinstate and org_close; rule-set id, content hash and effective date for tax_rule_set_publish. The admin service passes it to the executing service and never to the browser. If the executor refuses, the approval stays approved and a fresh grant can be issued with issueVendorApprovalGrant until the approval lapses.
 type VendorApprovalGrant struct {
 	// ExpiresAt RFC 3339 instant in UTC.
 	//
@@ -3299,7 +4068,7 @@ type VendorDevice struct {
 	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
 	Id Id `json:"id"`
 
-	// KeyProtection Protection tier of the device key, reported by the device at registration. Information, not proof, and no permission depends on it (ADR-0005 A1).
+	// KeyProtection Protection tier of the device key, reported by the device at registration. Information, not proof, and no permission depends on it (ADR-0005 A1). The hub's `dev` key file (CI and the soak, ADR-0002 A3.2 item 3) reports os-software here and `store` unprotected in its credential.
 	//
 	// Example: hardware
 	KeyProtection *KeyProtection `json:"key_protection,omitempty"`
@@ -3341,7 +4110,7 @@ type VendorDevicePage struct {
 
 // VendorPrincipal The signed-in vendor user and what the role allows.
 type VendorPrincipal struct {
-	// CanApproveFrom From when the account may approve (created_at plus 7 days, ADR-0005 A2.3); in the past once eligible.
+	// CanApproveFrom From when the account may approve (the date its first credential was set plus 7 days, ADR-0005 A2.3); in the past once eligible. Carried by VendorPrincipal only; VendorUser does not have it.
 	//
 	// Example: 2026-11-24T13:05:11.120Z
 	CanApproveFrom *Timestamp `json:"can_approve_from,omitempty"`
@@ -3356,7 +4125,7 @@ type VendorPrincipal struct {
 	// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
 	Id Id `json:"id"`
 
-	// LastSignInAt When the user last signed in; absent before the first sign-in.
+	// LastSignInAt When the user last signed in; absent before the first sign-in. Carried by VendorPrincipal only; VendorUser does not have it.
 	//
 	// Example: 2026-11-24T13:05:11.120Z
 	LastSignInAt *Timestamp `json:"last_sign_in_at,omitempty"`
@@ -3571,6 +4340,9 @@ type WipeOrder struct {
 	//
 	// Example: wipe.jws.example
 	Jws string `json:"jws"`
+
+	// StatementHash SHA-256 (lowercase hex) of the canonical JSON of the device-signed drain statement this order rests on (ADR-0005 A3.3 item 6). The shell wipes only when it is the hash of a statement this device signed and the statement covers every local op. Present on every wipe order issued from now on; a key-loss recovery has no wipe order.
+	StatementHash *string `json:"statement_hash,omitempty"`
 }
 
 // ApprovalToken defines model for ApprovalToken.
@@ -3585,6 +4357,11 @@ type IdempotencyKey = string
 // Limit defines model for Limit.
 type Limit = int
 
+// OutletScope Client-generated, time-sortable UUIDv7 in lower-case canonical form (ADR-0003 policy; ULID is not accepted). The row id of an entity whose entity file declares a deterministic id (id.rule uuidv5, ADR-0014) is a UUIDv5 in the same form, so two devices that write the same natural key converge on one row.
+//
+// Example: 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
+type OutletScope = Id
+
 // VendorClientAddress defines model for VendorClientAddress.
 type VendorClientAddress = string
 
@@ -3596,6 +4373,9 @@ type ActivationInvalid = Problem
 
 // ApprovalConflict RFC 9457 problem details. `type` is a stable URI per error kind.
 type ApprovalConflict = Problem
+
+// ApprovalNotExecutable RFC 9457 problem details. `type` is a stable URI per error kind.
+type ApprovalNotExecutable = Problem
 
 // ApprovalRequired RFC 9457 problem details. `type` is a stable URI per error kind.
 type ApprovalRequired = Problem
@@ -3636,6 +4416,9 @@ type SupportSessionConflict = Problem
 // SwitchOwnerRole RFC 9457 problem details. `type` is a stable URI per error kind.
 type SwitchOwnerRole = Problem
 
+// TenancyUnavailable RFC 9457 problem details. `type` is a stable URI per error kind.
+type TenancyUnavailable = Problem
+
 // TooManyRequests RFC 9457 problem details. `type` is a stable URI per error kind.
 type TooManyRequests = Problem
 
@@ -3659,19 +4442,25 @@ type WipeNotReady = Problem
 
 // RecordDeviceDrainedParams defines parameters for RecordDeviceDrained.
 type RecordDeviceDrainedParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
+}
+
+// GetMemberGrantsParams defines parameters for GetMemberGrants.
+type GetMemberGrantsParams struct {
+	// OutletId Outlet the effective permissions are computed for.
+	OutletId Id `form:"outlet_id" json:"outlet_id"`
 }
 
 // CheckPackHistoryParams defines parameters for CheckPackHistory.
 type CheckPackHistoryParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
 // VerifyProofParams defines parameters for VerifyProof.
 type VerifyProofParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -3707,7 +4496,7 @@ type CreateVendorApprovalParams struct {
 	// XVendorClientAddress Network address of the staff member's browser, passed down by the admin service. Trusted only together with the admin service token; used for the audit record alone.
 	XVendorClientAddress *VendorClientAddress `json:"X-Vendor-Client-Address,omitempty"`
 
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -3722,7 +4511,7 @@ type CancelVendorApprovalParams struct {
 	// XVendorClientAddress Network address of the staff member's browser, passed down by the admin service. Trusted only together with the admin service token; used for the audit record alone.
 	XVendorClientAddress *VendorClientAddress `json:"X-Vendor-Client-Address,omitempty"`
 
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -3731,7 +4520,7 @@ type ClaimCodeHalfParams struct {
 	// XVendorClientAddress Network address of the staff member's browser, passed down by the admin service. Trusted only together with the admin service token; used for the audit record alone.
 	XVendorClientAddress *VendorClientAddress `json:"X-Vendor-Client-Address,omitempty"`
 
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -3740,7 +4529,16 @@ type ApproveVendorApprovalParams struct {
 	// XVendorClientAddress Network address of the staff member's browser, passed down by the admin service. Trusted only together with the admin service token; used for the audit record alone.
 	XVendorClientAddress *VendorClientAddress `json:"X-Vendor-Client-Address,omitempty"`
 
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
+	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
+}
+
+// IssueVendorApprovalGrantParams defines parameters for IssueVendorApprovalGrant.
+type IssueVendorApprovalGrantParams struct {
+	// XVendorClientAddress Network address of the staff member's browser, passed down by the admin service. Trusted only together with the admin service token; used for the audit record alone.
+	XVendorClientAddress *VendorClientAddress `json:"X-Vendor-Client-Address,omitempty"`
+
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -3797,7 +4595,7 @@ type RevokeOrganisationDeviceParams struct {
 	// XVendorClientAddress Network address of the staff member's browser, passed down by the admin service. Trusted only together with the admin service token; used for the audit record alone.
 	XVendorClientAddress *VendorClientAddress `json:"X-Vendor-Client-Address,omitempty"`
 
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -3812,7 +4610,7 @@ type CreateOwnerInvitationParams struct {
 	// XVendorClientAddress Network address of the staff member's browser, passed down by the admin service. Trusted only together with the admin service token; used for the audit record alone.
 	XVendorClientAddress *VendorClientAddress `json:"X-Vendor-Client-Address,omitempty"`
 
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -3821,7 +4619,7 @@ type CancelOwnerInvitationParams struct {
 	// XVendorClientAddress Network address of the staff member's browser, passed down by the admin service. Trusted only together with the admin service token; used for the audit record alone.
 	XVendorClientAddress *VendorClientAddress `json:"X-Vendor-Client-Address,omitempty"`
 
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -3830,7 +4628,7 @@ type RenewOwnerInvitationParams struct {
 	// XVendorClientAddress Network address of the staff member's browser, passed down by the admin service. Trusted only together with the admin service token; used for the audit record alone.
 	XVendorClientAddress *VendorClientAddress `json:"X-Vendor-Client-Address,omitempty"`
 
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -3839,7 +4637,7 @@ type LookupOrganisationsByOwnerMobileParams struct {
 	// XVendorClientAddress Network address of the staff member's browser, passed down by the admin service. Trusted only together with the admin service token; used for the audit record alone.
 	XVendorClientAddress *VendorClientAddress `json:"X-Vendor-Client-Address,omitempty"`
 
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -3857,7 +4655,7 @@ type RenewVendorSessionParams struct {
 	// XVendorClientAddress Network address of the staff member's browser, passed down by the admin service. Trusted only together with the admin service token; used for the audit record alone.
 	XVendorClientAddress *VendorClientAddress `json:"X-Vendor-Client-Address,omitempty"`
 
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -3866,7 +4664,7 @@ type CreateVendorSessionParams struct {
 	// XVendorClientAddress Network address of the staff member's browser, passed down by the admin service. Trusted only together with the admin service token; used for the audit record alone.
 	XVendorClientAddress *VendorClientAddress `json:"X-Vendor-Client-Address,omitempty"`
 
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -3875,7 +4673,7 @@ type EndVendorSessionParams struct {
 	// XVendorClientAddress Network address of the staff member's browser, passed down by the admin service. Trusted only together with the admin service token; used for the audit record alone.
 	XVendorClientAddress *VendorClientAddress `json:"X-Vendor-Client-Address,omitempty"`
 
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -3884,7 +4682,7 @@ type CompleteVendorSetupParams struct {
 	// XVendorClientAddress Network address of the staff member's browser, passed down by the admin service. Trusted only together with the admin service token; used for the audit record alone.
 	XVendorClientAddress *VendorClientAddress `json:"X-Vendor-Client-Address,omitempty"`
 
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -3893,7 +4691,7 @@ type BeginVendorSetupParams struct {
 	// XVendorClientAddress Network address of the staff member's browser, passed down by the admin service. Trusted only together with the admin service token; used for the audit record alone.
 	XVendorClientAddress *VendorClientAddress `json:"X-Vendor-Client-Address,omitempty"`
 
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -3902,7 +4700,7 @@ type StartSupportSessionParams struct {
 	// XVendorClientAddress Network address of the staff member's browser, passed down by the admin service. Trusted only together with the admin service token; used for the audit record alone.
 	XVendorClientAddress *VendorClientAddress `json:"X-Vendor-Client-Address,omitempty"`
 
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -3917,7 +4715,7 @@ type EndSupportSessionParams struct {
 	// XVendorClientAddress Network address of the staff member's browser, passed down by the admin service. Trusted only together with the admin service token; used for the audit record alone.
 	XVendorClientAddress *VendorClientAddress `json:"X-Vendor-Client-Address,omitempty"`
 
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -3926,7 +4724,7 @@ type RenewSupportTokenParams struct {
 	// XVendorClientAddress Network address of the staff member's browser, passed down by the admin service. Trusted only together with the admin service token; used for the audit record alone.
 	XVendorClientAddress *VendorClientAddress `json:"X-Vendor-Client-Address,omitempty"`
 
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -3947,7 +4745,7 @@ type CreateVendorUserParams struct {
 	// XVendorClientAddress Network address of the staff member's browser, passed down by the admin service. Trusted only together with the admin service token; used for the audit record alone.
 	XVendorClientAddress *VendorClientAddress `json:"X-Vendor-Client-Address,omitempty"`
 
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -3956,7 +4754,7 @@ type UpdateVendorUserParams struct {
 	// XVendorClientAddress Network address of the staff member's browser, passed down by the admin service. Trusted only together with the admin service token; used for the audit record alone.
 	XVendorClientAddress *VendorClientAddress `json:"X-Vendor-Client-Address,omitempty"`
 
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -3965,13 +4763,34 @@ type ResetVendorUserTotpParams struct {
 	// XVendorClientAddress Network address of the staff member's browser, passed down by the admin service. Trusted only together with the admin service token; used for the audit record alone.
 	XVendorClientAddress *VendorClientAddress `json:"X-Vendor-Client-Address,omitempty"`
 
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
+}
+
+// ListActivationCodesParams defines parameters for ListActivationCodes.
+type ListActivationCodesParams struct {
+	// Cursor Opaque cursor from a previous response's next_cursor.
+	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// Limit Page size (default 50, maximum 200).
+	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// XOutletId Selects the outlet/property scope within the token's organisation. The tenant itself is always taken from the token, never from a header, query or body field.
+	XOutletId *OutletScope `json:"X-Outlet-Id,omitempty"`
 }
 
 // CreateActivationCodeParams defines parameters for CreateActivationCode.
 type CreateActivationCodeParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
+	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
+
+	// HostryApproval Per-operation approval token (ADR-0005 A2.2). ES256, typ approval, 5 minutes, single use; claims include op (the operationId), bh (hash of the request body) and th (target hash), so it releases only that one request on that one target. th is the lower-case hex SHA-256 over the UTF-8 text METHOD, a newline, the request path with its ids exactly as sent (no query string), a newline and the 64 hex digits of bh (no sha256: prefix), for example "POST\n/v1/members\n<bh hex>"; the verifier recomputes it from the request it received and refuses a token whose th differs (403 approval.target_mismatch). Needed when the binding is under caution and the operation is blocked.
+	HostryApproval *ApprovalToken `json:"Hostry-Approval,omitempty"`
+}
+
+// RevokeActivationCodeParams defines parameters for RevokeActivationCode.
+type RevokeActivationCodeParams struct {
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 
 	// HostryApproval Per-operation approval token (ADR-0005 A2.2). ES256, typ approval, 5 minutes, single use; claims include op (the operationId), bh (hash of the request body) and th (target hash), so it releases only that one request on that one target. th is the lower-case hex SHA-256 over the UTF-8 text METHOD, a newline, the request path with its ids exactly as sent (no query string), a newline and the 64 hex digits of bh (no sha256: prefix), for example "POST\n/v1/members\n<bh hex>"; the verifier recomputes it from the request it received and refuses a token whose th differs (403 approval.target_mismatch). Needed when the binding is under caution and the operation is blocked.
@@ -3989,13 +4808,13 @@ type ListApprovalRequestsParams struct {
 
 // CreateApprovalRequestParams defines parameters for CreateApprovalRequest.
 type CreateApprovalRequestParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
 // DecideApprovalRequestParams defines parameters for DecideApprovalRequest.
 type DecideApprovalRequestParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -4034,19 +4853,19 @@ type ListBindingsParams struct {
 
 // RejectBindingParams defines parameters for RejectBinding.
 type RejectBindingParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
 // ActivateDeviceParams defines parameters for ActivateDevice.
 type ActivateDeviceParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
 // CreateDeviceNonceParams defines parameters for CreateDeviceNonce.
 type CreateDeviceNonceParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -4067,7 +4886,16 @@ type ListDevicesParams struct {
 
 // RegisterDeviceParams defines parameters for RegisterDevice.
 type RegisterDeviceParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
+	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
+
+	// HostryApproval Per-operation approval token (ADR-0005 A2.2). ES256, typ approval, 5 minutes, single use; claims include op (the operationId), bh (hash of the request body) and th (target hash), so it releases only that one request on that one target. th is the lower-case hex SHA-256 over the UTF-8 text METHOD, a newline, the request path with its ids exactly as sent (no query string), a newline and the 64 hex digits of bh (no sha256: prefix), for example "POST\n/v1/members\n<bh hex>"; the verifier recomputes it from the request it received and refuses a token whose th differs (403 approval.target_mismatch). Needed when the binding is under caution and the operation is blocked.
+	HostryApproval *ApprovalToken `json:"Hostry-Approval,omitempty"`
+}
+
+// CreateDeviceRecoveryCodeParams defines parameters for CreateDeviceRecoveryCode.
+type CreateDeviceRecoveryCodeParams struct {
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 
 	// HostryApproval Per-operation approval token (ADR-0005 A2.2). ES256, typ approval, 5 minutes, single use; claims include op (the operationId), bh (hash of the request body) and th (target hash), so it releases only that one request on that one target. th is the lower-case hex SHA-256 over the UTF-8 text METHOD, a newline, the request path with its ids exactly as sent (no query string), a newline and the 64 hex digits of bh (no sha256: prefix), for example "POST\n/v1/members\n<bh hex>"; the verifier recomputes it from the request it received and refuses a token whose th differs (403 approval.target_mismatch). Needed when the binding is under caution and the operation is blocked.
@@ -4076,7 +4904,7 @@ type RegisterDeviceParams struct {
 
 // RevokeDeviceParams defines parameters for RevokeDevice.
 type RevokeDeviceParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 
 	// HostryApproval Per-operation approval token (ADR-0005 A2.2). ES256, typ approval, 5 minutes, single use; claims include op (the operationId), bh (hash of the request body) and th (target hash), so it releases only that one request on that one target. th is the lower-case hex SHA-256 over the UTF-8 text METHOD, a newline, the request path with its ids exactly as sent (no query string), a newline and the 64 hex digits of bh (no sha256: prefix), for example "POST\n/v1/members\n<bh hex>"; the verifier recomputes it from the request it received and refuses a token whose th differs (403 approval.target_mismatch). Needed when the binding is under caution and the operation is blocked.
@@ -4097,7 +4925,7 @@ type ListMembersParams struct {
 
 // CreateMemberParams defines parameters for CreateMember.
 type CreateMemberParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 
 	// HostryApproval Per-operation approval token (ADR-0005 A2.2). ES256, typ approval, 5 minutes, single use; claims include op (the operationId), bh (hash of the request body) and th (target hash), so it releases only that one request on that one target. th is the lower-case hex SHA-256 over the UTF-8 text METHOD, a newline, the request path with its ids exactly as sent (no query string), a newline and the 64 hex digits of bh (no sha256: prefix), for example "POST\n/v1/members\n<bh hex>"; the verifier recomputes it from the request it received and refuses a token whose th differs (403 approval.target_mismatch). Needed when the binding is under caution and the operation is blocked.
@@ -4106,7 +4934,7 @@ type CreateMemberParams struct {
 
 // UpdateMemberParams defines parameters for UpdateMember.
 type UpdateMemberParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 
 	// HostryApproval Per-operation approval token (ADR-0005 A2.2). ES256, typ approval, 5 minutes, single use; claims include op (the operationId), bh (hash of the request body) and th (target hash), so it releases only that one request on that one target. th is the lower-case hex SHA-256 over the UTF-8 text METHOD, a newline, the request path with its ids exactly as sent (no query string), a newline and the 64 hex digits of bh (no sha256: prefix), for example "POST\n/v1/members\n<bh hex>"; the verifier recomputes it from the request it received and refuses a token whose th differs (403 approval.target_mismatch). Needed when the binding is under caution and the operation is blocked.
@@ -4115,7 +4943,7 @@ type UpdateMemberParams struct {
 
 // RemoveOwnerRoleParams defines parameters for RemoveOwnerRole.
 type RemoveOwnerRoleParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 
 	// HostryApproval Per-operation approval token (ADR-0005 A2.2). ES256, typ approval, 5 minutes, single use; claims include op (the operationId), bh (hash of the request body) and th (target hash), so it releases only that one request on that one target. th is the lower-case hex SHA-256 over the UTF-8 text METHOD, a newline, the request path with its ids exactly as sent (no query string), a newline and the 64 hex digits of bh (no sha256: prefix), for example "POST\n/v1/members\n<bh hex>"; the verifier recomputes it from the request it received and refuses a token whose th differs (403 approval.target_mismatch). Needed when the binding is under caution and the operation is blocked.
@@ -4124,7 +4952,7 @@ type RemoveOwnerRoleParams struct {
 
 // AssignOwnerRoleParams defines parameters for AssignOwnerRole.
 type AssignOwnerRoleParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 
 	// HostryApproval Per-operation approval token (ADR-0005 A2.2). ES256, typ approval, 5 minutes, single use; claims include op (the operationId), bh (hash of the request body) and th (target hash), so it releases only that one request on that one target. th is the lower-case hex SHA-256 over the UTF-8 text METHOD, a newline, the request path with its ids exactly as sent (no query string), a newline and the 64 hex digits of bh (no sha256: prefix), for example "POST\n/v1/members\n<bh hex>"; the verifier recomputes it from the request it received and refuses a token whose th differs (403 approval.target_mismatch). Needed when the binding is under caution and the operation is blocked.
@@ -4133,13 +4961,13 @@ type AssignOwnerRoleParams struct {
 
 // SetPinParams defines parameters for SetPin.
 type SetPinParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
 // ClearPinLockoutParams defines parameters for ClearPinLockout.
 type ClearPinLockoutParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 
 	// HostryApproval Per-operation approval token (ADR-0005 A2.2). ES256, typ approval, 5 minutes, single use; claims include op (the operationId), bh (hash of the request body) and th (target hash), so it releases only that one request on that one target. th is the lower-case hex SHA-256 over the UTF-8 text METHOD, a newline, the request path with its ids exactly as sent (no query string), a newline and the 64 hex digits of bh (no sha256: prefix), for example "POST\n/v1/members\n<bh hex>"; the verifier recomputes it from the request it received and refuses a token whose th differs (403 approval.target_mismatch). Needed when the binding is under caution and the operation is blocked.
@@ -4148,7 +4976,7 @@ type ClearPinLockoutParams struct {
 
 // AuthorisePinResetParams defines parameters for AuthorisePinReset.
 type AuthorisePinResetParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 
 	// HostryApproval Per-operation approval token (ADR-0005 A2.2). ES256, typ approval, 5 minutes, single use; claims include op (the operationId), bh (hash of the request body) and th (target hash), so it releases only that one request on that one target. th is the lower-case hex SHA-256 over the UTF-8 text METHOD, a newline, the request path with its ids exactly as sent (no query string), a newline and the 64 hex digits of bh (no sha256: prefix), for example "POST\n/v1/members\n<bh hex>"; the verifier recomputes it from the request it received and refuses a token whose th differs (403 approval.target_mismatch). Needed when the binding is under caution and the operation is blocked.
@@ -4157,7 +4985,7 @@ type AuthorisePinResetParams struct {
 
 // CreateRoleAssignmentParams defines parameters for CreateRoleAssignment.
 type CreateRoleAssignmentParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 
 	// HostryApproval Per-operation approval token (ADR-0005 A2.2). ES256, typ approval, 5 minutes, single use; claims include op (the operationId), bh (hash of the request body) and th (target hash), so it releases only that one request on that one target. th is the lower-case hex SHA-256 over the UTF-8 text METHOD, a newline, the request path with its ids exactly as sent (no query string), a newline and the 64 hex digits of bh (no sha256: prefix), for example "POST\n/v1/members\n<bh hex>"; the verifier recomputes it from the request it received and refuses a token whose th differs (403 approval.target_mismatch). Needed when the binding is under caution and the operation is blocked.
@@ -4166,7 +4994,7 @@ type CreateRoleAssignmentParams struct {
 
 // DeleteRoleAssignmentParams defines parameters for DeleteRoleAssignment.
 type DeleteRoleAssignmentParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 
 	// HostryApproval Per-operation approval token (ADR-0005 A2.2). ES256, typ approval, 5 minutes, single use; claims include op (the operationId), bh (hash of the request body) and th (target hash), so it releases only that one request on that one target. th is the lower-case hex SHA-256 over the UTF-8 text METHOD, a newline, the request path with its ids exactly as sent (no query string), a newline and the 64 hex digits of bh (no sha256: prefix), for example "POST\n/v1/members\n<bh hex>"; the verifier recomputes it from the request it received and refuses a token whose th differs (403 approval.target_mismatch). Needed when the binding is under caution and the operation is blocked.
@@ -4175,13 +5003,13 @@ type DeleteRoleAssignmentParams struct {
 
 // CreateOtpChallengeParams defines parameters for CreateOtpChallenge.
 type CreateOtpChallengeParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
 // CancelOwnerRecoveryParams defines parameters for CancelOwnerRecovery.
 type CancelOwnerRecoveryParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -4196,7 +5024,7 @@ type ListRolesParams struct {
 
 // CreateRoleParams defines parameters for CreateRole.
 type CreateRoleParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 
 	// HostryApproval Per-operation approval token (ADR-0005 A2.2). ES256, typ approval, 5 minutes, single use; claims include op (the operationId), bh (hash of the request body) and th (target hash), so it releases only that one request on that one target. th is the lower-case hex SHA-256 over the UTF-8 text METHOD, a newline, the request path with its ids exactly as sent (no query string), a newline and the 64 hex digits of bh (no sha256: prefix), for example "POST\n/v1/members\n<bh hex>"; the verifier recomputes it from the request it received and refuses a token whose th differs (403 approval.target_mismatch). Needed when the binding is under caution and the operation is blocked.
@@ -4205,7 +5033,7 @@ type CreateRoleParams struct {
 
 // DeleteRoleParams defines parameters for DeleteRole.
 type DeleteRoleParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 
 	// HostryApproval Per-operation approval token (ADR-0005 A2.2). ES256, typ approval, 5 minutes, single use; claims include op (the operationId), bh (hash of the request body) and th (target hash), so it releases only that one request on that one target. th is the lower-case hex SHA-256 over the UTF-8 text METHOD, a newline, the request path with its ids exactly as sent (no query string), a newline and the 64 hex digits of bh (no sha256: prefix), for example "POST\n/v1/members\n<bh hex>"; the verifier recomputes it from the request it received and refuses a token whose th differs (403 approval.target_mismatch). Needed when the binding is under caution and the operation is blocked.
@@ -4214,7 +5042,7 @@ type DeleteRoleParams struct {
 
 // UpdateRoleParams defines parameters for UpdateRole.
 type UpdateRoleParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 
 	// HostryApproval Per-operation approval token (ADR-0005 A2.2). ES256, typ approval, 5 minutes, single use; claims include op (the operationId), bh (hash of the request body) and th (target hash), so it releases only that one request on that one target. th is the lower-case hex SHA-256 over the UTF-8 text METHOD, a newline, the request path with its ids exactly as sent (no query string), a newline and the 64 hex digits of bh (no sha256: prefix), for example "POST\n/v1/members\n<bh hex>"; the verifier recomputes it from the request it received and refuses a token whose th differs (403 approval.target_mismatch). Needed when the binding is under caution and the operation is blocked.
@@ -4223,37 +5051,37 @@ type UpdateRoleParams struct {
 
 // CreateSessionParams defines parameters for CreateSession.
 type CreateSessionParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
 // EndSessionParams defines parameters for EndSession.
 type EndSessionParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
 // CreateDeviceTokenParams defines parameters for CreateDeviceToken.
 type CreateDeviceTokenParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
 // CreateDrainTokenParams defines parameters for CreateDrainToken.
 type CreateDrainTokenParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
 // RefreshSessionParams defines parameters for RefreshSession.
 type RefreshSessionParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
 // SwitchMemberParams defines parameters for SwitchMember.
 type SwitchMemberParams struct {
-	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid).
+	// IdempotencyKey Client-generated unique key, 1-128 visible ASCII characters (a UUIDv7 is recommended). A replay with the same key and request returns the original status and body without repeating the effect. The same key with a different request returns 422 (code idempotency.mismatch); the same key while the first request is still in progress returns 409 (code idempotency.in_progress); an invalid key returns 422 (code idempotency.key_invalid). Records expire after 24 hours. An operation whose response carries a one-time secret (token, refresh token, code, code half, grant, offline pack) never has that response stored: its replay returns 409 (code idempotency.replay_secret) and the client repeats the operation with a new key. Token-issuing operations (sessions, refresh, device and drain tokens) are not recorded; a replay runs again and meets the credential checks.
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -4466,6 +5294,68 @@ func (t *DeviceTokenRequest) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsOfflinePackClaims returns the union data inside the OfflinePack_Claims as a OfflinePackClaims
+func (t OfflinePack_Claims) AsOfflinePackClaims() (OfflinePackClaims, error) {
+	var body OfflinePackClaims
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromOfflinePackClaims overwrites any union data inside the OfflinePack_Claims as the provided OfflinePackClaims
+func (t *OfflinePack_Claims) FromOfflinePackClaims(v OfflinePackClaims) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergeOfflinePackClaims performs a merge with any union data inside the OfflinePack_Claims, using the provided OfflinePackClaims
+func (t *OfflinePack_Claims) MergeOfflinePackClaims(v OfflinePackClaims) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsHubPackClaims returns the union data inside the OfflinePack_Claims as a HubPackClaims
+func (t OfflinePack_Claims) AsHubPackClaims() (HubPackClaims, error) {
+	var body HubPackClaims
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromHubPackClaims overwrites any union data inside the OfflinePack_Claims as the provided HubPackClaims
+func (t *OfflinePack_Claims) FromHubPackClaims(v HubPackClaims) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergeHubPackClaims performs a merge with any union data inside the OfflinePack_Claims, using the provided HubPackClaims
+func (t *OfflinePack_Claims) MergeHubPackClaims(v HubPackClaims) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t OfflinePack_Claims) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *OfflinePack_Claims) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // RequestEditorFn is the function signature for the RequestEditor callback function
 type RequestEditorFn func(ctx context.Context, req *http.Request) error
 
@@ -4540,7 +5430,16 @@ func WithRequestEditorFn(fn RequestEditorFn) ClientOption {
 // The interface specification for the client above.
 type ClientInterface interface {
 
+	// GetDeviceCredential The identity-signed credential of a device, in any state
+	//
+	// Sync gateway directory question (ADR-0005 A3.2 row 1). Answers the credential as the pack carries it, whatever the device state. One key per device id for life (ADR-0002 S7), so the gateway caches it without expiry; 404 is not cached. Never answers a credential without `brand_id`: a device row that has none yet (created before ADR-0014 A3.4) is filled once by a start-up job that asks tenancy, and until then this answers 503 `tenancy.unavailable`.
+	//
+	// Corresponds with GET /internal/v1/devices/{device_id}/credential (the `GetDeviceCredential` operationId).
+	GetDeviceCredential(ctx context.Context, deviceId Id, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// RecordDeviceDrainedWithBody Record that a device is drained
+	//
+	// The request example is verifiable: `statement.sig` verifies under the example key published in sync/conformance/v1.json (`drain_statement`, the case "recordDeviceDrained example"), and `drained_through` is exactly the statement's `streams` (stream and seq). The signature is over "hostry-drain-v1\n" + the RFC 8785 JSON of the statement without `sig` (sync/protocol-v1.md).
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4549,10 +5448,33 @@ type ClientInterface interface {
 
 	// RecordDeviceDrained Record that a device is drained
 	//
+	// The request example is verifiable: `statement.sig` verifies under the example key published in sync/conformance/v1.json (`drain_statement`, the case "recordDeviceDrained example"), and `drained_through` is exactly the statement's `streams` (stream and seq). The signature is over "hostry-drain-v1\n" + the RFC 8785 JSON of the statement without `sig` (sync/protocol-v1.md).
+	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /internal/v1/devices/{device_id}/drain (the `RecordDeviceDrained` operationId).
 	RecordDeviceDrained(ctx context.Context, deviceId Id, params *RecordDeviceDrainedParams, body RecordDeviceDrainedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetPackGrants What an issued offline pack granted
+	//
+	// Sync gateway directory question (ADR-0005 A3.2 row 2). Identity keeps the permission sets of each pack version (stored once per digest, for the same 13 months as the pack history). Immutable, so cached without expiry; 404 pack_unknown is cached for 60 seconds.
+	//
+	// Corresponds with GET /internal/v1/devices/{device_id}/packs/{pack_v}/grants (the `GetPackGrants` operationId).
+	GetPackGrants(ctx context.Context, deviceId Id, packV int, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetDeviceRecovery The key-loss recovery record of an old device
+	//
+	// Sync gateway directory question (ADR-0005 A3.2 row 4). `device_id` is the old (lost) device. Never returns the recovery code. Found records are cached without expiry (single use); 404 is not cached.
+	//
+	// Corresponds with GET /internal/v1/devices/{device_id}/recovery (the `GetDeviceRecovery` operationId).
+	GetDeviceRecovery(ctx context.Context, deviceId Id, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetMemberGrants A member's status and effective permissions at an outlet now
+	//
+	// Sync gateway directory question (ADR-0005 A3.2 row 3; section 7 question 6, "then current grants"). Cached by the gateway for 60 seconds.
+	//
+	// Corresponds with GET /internal/v1/members/{member_id}/grants (the `GetMemberGrants` operationId).
+	GetMemberGrants(ctx context.Context, memberId Id, params *GetMemberGrantsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CheckPackHistoryWithBody Was a member or series code issued to the device in a pack?
 	//
@@ -4586,6 +5508,13 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /internal/v1/revocations (the `ListRevocations` operationId).
 	ListRevocations(ctx context.Context, params *ListRevocationsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetSession The fixed facts of a strong session
+	//
+	// Sync gateway directory question (ADR-0005 A3.2 row 6; A3.1 item 5: a strong session carries no proof). The fields never change, so the gateway caches them without expiry; the end of the session arrives on listRevocations (`subject_type: session`).
+	//
+	// Corresponds with GET /internal/v1/sessions/{session_id} (the `GetSession` operationId).
+	GetSession(ctx context.Context, sessionId Id, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListVendorApprovals List vendor approvals
 	//
@@ -4651,6 +5580,13 @@ type ClientInterface interface {
 	//
 	// Corresponds with PUT /internal/v1/vendor/approvals/{approval_id}/decision (the `ApproveVendorApproval` operationId).
 	ApproveVendorApproval(ctx context.Context, approvalId Id, params *ApproveVendorApprovalParams, body ApproveVendorApprovalJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// IssueVendorApprovalGrant Issue a fresh grant for a still-approved approval
+	//
+	// The 5-minute grant returned with the decision is single-use and lapses; when the executing service refused it (or it lapsed unused) the approval stays approved until its own 24-hour expiry, and this call issues a new grant for it (ADR-0014 A2.5 item 4 assumes one grant per execution call). Only for the kinds executed by another service (org_suspend, org_reinstate, org_close, tax_rule_set_publish). The caller must be the approver of the record (the grant's approver claim equals the bearer subject), hold the kind's approve permission and still be eligible; a different vendor user, including the requester, is refused 409 approval_not_executable with reason not_approver. An approval that is not approved, has lapsed, or whose execution already succeeded is refused with the reason not_approved, lapsed or executed. identity recomputes the subject hash from the fields stored on the approval; the issue is recorded in the vendor audit with the approval id and the new grant's jti. Identity voids no earlier grant (ADR-0005 A3.4); the executing service keeps its used-grant row unique on the approval id as well as on the jti, so an approval executes once whichever grant arrives and any later grant answers 403 grant.used. Identity sets the approval executed when it consumes the executor's vendor_access.recorded event (tenancy or billing, carrying approval_id and grant_jti), about two seconds after the execution; until then it may still issue a grant, which the executor refuses.
+	//
+	// Corresponds with POST /internal/v1/vendor/approvals/{approval_id}/grants (the `IssueVendorApprovalGrant` operationId).
+	IssueVendorApprovalGrant(ctx context.Context, approvalId Id, params *IssueVendorApprovalGrantParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListVendorAuditEntries Read the vendor audit log
 	//
@@ -4869,6 +5805,13 @@ type ClientInterface interface {
 	// Corresponds with POST /internal/v1/vendor/users/{vendor_user_id}/totp-resets (the `ResetVendorUserTotp` operationId).
 	ResetVendorUserTotp(ctx context.Context, vendorUserId Id, params *ResetVendorUserTotpParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListActivationCodes List the activation codes that can still be redeemed
+	//
+	// Owner view of codes that were created and not yet redeemed, revoked or lapsed, so an owner can find an orphaned code (for example a device that lost the response of its activation). The code itself is never returned again. A code lapses 10 minutes after creation and then disappears from this list. strong_only like creation.
+	//
+	// Corresponds with GET /v1/activation-codes (the `ListActivationCodes` operationId).
+	ListActivationCodes(ctx context.Context, params *ListActivationCodesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// CreateActivationCodeWithBody Create a single-use device activation code
 	//
 	// strong_only: refused in pin and device sessions, and for 24 hours on a binding under caution unless approved. Redemption and creation are rate limited per outlet per day.
@@ -4886,6 +5829,13 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /v1/activation-codes (the `CreateActivationCode` operationId).
 	CreateActivationCode(ctx context.Context, params *CreateActivationCodeParams, body CreateActivationCodeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RevokeActivationCode Revoke an unredeemed activation code
+	//
+	// strong_only. Revokes a code that has not been redeemed; revoking one that is already revoked or has lapsed answers 200 and changes nothing. A code already redeemed is 409 activation_code_redeemed (revoke the device instead).
+	//
+	// Corresponds with DELETE /v1/activation-codes/{activation_code_id} (the `RevokeActivationCode` operationId).
+	RevokeActivationCode(ctx context.Context, activationCodeId Id, params *RevokeActivationCodeParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListApprovalRequests List approval requests the caller may decide
 	//
@@ -4944,7 +5894,7 @@ type ClientInterface interface {
 
 	// ActivateDeviceWithBody Activate a device with an activation code
 	//
-	// The owners of the organisation are notified with device name, kind, outlet and key_protection. A pending series registration that is unverified does not block registration, only billing.
+	// The owners of the organisation are notified with device name, kind, outlet and key_protection. A `hub` is activated here like any other device (ADR-0002 A3.4 item 2); the 8-character code is already bound to the outlet and kind `hub`, and the answer carries a `hub` pack (`HubPackClaims`). `store` is declared here, and `unprotected` outside HOSTRY_ENV dev, test and ci is 422 `store.unprotected_refused` and nothing is registered. In the same step identity reads the outlet's `brand_id` from tenancy (every kind, `kds` and `hub` included), stores it on the device row and signs it into the credential and the pack (ADR-0014 A3.4); tenancy unreachable is 503 and nothing is registered. A pending series registration that is unverified does not block registration, only billing. Recovery when the response was lost after the device registered, the device already holds its key, so it signs in with a device token (createDeviceToken) and fetches its pack with getDeviceOfflinePack; or it repeats this call with the same device id and public key under a new Idempotency-Key, which returns the same device and pack (a different key or device is refused 409 for a redeemed code). An unredeemed code that nobody holds can be listed and revoked by the owner (listActivationCodes, revokeActivationCode); codes lapse after 10 minutes.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4953,7 +5903,7 @@ type ClientInterface interface {
 
 	// ActivateDevice Activate a device with an activation code
 	//
-	// The owners of the organisation are notified with device name, kind, outlet and key_protection. A pending series registration that is unverified does not block registration, only billing.
+	// The owners of the organisation are notified with device name, kind, outlet and key_protection. A `hub` is activated here like any other device (ADR-0002 A3.4 item 2); the 8-character code is already bound to the outlet and kind `hub`, and the answer carries a `hub` pack (`HubPackClaims`). `store` is declared here, and `unprotected` outside HOSTRY_ENV dev, test and ci is 422 `store.unprotected_refused` and nothing is registered. In the same step identity reads the outlet's `brand_id` from tenancy (every kind, `kds` and `hub` included), stores it on the device row and signs it into the credential and the pack (ADR-0014 A3.4); tenancy unreachable is 503 and nothing is registered. A pending series registration that is unverified does not block registration, only billing. Recovery when the response was lost after the device registered, the device already holds its key, so it signs in with a device token (createDeviceToken) and fetches its pack with getDeviceOfflinePack; or it repeats this call with the same device id and public key under a new Idempotency-Key, which returns the same device and pack (a different key or device is refused 409 for a redeemed code). An unredeemed code that nobody holds can be listed and revoked by the owner (listActivationCodes, revokeActivationCode); codes lapse after 10 minutes.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -4972,7 +5922,7 @@ type ClientInterface interface {
 
 	// RegisterDeviceWithBody Register a device from a signed-in member
 	//
-	// strong_only, with the 24-hour caution rule (A2.2). Device kind and outlet come from the registering member, never from a later client claim.
+	// strong_only, with the 24-hour caution rule (A2.2). Device kind and outlet come from the registering member, never from a later client claim. Identity reads the outlet's `brand_id` from tenancy and signs it into the credential (ADR-0014 A3.4); tenancy unreachable is 503 and nothing is registered.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4981,7 +5931,7 @@ type ClientInterface interface {
 
 	// RegisterDevice Register a device from a signed-in member
 	//
-	// strong_only, with the 24-hour caution rule (A2.2). Device kind and outlet come from the registering member, never from a later client claim.
+	// strong_only, with the 24-hour caution rule (A2.2). Device kind and outlet come from the registering member, never from a later client claim. Identity reads the outlet's `brand_id` from tenancy and signs it into the credential (ADR-0014 A3.4); tenancy unreachable is 503 and nothing is registered.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -4997,6 +5947,13 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /v1/devices/{device_id}/offline-packs/latest (the `GetDeviceOfflinePack` operationId).
 	GetDeviceOfflinePack(ctx context.Context, deviceId Id, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateDeviceRecoveryCode Create a single-use recovery code for a device that lost its key
+	//
+	// Key-loss recovery, step 2 of ADR-0002 A1.3 item 2 (ADR-0005 section 4). An owner with `device.recover` picks the device in the device list, in their own app or the back office, and creates a recovery code: the format and limits of an activation code (8 characters, 10 minutes, single use), bound to the old device id. strong_only: refused in pin and device sessions, and for 24 hours on a binding under caution unless approved. The owner's session never touches the affected device; vendor support can neither create nor approve one. The code is redeemed at `activateDevice` by the new installation, which creates a new key pair: identity then, in one transaction, marks the old device revoked with reason `key_lost`, registers a new device (same outlet and kind, new id) with new series codes, writes the recovery record (`getDeviceRecovery`, single use) and issues the pack, whose credential carries `recovers` = the old id. Only a device that is not yet revoked can be recovered; a device already revoked, drained or recovered answers 409. A second code for the same device replaces the first (the earlier one lapses). Creation is rate limited per outlet per day.
+	//
+	// Corresponds with POST /v1/devices/{device_id}/recovery-codes (the `CreateDeviceRecoveryCode` operationId).
+	CreateDeviceRecoveryCode(ctx context.Context, deviceId Id, params *CreateDeviceRecoveryCodeParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// RevokeDeviceWithBody Revoke a device (it keeps only the drain path)
 	//
@@ -5313,7 +6270,26 @@ type ClientInterface interface {
 	GetVendorJwks(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 }
 
+// GetDeviceCredential The identity-signed credential of a device, in any state
+//
+// Sync gateway directory question (ADR-0005 A3.2 row 1). Answers the credential as the pack carries it, whatever the device state. One key per device id for life (ADR-0002 S7), so the gateway caches it without expiry; 404 is not cached. Never answers a credential without `brand_id`: a device row that has none yet (created before ADR-0014 A3.4) is filled once by a start-up job that asks tenancy, and until then this answers 503 `tenancy.unavailable`.
+//
+// Corresponds with GET /internal/v1/devices/{device_id}/credential (the `GetDeviceCredential` operationId).
+func (c *Client) GetDeviceCredential(ctx context.Context, deviceId Id, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetDeviceCredentialRequest(c.Server, deviceId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // RecordDeviceDrainedWithBody Record that a device is drained
+//
+// The request example is verifiable: `statement.sig` verifies under the example key published in sync/conformance/v1.json (`drain_statement`, the case "recordDeviceDrained example"), and `drained_through` is exactly the statement's `streams` (stream and seq). The signature is over "hostry-drain-v1\n" + the RFC 8785 JSON of the statement without `sig` (sync/protocol-v1.md).
 //
 // Takes any type of body and a specified content type.
 //
@@ -5332,11 +6308,64 @@ func (c *Client) RecordDeviceDrainedWithBody(ctx context.Context, deviceId Id, p
 
 // RecordDeviceDrained Record that a device is drained
 //
+// The request example is verifiable: `statement.sig` verifies under the example key published in sync/conformance/v1.json (`drain_statement`, the case "recordDeviceDrained example"), and `drained_through` is exactly the statement's `streams` (stream and seq). The signature is over "hostry-drain-v1\n" + the RFC 8785 JSON of the statement without `sig` (sync/protocol-v1.md).
+//
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /internal/v1/devices/{device_id}/drain (the `RecordDeviceDrained` operationId).
 func (c *Client) RecordDeviceDrained(ctx context.Context, deviceId Id, params *RecordDeviceDrainedParams, body RecordDeviceDrainedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewRecordDeviceDrainedRequest(c.Server, deviceId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetPackGrants What an issued offline pack granted
+//
+// Sync gateway directory question (ADR-0005 A3.2 row 2). Identity keeps the permission sets of each pack version (stored once per digest, for the same 13 months as the pack history). Immutable, so cached without expiry; 404 pack_unknown is cached for 60 seconds.
+//
+// Corresponds with GET /internal/v1/devices/{device_id}/packs/{pack_v}/grants (the `GetPackGrants` operationId).
+func (c *Client) GetPackGrants(ctx context.Context, deviceId Id, packV int, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetPackGrantsRequest(c.Server, deviceId, packV)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetDeviceRecovery The key-loss recovery record of an old device
+//
+// Sync gateway directory question (ADR-0005 A3.2 row 4). `device_id` is the old (lost) device. Never returns the recovery code. Found records are cached without expiry (single use); 404 is not cached.
+//
+// Corresponds with GET /internal/v1/devices/{device_id}/recovery (the `GetDeviceRecovery` operationId).
+func (c *Client) GetDeviceRecovery(ctx context.Context, deviceId Id, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetDeviceRecoveryRequest(c.Server, deviceId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetMemberGrants A member's status and effective permissions at an outlet now
+//
+// Sync gateway directory question (ADR-0005 A3.2 row 3; section 7 question 6, "then current grants"). Cached by the gateway for 60 seconds.
+//
+// Corresponds with GET /internal/v1/members/{member_id}/grants (the `GetMemberGrants` operationId).
+func (c *Client) GetMemberGrants(ctx context.Context, memberId Id, params *GetMemberGrantsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetMemberGrantsRequest(c.Server, memberId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -5420,6 +6449,23 @@ func (c *Client) VerifyProof(ctx context.Context, params *VerifyProofParams, bod
 // Corresponds with GET /internal/v1/revocations (the `ListRevocations` operationId).
 func (c *Client) ListRevocations(ctx context.Context, params *ListRevocationsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListRevocationsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetSession The fixed facts of a strong session
+//
+// Sync gateway directory question (ADR-0005 A3.2 row 6; A3.1 item 5: a strong session carries no proof). The fields never change, so the gateway caches them without expiry; the end of the session arrives on listRevocations (`subject_type: session`).
+//
+// Corresponds with GET /internal/v1/sessions/{session_id} (the `GetSession` operationId).
+func (c *Client) GetSession(ctx context.Context, sessionId Id, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetSessionRequest(c.Server, sessionId)
 	if err != nil {
 		return nil, err
 	}
@@ -5575,6 +6621,23 @@ func (c *Client) ApproveVendorApprovalWithBody(ctx context.Context, approvalId I
 // Corresponds with PUT /internal/v1/vendor/approvals/{approval_id}/decision (the `ApproveVendorApproval` operationId).
 func (c *Client) ApproveVendorApproval(ctx context.Context, approvalId Id, params *ApproveVendorApprovalParams, body ApproveVendorApprovalJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewApproveVendorApprovalRequest(c.Server, approvalId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// IssueVendorApprovalGrant Issue a fresh grant for a still-approved approval
+//
+// The 5-minute grant returned with the decision is single-use and lapses; when the executing service refused it (or it lapsed unused) the approval stays approved until its own 24-hour expiry, and this call issues a new grant for it (ADR-0014 A2.5 item 4 assumes one grant per execution call). Only for the kinds executed by another service (org_suspend, org_reinstate, org_close, tax_rule_set_publish). The caller must be the approver of the record (the grant's approver claim equals the bearer subject), hold the kind's approve permission and still be eligible; a different vendor user, including the requester, is refused 409 approval_not_executable with reason not_approver. An approval that is not approved, has lapsed, or whose execution already succeeded is refused with the reason not_approved, lapsed or executed. identity recomputes the subject hash from the fields stored on the approval; the issue is recorded in the vendor audit with the approval id and the new grant's jti. Identity voids no earlier grant (ADR-0005 A3.4); the executing service keeps its used-grant row unique on the approval id as well as on the jti, so an approval executes once whichever grant arrives and any later grant answers 403 grant.used. Identity sets the approval executed when it consumes the executor's vendor_access.recorded event (tenancy or billing, carrying approval_id and grant_jti), about two seconds after the execution; until then it may still issue a grant, which the executor refuses.
+//
+// Corresponds with POST /internal/v1/vendor/approvals/{approval_id}/grants (the `IssueVendorApprovalGrant` operationId).
+func (c *Client) IssueVendorApprovalGrant(ctx context.Context, approvalId Id, params *IssueVendorApprovalGrantParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewIssueVendorApprovalGrantRequest(c.Server, approvalId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -6132,6 +7195,23 @@ func (c *Client) ResetVendorUserTotp(ctx context.Context, vendorUserId Id, param
 	return c.Client.Do(req)
 }
 
+// ListActivationCodes List the activation codes that can still be redeemed
+//
+// Owner view of codes that were created and not yet redeemed, revoked or lapsed, so an owner can find an orphaned code (for example a device that lost the response of its activation). The code itself is never returned again. A code lapses 10 minutes after creation and then disappears from this list. strong_only like creation.
+//
+// Corresponds with GET /v1/activation-codes (the `ListActivationCodes` operationId).
+func (c *Client) ListActivationCodes(ctx context.Context, params *ListActivationCodesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListActivationCodesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // CreateActivationCodeWithBody Create a single-use device activation code
 //
 // strong_only: refused in pin and device sessions, and for 24 hours on a binding under caution unless approved. Redemption and creation are rate limited per outlet per day.
@@ -6160,6 +7240,23 @@ func (c *Client) CreateActivationCodeWithBody(ctx context.Context, params *Creat
 // Corresponds with POST /v1/activation-codes (the `CreateActivationCode` operationId).
 func (c *Client) CreateActivationCode(ctx context.Context, params *CreateActivationCodeParams, body CreateActivationCodeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateActivationCodeRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RevokeActivationCode Revoke an unredeemed activation code
+//
+// strong_only. Revokes a code that has not been redeemed; revoking one that is already revoked or has lapsed answers 200 and changes nothing. A code already redeemed is 409 activation_code_redeemed (revoke the device instead).
+//
+// Corresponds with DELETE /v1/activation-codes/{activation_code_id} (the `RevokeActivationCode` operationId).
+func (c *Client) RevokeActivationCode(ctx context.Context, activationCodeId Id, params *RevokeActivationCodeParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRevokeActivationCodeRequest(c.Server, activationCodeId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -6317,7 +7414,7 @@ func (c *Client) RejectBinding(ctx context.Context, bindingId Id, params *Reject
 
 // ActivateDeviceWithBody Activate a device with an activation code
 //
-// The owners of the organisation are notified with device name, kind, outlet and key_protection. A pending series registration that is unverified does not block registration, only billing.
+// The owners of the organisation are notified with device name, kind, outlet and key_protection. A `hub` is activated here like any other device (ADR-0002 A3.4 item 2); the 8-character code is already bound to the outlet and kind `hub`, and the answer carries a `hub` pack (`HubPackClaims`). `store` is declared here, and `unprotected` outside HOSTRY_ENV dev, test and ci is 422 `store.unprotected_refused` and nothing is registered. In the same step identity reads the outlet's `brand_id` from tenancy (every kind, `kds` and `hub` included), stores it on the device row and signs it into the credential and the pack (ADR-0014 A3.4); tenancy unreachable is 503 and nothing is registered. A pending series registration that is unverified does not block registration, only billing. Recovery when the response was lost after the device registered, the device already holds its key, so it signs in with a device token (createDeviceToken) and fetches its pack with getDeviceOfflinePack; or it repeats this call with the same device id and public key under a new Idempotency-Key, which returns the same device and pack (a different key or device is refused 409 for a redeemed code). An unredeemed code that nobody holds can be listed and revoked by the owner (listActivationCodes, revokeActivationCode); codes lapse after 10 minutes.
 //
 // Takes any type of body and a specified content type.
 //
@@ -6336,7 +7433,7 @@ func (c *Client) ActivateDeviceWithBody(ctx context.Context, params *ActivateDev
 
 // ActivateDevice Activate a device with an activation code
 //
-// The owners of the organisation are notified with device name, kind, outlet and key_protection. A pending series registration that is unverified does not block registration, only billing.
+// The owners of the organisation are notified with device name, kind, outlet and key_protection. A `hub` is activated here like any other device (ADR-0002 A3.4 item 2); the 8-character code is already bound to the outlet and kind `hub`, and the answer carries a `hub` pack (`HubPackClaims`). `store` is declared here, and `unprotected` outside HOSTRY_ENV dev, test and ci is 422 `store.unprotected_refused` and nothing is registered. In the same step identity reads the outlet's `brand_id` from tenancy (every kind, `kds` and `hub` included), stores it on the device row and signs it into the credential and the pack (ADR-0014 A3.4); tenancy unreachable is 503 and nothing is registered. A pending series registration that is unverified does not block registration, only billing. Recovery when the response was lost after the device registered, the device already holds its key, so it signs in with a device token (createDeviceToken) and fetches its pack with getDeviceOfflinePack; or it repeats this call with the same device id and public key under a new Idempotency-Key, which returns the same device and pack (a different key or device is refused 409 for a redeemed code). An unredeemed code that nobody holds can be listed and revoked by the owner (listActivationCodes, revokeActivationCode); codes lapse after 10 minutes.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -6385,7 +7482,7 @@ func (c *Client) ListDevices(ctx context.Context, params *ListDevicesParams, req
 
 // RegisterDeviceWithBody Register a device from a signed-in member
 //
-// strong_only, with the 24-hour caution rule (A2.2). Device kind and outlet come from the registering member, never from a later client claim.
+// strong_only, with the 24-hour caution rule (A2.2). Device kind and outlet come from the registering member, never from a later client claim. Identity reads the outlet's `brand_id` from tenancy and signs it into the credential (ADR-0014 A3.4); tenancy unreachable is 503 and nothing is registered.
 //
 // Takes any type of body and a specified content type.
 //
@@ -6404,7 +7501,7 @@ func (c *Client) RegisterDeviceWithBody(ctx context.Context, params *RegisterDev
 
 // RegisterDevice Register a device from a signed-in member
 //
-// strong_only, with the 24-hour caution rule (A2.2). Device kind and outlet come from the registering member, never from a later client claim.
+// strong_only, with the 24-hour caution rule (A2.2). Device kind and outlet come from the registering member, never from a later client claim. Identity reads the outlet's `brand_id` from tenancy and signs it into the credential (ADR-0014 A3.4); tenancy unreachable is 503 and nothing is registered.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -6441,6 +7538,23 @@ func (c *Client) GetDevice(ctx context.Context, deviceId Id, reqEditors ...Reque
 // Corresponds with GET /v1/devices/{device_id}/offline-packs/latest (the `GetDeviceOfflinePack` operationId).
 func (c *Client) GetDeviceOfflinePack(ctx context.Context, deviceId Id, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetDeviceOfflinePackRequest(c.Server, deviceId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateDeviceRecoveryCode Create a single-use recovery code for a device that lost its key
+//
+// Key-loss recovery, step 2 of ADR-0002 A1.3 item 2 (ADR-0005 section 4). An owner with `device.recover` picks the device in the device list, in their own app or the back office, and creates a recovery code: the format and limits of an activation code (8 characters, 10 minutes, single use), bound to the old device id. strong_only: refused in pin and device sessions, and for 24 hours on a binding under caution unless approved. The owner's session never touches the affected device; vendor support can neither create nor approve one. The code is redeemed at `activateDevice` by the new installation, which creates a new key pair: identity then, in one transaction, marks the old device revoked with reason `key_lost`, registers a new device (same outlet and kind, new id) with new series codes, writes the recovery record (`getDeviceRecovery`, single use) and issues the pack, whose credential carries `recovers` = the old id. Only a device that is not yet revoked can be recovered; a device already revoked, drained or recovered answers 409. A second code for the same device replaces the first (the earlier one lapses). Creation is rate limited per outlet per day.
+//
+// Corresponds with POST /v1/devices/{device_id}/recovery-codes (the `CreateDeviceRecoveryCode` operationId).
+func (c *Client) CreateDeviceRecoveryCode(ctx context.Context, deviceId Id, params *CreateDeviceRecoveryCodeParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateDeviceRecoveryCodeRequest(c.Server, deviceId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -7205,6 +8319,40 @@ func (c *Client) GetVendorJwks(ctx context.Context, reqEditors ...RequestEditorF
 	return c.Client.Do(req)
 }
 
+// NewGetDeviceCredentialRequest constructs an http.Request for the GetDeviceCredential method
+func NewGetDeviceCredentialRequest(server string, deviceId Id) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "device_id", deviceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/internal/v1/devices/" + pathParam0 + "/credential"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewRecordDeviceDrainedRequest calls the generic RecordDeviceDrained builder with application/json body
 func NewRecordDeviceDrainedRequest(server string, deviceId Id, params *RecordDeviceDrainedParams, body RecordDeviceDrainedJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -7260,6 +8408,138 @@ func NewRecordDeviceDrainedRequestWithBody(server string, deviceId Id, params *R
 
 		req.Header.Set("Idempotency-Key", headerParam0)
 
+	}
+
+	return req, nil
+}
+
+// NewGetPackGrantsRequest constructs an http.Request for the GetPackGrants method
+func NewGetPackGrantsRequest(server string, deviceId Id, packV int) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "device_id", deviceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "pack_v", packV, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/internal/v1/devices/" + pathParam0 + "/packs/" + pathParam1 + "/grants"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetDeviceRecoveryRequest constructs an http.Request for the GetDeviceRecovery method
+func NewGetDeviceRecoveryRequest(server string, deviceId Id) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "device_id", deviceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/internal/v1/devices/" + pathParam0 + "/recovery"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetMemberGrantsRequest constructs an http.Request for the GetMemberGrants method
+func NewGetMemberGrantsRequest(server string, memberId Id, params *GetMemberGrantsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "member_id", memberId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/internal/v1/members/" + pathParam0 + "/grants"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "outlet_id", params.OutletId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
 	}
 
 	return req, nil
@@ -7427,6 +8707,40 @@ func NewListRevocationsRequest(server string, params *ListRevocationsParams) (*h
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
 		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetSessionRequest constructs an http.Request for the GetSession method
+func NewGetSessionRequest(server string, sessionId Id) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "session_id", sessionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/internal/v1/sessions/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -7815,6 +9129,64 @@ func NewApproveVendorApprovalRequestWithBody(server string, approvalId Id, param
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XVendorClientAddress != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Vendor-Client-Address", *params.XVendorClientAddress, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Vendor-Client-Address", headerParam0)
+		}
+
+		var headerParam1 string
+
+		headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+		if err != nil {
+			return nil, err
+		}
+
+		req.Header.Set("Idempotency-Key", headerParam1)
+
+	}
+
+	return req, nil
+}
+
+// NewIssueVendorApprovalGrantRequest constructs an http.Request for the IssueVendorApprovalGrant method
+func NewIssueVendorApprovalGrantRequest(server string, approvalId Id, params *IssueVendorApprovalGrantParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "approval_id", approvalId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/internal/v1/vendor/approvals/" + pathParam0 + "/grants"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	if params != nil {
 
@@ -9407,6 +10779,87 @@ func NewResetVendorUserTotpRequest(server string, vendorUserId Id, params *Reset
 	return req, nil
 }
 
+// NewListActivationCodesRequest constructs an http.Request for the ListActivationCodes method
+func NewListActivationCodesRequest(server string, params *ListActivationCodesParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/activation-codes"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XOutletId != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Outlet-Id", *params.XOutletId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Outlet-Id", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewCreateActivationCodeRequest calls the generic CreateActivationCode builder with application/json body
 func NewCreateActivationCodeRequest(server string, params *CreateActivationCodeParams, body CreateActivationCodeJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -9443,6 +10896,64 @@ func NewCreateActivationCodeRequestWithBody(server string, params *CreateActivat
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		var headerParam0 string
+
+		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+		if err != nil {
+			return nil, err
+		}
+
+		req.Header.Set("Idempotency-Key", headerParam0)
+
+		if params.HostryApproval != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Hostry-Approval", *params.HostryApproval, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Hostry-Approval", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewRevokeActivationCodeRequest constructs an http.Request for the RevokeActivationCode method
+func NewRevokeActivationCodeRequest(server string, activationCodeId Id, params *RevokeActivationCodeParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "activation_code_id", activationCodeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/activation-codes/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	if params != nil {
 
@@ -10221,6 +11732,64 @@ func NewGetDeviceOfflinePackRequest(server string, deviceId Id) (*http.Request, 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateDeviceRecoveryCodeRequest constructs an http.Request for the CreateDeviceRecoveryCode method
+func NewCreateDeviceRecoveryCodeRequest(server string, deviceId Id, params *CreateDeviceRecoveryCodeParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "device_id", deviceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/devices/" + pathParam0 + "/recovery-codes"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		var headerParam0 string
+
+		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+		if err != nil {
+			return nil, err
+		}
+
+		req.Header.Set("Idempotency-Key", headerParam0)
+
+		if params.HostryApproval != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Hostry-Approval", *params.HostryApproval, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Hostry-Approval", headerParam1)
+		}
+
 	}
 
 	return req, nil
@@ -11862,7 +13431,18 @@ func WithBaseURL(baseURL string) ClientOption {
 // ClientWithResponsesInterface is the interface specification for the client with responses above.
 type ClientWithResponsesInterface interface {
 
+	// GetDeviceCredentialWithResponse The identity-signed credential of a device, in any state
+	//
+	// Sync gateway directory question (ADR-0005 A3.2 row 1). Answers the credential as the pack carries it, whatever the device state. One key per device id for life (ADR-0002 S7), so the gateway caches it without expiry; 404 is not cached. Never answers a credential without `brand_id`: a device row that has none yet (created before ADR-0014 A3.4) is filled once by a start-up job that asks tenancy, and until then this answers 503 `tenancy.unavailable`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /internal/v1/devices/{device_id}/credential (the `GetDeviceCredential` operationId).
+	GetDeviceCredentialWithResponse(ctx context.Context, deviceId Id, reqEditors ...RequestEditorFn) (*GetDeviceCredentialResponse, error)
+
 	// RecordDeviceDrainedWithBodyWithResponse Record that a device is drained
+	//
+	// The request example is verifiable: `statement.sig` verifies under the example key published in sync/conformance/v1.json (`drain_statement`, the case "recordDeviceDrained example"), and `drained_through` is exactly the statement's `streams` (stream and seq). The signature is over "hostry-drain-v1\n" + the RFC 8785 JSON of the statement without `sig` (sync/protocol-v1.md).
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -11871,10 +13451,39 @@ type ClientWithResponsesInterface interface {
 
 	// RecordDeviceDrainedWithResponse Record that a device is drained
 	//
+	// The request example is verifiable: `statement.sig` verifies under the example key published in sync/conformance/v1.json (`drain_statement`, the case "recordDeviceDrained example"), and `drained_through` is exactly the statement's `streams` (stream and seq). The signature is over "hostry-drain-v1\n" + the RFC 8785 JSON of the statement without `sig` (sync/protocol-v1.md).
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /internal/v1/devices/{device_id}/drain (the `RecordDeviceDrained` operationId).
 	RecordDeviceDrainedWithResponse(ctx context.Context, deviceId Id, params *RecordDeviceDrainedParams, body RecordDeviceDrainedJSONRequestBody, reqEditors ...RequestEditorFn) (*RecordDeviceDrainedResponse, error)
+
+	// GetPackGrantsWithResponse What an issued offline pack granted
+	//
+	// Sync gateway directory question (ADR-0005 A3.2 row 2). Identity keeps the permission sets of each pack version (stored once per digest, for the same 13 months as the pack history). Immutable, so cached without expiry; 404 pack_unknown is cached for 60 seconds.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /internal/v1/devices/{device_id}/packs/{pack_v}/grants (the `GetPackGrants` operationId).
+	GetPackGrantsWithResponse(ctx context.Context, deviceId Id, packV int, reqEditors ...RequestEditorFn) (*GetPackGrantsResponse, error)
+
+	// GetDeviceRecoveryWithResponse The key-loss recovery record of an old device
+	//
+	// Sync gateway directory question (ADR-0005 A3.2 row 4). `device_id` is the old (lost) device. Never returns the recovery code. Found records are cached without expiry (single use); 404 is not cached.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /internal/v1/devices/{device_id}/recovery (the `GetDeviceRecovery` operationId).
+	GetDeviceRecoveryWithResponse(ctx context.Context, deviceId Id, reqEditors ...RequestEditorFn) (*GetDeviceRecoveryResponse, error)
+
+	// GetMemberGrantsWithResponse A member's status and effective permissions at an outlet now
+	//
+	// Sync gateway directory question (ADR-0005 A3.2 row 3; section 7 question 6, "then current grants"). Cached by the gateway for 60 seconds.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /internal/v1/members/{member_id}/grants (the `GetMemberGrants` operationId).
+	GetMemberGrantsWithResponse(ctx context.Context, memberId Id, params *GetMemberGrantsParams, reqEditors ...RequestEditorFn) (*GetMemberGrantsResponse, error)
 
 	// CheckPackHistoryWithBodyWithResponse Was a member or series code issued to the device in a pack?
 	//
@@ -11910,6 +13519,15 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /internal/v1/revocations (the `ListRevocations` operationId).
 	ListRevocationsWithResponse(ctx context.Context, params *ListRevocationsParams, reqEditors ...RequestEditorFn) (*ListRevocationsResponse, error)
+
+	// GetSessionWithResponse The fixed facts of a strong session
+	//
+	// Sync gateway directory question (ADR-0005 A3.2 row 6; A3.1 item 5: a strong session carries no proof). The fields never change, so the gateway caches them without expiry; the end of the session arrives on listRevocations (`subject_type: session`).
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /internal/v1/sessions/{session_id} (the `GetSession` operationId).
+	GetSessionWithResponse(ctx context.Context, sessionId Id, reqEditors ...RequestEditorFn) (*GetSessionResponse, error)
 
 	// ListVendorApprovalsWithResponse List vendor approvals
 	//
@@ -11981,6 +13599,15 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PUT /internal/v1/vendor/approvals/{approval_id}/decision (the `ApproveVendorApproval` operationId).
 	ApproveVendorApprovalWithResponse(ctx context.Context, approvalId Id, params *ApproveVendorApprovalParams, body ApproveVendorApprovalJSONRequestBody, reqEditors ...RequestEditorFn) (*ApproveVendorApprovalResponse, error)
+
+	// IssueVendorApprovalGrantWithResponse Issue a fresh grant for a still-approved approval
+	//
+	// The 5-minute grant returned with the decision is single-use and lapses; when the executing service refused it (or it lapsed unused) the approval stays approved until its own 24-hour expiry, and this call issues a new grant for it (ADR-0014 A2.5 item 4 assumes one grant per execution call). Only for the kinds executed by another service (org_suspend, org_reinstate, org_close, tax_rule_set_publish). The caller must be the approver of the record (the grant's approver claim equals the bearer subject), hold the kind's approve permission and still be eligible; a different vendor user, including the requester, is refused 409 approval_not_executable with reason not_approver. An approval that is not approved, has lapsed, or whose execution already succeeded is refused with the reason not_approved, lapsed or executed. identity recomputes the subject hash from the fields stored on the approval; the issue is recorded in the vendor audit with the approval id and the new grant's jti. Identity voids no earlier grant (ADR-0005 A3.4); the executing service keeps its used-grant row unique on the approval id as well as on the jti, so an approval executes once whichever grant arrives and any later grant answers 403 grant.used. Identity sets the approval executed when it consumes the executor's vendor_access.recorded event (tenancy or billing, carrying approval_id and grant_jti), about two seconds after the execution; until then it may still issue a grant, which the executor refuses.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /internal/v1/vendor/approvals/{approval_id}/grants (the `IssueVendorApprovalGrant` operationId).
+	IssueVendorApprovalGrantWithResponse(ctx context.Context, approvalId Id, params *IssueVendorApprovalGrantParams, reqEditors ...RequestEditorFn) (*IssueVendorApprovalGrantResponse, error)
 
 	// ListVendorAuditEntriesWithResponse Read the vendor audit log
 	//
@@ -12225,6 +13852,15 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /internal/v1/vendor/users/{vendor_user_id}/totp-resets (the `ResetVendorUserTotp` operationId).
 	ResetVendorUserTotpWithResponse(ctx context.Context, vendorUserId Id, params *ResetVendorUserTotpParams, reqEditors ...RequestEditorFn) (*ResetVendorUserTotpResponse, error)
 
+	// ListActivationCodesWithResponse List the activation codes that can still be redeemed
+	//
+	// Owner view of codes that were created and not yet redeemed, revoked or lapsed, so an owner can find an orphaned code (for example a device that lost the response of its activation). The code itself is never returned again. A code lapses 10 minutes after creation and then disappears from this list. strong_only like creation.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/activation-codes (the `ListActivationCodes` operationId).
+	ListActivationCodesWithResponse(ctx context.Context, params *ListActivationCodesParams, reqEditors ...RequestEditorFn) (*ListActivationCodesResponse, error)
+
 	// CreateActivationCodeWithBodyWithResponse Create a single-use device activation code
 	//
 	// strong_only: refused in pin and device sessions, and for 24 hours on a binding under caution unless approved. Redemption and creation are rate limited per outlet per day.
@@ -12242,6 +13878,15 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /v1/activation-codes (the `CreateActivationCode` operationId).
 	CreateActivationCodeWithResponse(ctx context.Context, params *CreateActivationCodeParams, body CreateActivationCodeJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateActivationCodeResponse, error)
+
+	// RevokeActivationCodeWithResponse Revoke an unredeemed activation code
+	//
+	// strong_only. Revokes a code that has not been redeemed; revoking one that is already revoked or has lapsed answers 200 and changes nothing. A code already redeemed is 409 activation_code_redeemed (revoke the device instead).
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/activation-codes/{activation_code_id} (the `RevokeActivationCode` operationId).
+	RevokeActivationCodeWithResponse(ctx context.Context, activationCodeId Id, params *RevokeActivationCodeParams, reqEditors ...RequestEditorFn) (*RevokeActivationCodeResponse, error)
 
 	// ListApprovalRequestsWithResponse List approval requests the caller may decide
 	//
@@ -12310,7 +13955,7 @@ type ClientWithResponsesInterface interface {
 
 	// ActivateDeviceWithBodyWithResponse Activate a device with an activation code
 	//
-	// The owners of the organisation are notified with device name, kind, outlet and key_protection. A pending series registration that is unverified does not block registration, only billing.
+	// The owners of the organisation are notified with device name, kind, outlet and key_protection. A `hub` is activated here like any other device (ADR-0002 A3.4 item 2); the 8-character code is already bound to the outlet and kind `hub`, and the answer carries a `hub` pack (`HubPackClaims`). `store` is declared here, and `unprotected` outside HOSTRY_ENV dev, test and ci is 422 `store.unprotected_refused` and nothing is registered. In the same step identity reads the outlet's `brand_id` from tenancy (every kind, `kds` and `hub` included), stores it on the device row and signs it into the credential and the pack (ADR-0014 A3.4); tenancy unreachable is 503 and nothing is registered. A pending series registration that is unverified does not block registration, only billing. Recovery when the response was lost after the device registered, the device already holds its key, so it signs in with a device token (createDeviceToken) and fetches its pack with getDeviceOfflinePack; or it repeats this call with the same device id and public key under a new Idempotency-Key, which returns the same device and pack (a different key or device is refused 409 for a redeemed code). An unredeemed code that nobody holds can be listed and revoked by the owner (listActivationCodes, revokeActivationCode); codes lapse after 10 minutes.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -12319,7 +13964,7 @@ type ClientWithResponsesInterface interface {
 
 	// ActivateDeviceWithResponse Activate a device with an activation code
 	//
-	// The owners of the organisation are notified with device name, kind, outlet and key_protection. A pending series registration that is unverified does not block registration, only billing.
+	// The owners of the organisation are notified with device name, kind, outlet and key_protection. A `hub` is activated here like any other device (ADR-0002 A3.4 item 2); the 8-character code is already bound to the outlet and kind `hub`, and the answer carries a `hub` pack (`HubPackClaims`). `store` is declared here, and `unprotected` outside HOSTRY_ENV dev, test and ci is 422 `store.unprotected_refused` and nothing is registered. In the same step identity reads the outlet's `brand_id` from tenancy (every kind, `kds` and `hub` included), stores it on the device row and signs it into the credential and the pack (ADR-0014 A3.4); tenancy unreachable is 503 and nothing is registered. A pending series registration that is unverified does not block registration, only billing. Recovery when the response was lost after the device registered, the device already holds its key, so it signs in with a device token (createDeviceToken) and fetches its pack with getDeviceOfflinePack; or it repeats this call with the same device id and public key under a new Idempotency-Key, which returns the same device and pack (a different key or device is refused 409 for a redeemed code). An unredeemed code that nobody holds can be listed and revoked by the owner (listActivationCodes, revokeActivationCode); codes lapse after 10 minutes.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -12342,7 +13987,7 @@ type ClientWithResponsesInterface interface {
 
 	// RegisterDeviceWithBodyWithResponse Register a device from a signed-in member
 	//
-	// strong_only, with the 24-hour caution rule (A2.2). Device kind and outlet come from the registering member, never from a later client claim.
+	// strong_only, with the 24-hour caution rule (A2.2). Device kind and outlet come from the registering member, never from a later client claim. Identity reads the outlet's `brand_id` from tenancy and signs it into the credential (ADR-0014 A3.4); tenancy unreachable is 503 and nothing is registered.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -12351,7 +13996,7 @@ type ClientWithResponsesInterface interface {
 
 	// RegisterDeviceWithResponse Register a device from a signed-in member
 	//
-	// strong_only, with the 24-hour caution rule (A2.2). Device kind and outlet come from the registering member, never from a later client claim.
+	// strong_only, with the 24-hour caution rule (A2.2). Device kind and outlet come from the registering member, never from a later client claim. Identity reads the outlet's `brand_id` from tenancy and signs it into the credential (ADR-0014 A3.4); tenancy unreachable is 503 and nothing is registered.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -12371,6 +14016,15 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /v1/devices/{device_id}/offline-packs/latest (the `GetDeviceOfflinePack` operationId).
 	GetDeviceOfflinePackWithResponse(ctx context.Context, deviceId Id, reqEditors ...RequestEditorFn) (*GetDeviceOfflinePackResponse, error)
+
+	// CreateDeviceRecoveryCodeWithResponse Create a single-use recovery code for a device that lost its key
+	//
+	// Key-loss recovery, step 2 of ADR-0002 A1.3 item 2 (ADR-0005 section 4). An owner with `device.recover` picks the device in the device list, in their own app or the back office, and creates a recovery code: the format and limits of an activation code (8 characters, 10 minutes, single use), bound to the old device id. strong_only: refused in pin and device sessions, and for 24 hours on a binding under caution unless approved. The owner's session never touches the affected device; vendor support can neither create nor approve one. The code is redeemed at `activateDevice` by the new installation, which creates a new key pair: identity then, in one transaction, marks the old device revoked with reason `key_lost`, registers a new device (same outlet and kind, new id) with new series codes, writes the recovery record (`getDeviceRecovery`, single use) and issues the pack, whose credential carries `recovers` = the old id. Only a device that is not yet revoked can be recovered; a device already revoked, drained or recovered answers 409. A second code for the same device replaces the first (the earlier one lapses). Creation is rate limited per outlet per day.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/devices/{device_id}/recovery-codes (the `CreateDeviceRecoveryCode` operationId).
+	CreateDeviceRecoveryCodeWithResponse(ctx context.Context, deviceId Id, params *CreateDeviceRecoveryCodeParams, reqEditors ...RequestEditorFn) (*CreateDeviceRecoveryCodeResponse, error)
 
 	// RevokeDeviceWithBodyWithResponse Revoke a device (it keeps only the drain path)
 	//
@@ -12715,6 +14369,82 @@ type ClientWithResponsesInterface interface {
 	GetVendorJwksWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetVendorJwksResponse, error)
 }
 
+// GetDeviceCredentialResponse503Headers the declared response headers of an HTTP 503 response for GetDeviceCredential
+type GetDeviceCredentialResponse503Headers struct {
+	RetryAfter *int
+}
+
+type GetDeviceCredentialResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DeviceCredential
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Unauthorized
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Forbidden
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *NotFound
+	// ApplicationproblemJSON503 the response for an HTTP 503 `application/problem+json` response
+	ApplicationproblemJSON503 *TenancyUnavailable
+	// Headers503 the parsed response headers for an HTTP 503 response
+	Headers503 *GetDeviceCredentialResponse503Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetDeviceCredentialResponse) GetJSON200() *DeviceCredential {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r GetDeviceCredentialResponse) GetApplicationproblemJSON401() *Unauthorized {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r GetDeviceCredentialResponse) GetApplicationproblemJSON403() *Forbidden {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r GetDeviceCredentialResponse) GetApplicationproblemJSON404() *NotFound {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON503 returns the response for an HTTP 503 `application/problem+json` response
+func (r GetDeviceCredentialResponse) GetApplicationproblemJSON503() *TenancyUnavailable {
+	return r.ApplicationproblemJSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r GetDeviceCredentialResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetDeviceCredentialResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetDeviceCredentialResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetDeviceCredentialResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type RecordDeviceDrainedResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -12728,6 +14458,8 @@ type RecordDeviceDrainedResponse struct {
 	ApplicationproblemJSON404 *NotFound
 	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
 	ApplicationproblemJSON409 *Conflict
+	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationproblemJSON422 *ValidationFailed
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -12755,6 +14487,11 @@ func (r RecordDeviceDrainedResponse) GetApplicationproblemJSON409() *Conflict {
 	return r.ApplicationproblemJSON409
 }
 
+// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
+func (r RecordDeviceDrainedResponse) GetApplicationproblemJSON422() *ValidationFailed {
+	return r.ApplicationproblemJSON422
+}
+
 // GetBody returns the raw response body bytes
 func (r RecordDeviceDrainedResponse) GetBody() []byte {
 	return r.Body
@@ -12778,6 +14515,192 @@ func (r RecordDeviceDrainedResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r RecordDeviceDrainedResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetPackGrantsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PackGrants
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Unauthorized
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Forbidden
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *NotFound
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetPackGrantsResponse) GetJSON200() *PackGrants {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r GetPackGrantsResponse) GetApplicationproblemJSON401() *Unauthorized {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r GetPackGrantsResponse) GetApplicationproblemJSON403() *Forbidden {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r GetPackGrantsResponse) GetApplicationproblemJSON404() *NotFound {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r GetPackGrantsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetPackGrantsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetPackGrantsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetPackGrantsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetDeviceRecoveryResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DeviceRecovery
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Unauthorized
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Forbidden
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *NotFound
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetDeviceRecoveryResponse) GetJSON200() *DeviceRecovery {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r GetDeviceRecoveryResponse) GetApplicationproblemJSON401() *Unauthorized {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r GetDeviceRecoveryResponse) GetApplicationproblemJSON403() *Forbidden {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r GetDeviceRecoveryResponse) GetApplicationproblemJSON404() *NotFound {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r GetDeviceRecoveryResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetDeviceRecoveryResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetDeviceRecoveryResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetDeviceRecoveryResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetMemberGrantsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MemberGrants
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Unauthorized
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Forbidden
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *NotFound
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetMemberGrantsResponse) GetJSON200() *MemberGrants {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r GetMemberGrantsResponse) GetApplicationproblemJSON401() *Unauthorized {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r GetMemberGrantsResponse) GetApplicationproblemJSON403() *Forbidden {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r GetMemberGrantsResponse) GetApplicationproblemJSON404() *NotFound {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r GetMemberGrantsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetMemberGrantsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetMemberGrantsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetMemberGrantsResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -12957,6 +14880,68 @@ func (r ListRevocationsResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ListRevocationsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetSessionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SessionFacts
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Unauthorized
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Forbidden
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *NotFound
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetSessionResponse) GetJSON200() *SessionFacts {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r GetSessionResponse) GetApplicationproblemJSON401() *Unauthorized {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r GetSessionResponse) GetApplicationproblemJSON403() *Forbidden {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r GetSessionResponse) GetApplicationproblemJSON404() *NotFound {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r GetSessionResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetSessionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetSessionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetSessionResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -13364,6 +15349,75 @@ func (r ApproveVendorApprovalResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ApproveVendorApprovalResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type IssueVendorApprovalGrantResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *VendorApprovalGrant
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Unauthorized
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Forbidden
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *NotFound
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *ApprovalNotExecutable
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r IssueVendorApprovalGrantResponse) GetJSON201() *VendorApprovalGrant {
+	return r.JSON201
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r IssueVendorApprovalGrantResponse) GetApplicationproblemJSON401() *Unauthorized {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r IssueVendorApprovalGrantResponse) GetApplicationproblemJSON403() *Forbidden {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r IssueVendorApprovalGrantResponse) GetApplicationproblemJSON404() *NotFound {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r IssueVendorApprovalGrantResponse) GetApplicationproblemJSON409() *ApprovalNotExecutable {
+	return r.ApplicationproblemJSON409
+}
+
+// GetBody returns the raw response body bytes
+func (r IssueVendorApprovalGrantResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r IssueVendorApprovalGrantResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r IssueVendorApprovalGrantResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r IssueVendorApprovalGrantResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -14873,6 +16927,61 @@ func (r ResetVendorUserTotpResponse) ContentType() string {
 	return ""
 }
 
+type ListActivationCodesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ActivationCodePage
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Unauthorized
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *ApprovalRequired
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListActivationCodesResponse) GetJSON200() *ActivationCodePage {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r ListActivationCodesResponse) GetApplicationproblemJSON401() *Unauthorized {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r ListActivationCodesResponse) GetApplicationproblemJSON403() *ApprovalRequired {
+	return r.ApplicationproblemJSON403
+}
+
+// GetBody returns the raw response body bytes
+func (r ListActivationCodesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListActivationCodesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListActivationCodesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListActivationCodesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 // CreateActivationCodeResponse429Headers the declared response headers of an HTTP 429 response for CreateActivationCode
 type CreateActivationCodeResponse429Headers struct {
 	RetryAfter *int
@@ -14889,6 +16998,8 @@ type CreateActivationCodeResponse struct {
 	ApplicationproblemJSON403 *ApprovalRequired
 	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
 	ApplicationproblemJSON404 *NotFound
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
 	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
 	ApplicationproblemJSON422 *ValidationFailed
 	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
@@ -14915,6 +17026,11 @@ func (r CreateActivationCodeResponse) GetApplicationproblemJSON403() *ApprovalRe
 // GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
 func (r CreateActivationCodeResponse) GetApplicationproblemJSON404() *NotFound {
 	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r CreateActivationCodeResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
 }
 
 // GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
@@ -14950,6 +17066,75 @@ func (r CreateActivationCodeResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r CreateActivationCodeResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RevokeActivationCodeResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ActivationCodeSummary
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Unauthorized
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *ApprovalRequired
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *NotFound
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Conflict
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r RevokeActivationCodeResponse) GetJSON200() *ActivationCodeSummary {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r RevokeActivationCodeResponse) GetApplicationproblemJSON401() *Unauthorized {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r RevokeActivationCodeResponse) GetApplicationproblemJSON403() *ApprovalRequired {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r RevokeActivationCodeResponse) GetApplicationproblemJSON404() *NotFound {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r RevokeActivationCodeResponse) GetApplicationproblemJSON409() *Conflict {
+	return r.ApplicationproblemJSON409
+}
+
+// GetBody returns the raw response body bytes
+func (r RevokeActivationCodeResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RevokeActivationCodeResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RevokeActivationCodeResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RevokeActivationCodeResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -15367,6 +17552,11 @@ type ActivateDeviceResponse429Headers struct {
 	RetryAfter *int
 }
 
+// ActivateDeviceResponse503Headers the declared response headers of an HTTP 503 response for ActivateDevice
+type ActivateDeviceResponse503Headers struct {
+	RetryAfter *int
+}
+
 type ActivateDeviceResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -15378,8 +17568,12 @@ type ActivateDeviceResponse struct {
 	ApplicationproblemJSON422 *ActivationInvalid
 	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationproblemJSON429 *TooManyRequests
+	// ApplicationproblemJSON503 the response for an HTTP 503 `application/problem+json` response
+	ApplicationproblemJSON503 *TenancyUnavailable
 	// Headers429 the parsed response headers for an HTTP 429 response
 	Headers429 *ActivateDeviceResponse429Headers
+	// Headers503 the parsed response headers for an HTTP 503 response
+	Headers503 *ActivateDeviceResponse503Headers
 }
 
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
@@ -15400,6 +17594,11 @@ func (r ActivateDeviceResponse) GetApplicationproblemJSON422() *ActivationInvali
 // GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
 func (r ActivateDeviceResponse) GetApplicationproblemJSON429() *TooManyRequests {
 	return r.ApplicationproblemJSON429
+}
+
+// GetApplicationproblemJSON503 returns the response for an HTTP 503 `application/problem+json` response
+func (r ActivateDeviceResponse) GetApplicationproblemJSON503() *TenancyUnavailable {
+	return r.ApplicationproblemJSON503
 }
 
 // GetBody returns the raw response body bytes
@@ -15546,6 +17745,11 @@ type RegisterDeviceResponse429Headers struct {
 	RetryAfter *int
 }
 
+// RegisterDeviceResponse503Headers the declared response headers of an HTTP 503 response for RegisterDevice
+type RegisterDeviceResponse503Headers struct {
+	RetryAfter *int
+}
+
 type RegisterDeviceResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -15563,8 +17767,12 @@ type RegisterDeviceResponse struct {
 	ApplicationproblemJSON422 *ValidationFailed
 	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
 	ApplicationproblemJSON429 *TooManyRequests
+	// ApplicationproblemJSON503 the response for an HTTP 503 `application/problem+json` response
+	ApplicationproblemJSON503 *TenancyUnavailable
 	// Headers429 the parsed response headers for an HTTP 429 response
 	Headers429 *RegisterDeviceResponse429Headers
+	// Headers503 the parsed response headers for an HTTP 503 response
+	Headers503 *RegisterDeviceResponse503Headers
 }
 
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
@@ -15600,6 +17808,11 @@ func (r RegisterDeviceResponse) GetApplicationproblemJSON422() *ValidationFailed
 // GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
 func (r RegisterDeviceResponse) GetApplicationproblemJSON429() *TooManyRequests {
 	return r.ApplicationproblemJSON429
+}
+
+// GetApplicationproblemJSON503 returns the response for an HTTP 503 `application/problem+json` response
+func (r RegisterDeviceResponse) GetApplicationproblemJSON503() *TenancyUnavailable {
+	return r.ApplicationproblemJSON503
 }
 
 // GetBody returns the raw response body bytes
@@ -15749,6 +17962,89 @@ func (r GetDeviceOfflinePackResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetDeviceOfflinePackResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// CreateDeviceRecoveryCodeResponse429Headers the declared response headers of an HTTP 429 response for CreateDeviceRecoveryCode
+type CreateDeviceRecoveryCodeResponse429Headers struct {
+	RetryAfter *int
+}
+
+type CreateDeviceRecoveryCodeResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *RecoveryCode
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Unauthorized
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *ApprovalRequired
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *NotFound
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationproblemJSON429 *TooManyRequests
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *CreateDeviceRecoveryCodeResponse429Headers
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateDeviceRecoveryCodeResponse) GetJSON201() *RecoveryCode {
+	return r.JSON201
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r CreateDeviceRecoveryCodeResponse) GetApplicationproblemJSON401() *Unauthorized {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r CreateDeviceRecoveryCodeResponse) GetApplicationproblemJSON403() *ApprovalRequired {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r CreateDeviceRecoveryCodeResponse) GetApplicationproblemJSON404() *NotFound {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r CreateDeviceRecoveryCodeResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
+func (r CreateDeviceRecoveryCodeResponse) GetApplicationproblemJSON429() *TooManyRequests {
+	return r.ApplicationproblemJSON429
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateDeviceRecoveryCodeResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateDeviceRecoveryCodeResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateDeviceRecoveryCodeResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateDeviceRecoveryCodeResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -17525,7 +19821,24 @@ func (r GetVendorJwksResponse) ContentType() string {
 	return ""
 }
 
+// GetDeviceCredentialWithResponse The identity-signed credential of a device, in any state
+//
+// Sync gateway directory question (ADR-0005 A3.2 row 1). Answers the credential as the pack carries it, whatever the device state. One key per device id for life (ADR-0002 S7), so the gateway caches it without expiry; 404 is not cached. Never answers a credential without `brand_id`: a device row that has none yet (created before ADR-0014 A3.4) is filled once by a start-up job that asks tenancy, and until then this answers 503 `tenancy.unavailable`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /internal/v1/devices/{device_id}/credential (the `GetDeviceCredential` operationId).
+func (c *ClientWithResponses) GetDeviceCredentialWithResponse(ctx context.Context, deviceId Id, reqEditors ...RequestEditorFn) (*GetDeviceCredentialResponse, error) {
+	rsp, err := c.GetDeviceCredential(ctx, deviceId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetDeviceCredentialResponse(rsp)
+}
+
 // RecordDeviceDrainedWithBodyWithResponse Record that a device is drained
+//
+// The request example is verifiable: `statement.sig` verifies under the example key published in sync/conformance/v1.json (`drain_statement`, the case "recordDeviceDrained example"), and `drained_through` is exactly the statement's `streams` (stream and seq). The signature is over "hostry-drain-v1\n" + the RFC 8785 JSON of the statement without `sig` (sync/protocol-v1.md).
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -17540,6 +19853,8 @@ func (c *ClientWithResponses) RecordDeviceDrainedWithBodyWithResponse(ctx contex
 
 // RecordDeviceDrainedWithResponse Record that a device is drained
 //
+// The request example is verifiable: `statement.sig` verifies under the example key published in sync/conformance/v1.json (`drain_statement`, the case "recordDeviceDrained example"), and `drained_through` is exactly the statement's `streams` (stream and seq). The signature is over "hostry-drain-v1\n" + the RFC 8785 JSON of the statement without `sig` (sync/protocol-v1.md).
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /internal/v1/devices/{device_id}/drain (the `RecordDeviceDrained` operationId).
@@ -17549,6 +19864,51 @@ func (c *ClientWithResponses) RecordDeviceDrainedWithResponse(ctx context.Contex
 		return nil, err
 	}
 	return ParseRecordDeviceDrainedResponse(rsp)
+}
+
+// GetPackGrantsWithResponse What an issued offline pack granted
+//
+// Sync gateway directory question (ADR-0005 A3.2 row 2). Identity keeps the permission sets of each pack version (stored once per digest, for the same 13 months as the pack history). Immutable, so cached without expiry; 404 pack_unknown is cached for 60 seconds.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /internal/v1/devices/{device_id}/packs/{pack_v}/grants (the `GetPackGrants` operationId).
+func (c *ClientWithResponses) GetPackGrantsWithResponse(ctx context.Context, deviceId Id, packV int, reqEditors ...RequestEditorFn) (*GetPackGrantsResponse, error) {
+	rsp, err := c.GetPackGrants(ctx, deviceId, packV, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetPackGrantsResponse(rsp)
+}
+
+// GetDeviceRecoveryWithResponse The key-loss recovery record of an old device
+//
+// Sync gateway directory question (ADR-0005 A3.2 row 4). `device_id` is the old (lost) device. Never returns the recovery code. Found records are cached without expiry (single use); 404 is not cached.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /internal/v1/devices/{device_id}/recovery (the `GetDeviceRecovery` operationId).
+func (c *ClientWithResponses) GetDeviceRecoveryWithResponse(ctx context.Context, deviceId Id, reqEditors ...RequestEditorFn) (*GetDeviceRecoveryResponse, error) {
+	rsp, err := c.GetDeviceRecovery(ctx, deviceId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetDeviceRecoveryResponse(rsp)
+}
+
+// GetMemberGrantsWithResponse A member's status and effective permissions at an outlet now
+//
+// Sync gateway directory question (ADR-0005 A3.2 row 3; section 7 question 6, "then current grants"). Cached by the gateway for 60 seconds.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /internal/v1/members/{member_id}/grants (the `GetMemberGrants` operationId).
+func (c *ClientWithResponses) GetMemberGrantsWithResponse(ctx context.Context, memberId Id, params *GetMemberGrantsParams, reqEditors ...RequestEditorFn) (*GetMemberGrantsResponse, error) {
+	rsp, err := c.GetMemberGrants(ctx, memberId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetMemberGrantsResponse(rsp)
 }
 
 // CheckPackHistoryWithBodyWithResponse Was a member or series code issued to the device in a pack?
@@ -17614,6 +19974,21 @@ func (c *ClientWithResponses) ListRevocationsWithResponse(ctx context.Context, p
 		return nil, err
 	}
 	return ParseListRevocationsResponse(rsp)
+}
+
+// GetSessionWithResponse The fixed facts of a strong session
+//
+// Sync gateway directory question (ADR-0005 A3.2 row 6; A3.1 item 5: a strong session carries no proof). The fields never change, so the gateway caches them without expiry; the end of the session arrives on listRevocations (`subject_type: session`).
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /internal/v1/sessions/{session_id} (the `GetSession` operationId).
+func (c *ClientWithResponses) GetSessionWithResponse(ctx context.Context, sessionId Id, reqEditors ...RequestEditorFn) (*GetSessionResponse, error) {
+	rsp, err := c.GetSession(ctx, sessionId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetSessionResponse(rsp)
 }
 
 // ListVendorApprovalsWithResponse List vendor approvals
@@ -17739,6 +20114,21 @@ func (c *ClientWithResponses) ApproveVendorApprovalWithResponse(ctx context.Cont
 		return nil, err
 	}
 	return ParseApproveVendorApprovalResponse(rsp)
+}
+
+// IssueVendorApprovalGrantWithResponse Issue a fresh grant for a still-approved approval
+//
+// The 5-minute grant returned with the decision is single-use and lapses; when the executing service refused it (or it lapsed unused) the approval stays approved until its own 24-hour expiry, and this call issues a new grant for it (ADR-0014 A2.5 item 4 assumes one grant per execution call). Only for the kinds executed by another service (org_suspend, org_reinstate, org_close, tax_rule_set_publish). The caller must be the approver of the record (the grant's approver claim equals the bearer subject), hold the kind's approve permission and still be eligible; a different vendor user, including the requester, is refused 409 approval_not_executable with reason not_approver. An approval that is not approved, has lapsed, or whose execution already succeeded is refused with the reason not_approved, lapsed or executed. identity recomputes the subject hash from the fields stored on the approval; the issue is recorded in the vendor audit with the approval id and the new grant's jti. Identity voids no earlier grant (ADR-0005 A3.4); the executing service keeps its used-grant row unique on the approval id as well as on the jti, so an approval executes once whichever grant arrives and any later grant answers 403 grant.used. Identity sets the approval executed when it consumes the executor's vendor_access.recorded event (tenancy or billing, carrying approval_id and grant_jti), about two seconds after the execution; until then it may still issue a grant, which the executor refuses.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /internal/v1/vendor/approvals/{approval_id}/grants (the `IssueVendorApprovalGrant` operationId).
+func (c *ClientWithResponses) IssueVendorApprovalGrantWithResponse(ctx context.Context, approvalId Id, params *IssueVendorApprovalGrantParams, reqEditors ...RequestEditorFn) (*IssueVendorApprovalGrantResponse, error) {
+	rsp, err := c.IssueVendorApprovalGrant(ctx, approvalId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseIssueVendorApprovalGrantResponse(rsp)
 }
 
 // ListVendorAuditEntriesWithResponse Read the vendor audit log
@@ -18182,6 +20572,21 @@ func (c *ClientWithResponses) ResetVendorUserTotpWithResponse(ctx context.Contex
 	return ParseResetVendorUserTotpResponse(rsp)
 }
 
+// ListActivationCodesWithResponse List the activation codes that can still be redeemed
+//
+// Owner view of codes that were created and not yet redeemed, revoked or lapsed, so an owner can find an orphaned code (for example a device that lost the response of its activation). The code itself is never returned again. A code lapses 10 minutes after creation and then disappears from this list. strong_only like creation.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/activation-codes (the `ListActivationCodes` operationId).
+func (c *ClientWithResponses) ListActivationCodesWithResponse(ctx context.Context, params *ListActivationCodesParams, reqEditors ...RequestEditorFn) (*ListActivationCodesResponse, error) {
+	rsp, err := c.ListActivationCodes(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListActivationCodesResponse(rsp)
+}
+
 // CreateActivationCodeWithBodyWithResponse Create a single-use device activation code
 //
 // strong_only: refused in pin and device sessions, and for 24 hours on a binding under caution unless approved. Redemption and creation are rate limited per outlet per day.
@@ -18210,6 +20615,21 @@ func (c *ClientWithResponses) CreateActivationCodeWithResponse(ctx context.Conte
 		return nil, err
 	}
 	return ParseCreateActivationCodeResponse(rsp)
+}
+
+// RevokeActivationCodeWithResponse Revoke an unredeemed activation code
+//
+// strong_only. Revokes a code that has not been redeemed; revoking one that is already revoked or has lapsed answers 200 and changes nothing. A code already redeemed is 409 activation_code_redeemed (revoke the device instead).
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/activation-codes/{activation_code_id} (the `RevokeActivationCode` operationId).
+func (c *ClientWithResponses) RevokeActivationCodeWithResponse(ctx context.Context, activationCodeId Id, params *RevokeActivationCodeParams, reqEditors ...RequestEditorFn) (*RevokeActivationCodeResponse, error) {
+	rsp, err := c.RevokeActivationCode(ctx, activationCodeId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRevokeActivationCodeResponse(rsp)
 }
 
 // ListApprovalRequestsWithResponse List approval requests the caller may decide
@@ -18333,7 +20753,7 @@ func (c *ClientWithResponses) RejectBindingWithResponse(ctx context.Context, bin
 
 // ActivateDeviceWithBodyWithResponse Activate a device with an activation code
 //
-// The owners of the organisation are notified with device name, kind, outlet and key_protection. A pending series registration that is unverified does not block registration, only billing.
+// The owners of the organisation are notified with device name, kind, outlet and key_protection. A `hub` is activated here like any other device (ADR-0002 A3.4 item 2); the 8-character code is already bound to the outlet and kind `hub`, and the answer carries a `hub` pack (`HubPackClaims`). `store` is declared here, and `unprotected` outside HOSTRY_ENV dev, test and ci is 422 `store.unprotected_refused` and nothing is registered. In the same step identity reads the outlet's `brand_id` from tenancy (every kind, `kds` and `hub` included), stores it on the device row and signs it into the credential and the pack (ADR-0014 A3.4); tenancy unreachable is 503 and nothing is registered. A pending series registration that is unverified does not block registration, only billing. Recovery when the response was lost after the device registered, the device already holds its key, so it signs in with a device token (createDeviceToken) and fetches its pack with getDeviceOfflinePack; or it repeats this call with the same device id and public key under a new Idempotency-Key, which returns the same device and pack (a different key or device is refused 409 for a redeemed code). An unredeemed code that nobody holds can be listed and revoked by the owner (listActivationCodes, revokeActivationCode); codes lapse after 10 minutes.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -18348,7 +20768,7 @@ func (c *ClientWithResponses) ActivateDeviceWithBodyWithResponse(ctx context.Con
 
 // ActivateDeviceWithResponse Activate a device with an activation code
 //
-// The owners of the organisation are notified with device name, kind, outlet and key_protection. A pending series registration that is unverified does not block registration, only billing.
+// The owners of the organisation are notified with device name, kind, outlet and key_protection. A `hub` is activated here like any other device (ADR-0002 A3.4 item 2); the 8-character code is already bound to the outlet and kind `hub`, and the answer carries a `hub` pack (`HubPackClaims`). `store` is declared here, and `unprotected` outside HOSTRY_ENV dev, test and ci is 422 `store.unprotected_refused` and nothing is registered. In the same step identity reads the outlet's `brand_id` from tenancy (every kind, `kds` and `hub` included), stores it on the device row and signs it into the credential and the pack (ADR-0014 A3.4); tenancy unreachable is 503 and nothing is registered. A pending series registration that is unverified does not block registration, only billing. Recovery when the response was lost after the device registered, the device already holds its key, so it signs in with a device token (createDeviceToken) and fetches its pack with getDeviceOfflinePack; or it repeats this call with the same device id and public key under a new Idempotency-Key, which returns the same device and pack (a different key or device is refused 409 for a redeemed code). An unredeemed code that nobody holds can be listed and revoked by the owner (listActivationCodes, revokeActivationCode); codes lapse after 10 minutes.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -18389,7 +20809,7 @@ func (c *ClientWithResponses) ListDevicesWithResponse(ctx context.Context, param
 
 // RegisterDeviceWithBodyWithResponse Register a device from a signed-in member
 //
-// strong_only, with the 24-hour caution rule (A2.2). Device kind and outlet come from the registering member, never from a later client claim.
+// strong_only, with the 24-hour caution rule (A2.2). Device kind and outlet come from the registering member, never from a later client claim. Identity reads the outlet's `brand_id` from tenancy and signs it into the credential (ADR-0014 A3.4); tenancy unreachable is 503 and nothing is registered.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -18404,7 +20824,7 @@ func (c *ClientWithResponses) RegisterDeviceWithBodyWithResponse(ctx context.Con
 
 // RegisterDeviceWithResponse Register a device from a signed-in member
 //
-// strong_only, with the 24-hour caution rule (A2.2). Device kind and outlet come from the registering member, never from a later client claim.
+// strong_only, with the 24-hour caution rule (A2.2). Device kind and outlet come from the registering member, never from a later client claim. Identity reads the outlet's `brand_id` from tenancy and signs it into the credential (ADR-0014 A3.4); tenancy unreachable is 503 and nothing is registered.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -18441,6 +20861,21 @@ func (c *ClientWithResponses) GetDeviceOfflinePackWithResponse(ctx context.Conte
 		return nil, err
 	}
 	return ParseGetDeviceOfflinePackResponse(rsp)
+}
+
+// CreateDeviceRecoveryCodeWithResponse Create a single-use recovery code for a device that lost its key
+//
+// Key-loss recovery, step 2 of ADR-0002 A1.3 item 2 (ADR-0005 section 4). An owner with `device.recover` picks the device in the device list, in their own app or the back office, and creates a recovery code: the format and limits of an activation code (8 characters, 10 minutes, single use), bound to the old device id. strong_only: refused in pin and device sessions, and for 24 hours on a binding under caution unless approved. The owner's session never touches the affected device; vendor support can neither create nor approve one. The code is redeemed at `activateDevice` by the new installation, which creates a new key pair: identity then, in one transaction, marks the old device revoked with reason `key_lost`, registers a new device (same outlet and kind, new id) with new series codes, writes the recovery record (`getDeviceRecovery`, single use) and issues the pack, whose credential carries `recovers` = the old id. Only a device that is not yet revoked can be recovered; a device already revoked, drained or recovered answers 409. A second code for the same device replaces the first (the earlier one lapses). Creation is rate limited per outlet per day.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/devices/{device_id}/recovery-codes (the `CreateDeviceRecoveryCode` operationId).
+func (c *ClientWithResponses) CreateDeviceRecoveryCodeWithResponse(ctx context.Context, deviceId Id, params *CreateDeviceRecoveryCodeParams, reqEditors ...RequestEditorFn) (*CreateDeviceRecoveryCodeResponse, error) {
+	rsp, err := c.CreateDeviceRecoveryCode(ctx, deviceId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateDeviceRecoveryCodeResponse(rsp)
 }
 
 // RevokeDeviceWithBodyWithResponse Revoke a device (it keeps only the drain path)
@@ -19049,6 +21484,73 @@ func (c *ClientWithResponses) GetVendorJwksWithResponse(ctx context.Context, req
 	return ParseGetVendorJwksResponse(rsp)
 }
 
+// ParseGetDeviceCredentialResponse parses an HTTP response from a GetDeviceCredentialWithResponse call
+func ParseGetDeviceCredentialResponse(rsp *http.Response) (*GetDeviceCredentialResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetDeviceCredentialResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DeviceCredential
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest TenancyUnavailable
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON503 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 503:
+		var headers GetDeviceCredentialResponse503Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers503 = &headers
+	}
+
+	return response, nil
+}
+
 // ParseRecordDeviceDrainedResponse parses an HTTP response from a RecordDeviceDrainedWithResponse call
 func ParseRecordDeviceDrainedResponse(rsp *http.Response) (*RecordDeviceDrainedResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -19097,6 +21599,154 @@ func ParseRecordDeviceDrainedResponse(rsp *http.Response) (*RecordDeviceDrainedR
 			return nil, err
 		}
 		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ValidationFailed
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetPackGrantsResponse parses an HTTP response from a GetPackGrantsWithResponse call
+func ParseGetPackGrantsResponse(rsp *http.Response) (*GetPackGrantsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetPackGrantsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PackGrants
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetDeviceRecoveryResponse parses an HTTP response from a GetDeviceRecoveryWithResponse call
+func ParseGetDeviceRecoveryResponse(rsp *http.Response) (*GetDeviceRecoveryResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetDeviceRecoveryResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DeviceRecovery
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetMemberGrantsResponse parses an HTTP response from a GetMemberGrantsWithResponse call
+func ParseGetMemberGrantsResponse(rsp *http.Response) (*GetMemberGrantsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetMemberGrantsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MemberGrants
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
 
 	}
 
@@ -19231,6 +21881,53 @@ func ParseListRevocationsResponse(rsp *http.Response) (*ListRevocationsResponse,
 			return nil, err
 		}
 		response.ApplicationproblemJSON403 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetSessionResponse parses an HTTP response from a GetSessionWithResponse call
+func ParseGetSessionResponse(rsp *http.Response) (*GetSessionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetSessionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SessionFacts
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
 
 	}
 
@@ -19548,6 +22245,60 @@ func ParseApproveVendorApprovalResponse(rsp *http.Response) (*ApproveVendorAppro
 			return nil, err
 		}
 		response.ApplicationproblemJSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseIssueVendorApprovalGrantResponse parses an HTTP response from a IssueVendorApprovalGrantWithResponse call
+func ParseIssueVendorApprovalGrantResponse(rsp *http.Response) (*IssueVendorApprovalGrantResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &IssueVendorApprovalGrantResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest VendorApprovalGrant
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ApprovalNotExecutable
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
 
 	}
 
@@ -20751,6 +23502,46 @@ func ParseResetVendorUserTotpResponse(rsp *http.Response) (*ResetVendorUserTotpR
 	return response, nil
 }
 
+// ParseListActivationCodesResponse parses an HTTP response from a ListActivationCodesWithResponse call
+func ParseListActivationCodesResponse(rsp *http.Response) (*ListActivationCodesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListActivationCodesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ActivationCodePage
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApprovalRequired
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseCreateActivationCodeResponse parses an HTTP response from a CreateActivationCodeWithResponse call
 func ParseCreateActivationCodeResponse(rsp *http.Response) (*CreateActivationCodeResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -20793,6 +23584,13 @@ func ParseCreateActivationCodeResponse(rsp *http.Response) (*CreateActivationCod
 		}
 		response.ApplicationproblemJSON404 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest ValidationFailed
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -20820,6 +23618,60 @@ func ParseCreateActivationCodeResponse(rsp *http.Response) (*CreateActivationCod
 			headers.RetryAfter = &value
 		}
 		response.Headers429 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseRevokeActivationCodeResponse parses an HTTP response from a RevokeActivationCodeWithResponse call
+func ParseRevokeActivationCodeResponse(rsp *http.Response) (*RevokeActivationCodeResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RevokeActivationCodeResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ActivationCodeSummary
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApprovalRequired
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
 	}
 
 	return response, nil
@@ -21174,6 +24026,13 @@ func ParseActivateDeviceResponse(rsp *http.Response) (*ActivateDeviceResponse, e
 		}
 		response.ApplicationproblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest TenancyUnavailable
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON503 = &dest
+
 	}
 
 	switch {
@@ -21187,6 +24046,16 @@ func ParseActivateDeviceResponse(rsp *http.Response) (*ActivateDeviceResponse, e
 			headers.RetryAfter = &value
 		}
 		response.Headers429 = &headers
+	case rsp.StatusCode == 503:
+		var headers ActivateDeviceResponse503Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers503 = &headers
 	}
 
 	return response, nil
@@ -21341,6 +24210,13 @@ func ParseRegisterDeviceResponse(rsp *http.Response) (*RegisterDeviceResponse, e
 		}
 		response.ApplicationproblemJSON429 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest TenancyUnavailable
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON503 = &dest
+
 	}
 
 	switch {
@@ -21354,6 +24230,16 @@ func ParseRegisterDeviceResponse(rsp *http.Response) (*RegisterDeviceResponse, e
 			headers.RetryAfter = &value
 		}
 		response.Headers429 = &headers
+	case rsp.StatusCode == 503:
+		var headers RegisterDeviceResponse503Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers503 = &headers
 	}
 
 	return response, nil
@@ -21448,6 +24334,80 @@ func ParseGetDeviceOfflinePackResponse(rsp *http.Response) (*GetDeviceOfflinePac
 		}
 		response.ApplicationproblemJSON404 = &dest
 
+	}
+
+	return response, nil
+}
+
+// ParseCreateDeviceRecoveryCodeResponse parses an HTTP response from a CreateDeviceRecoveryCodeWithResponse call
+func ParseCreateDeviceRecoveryCodeResponse(rsp *http.Response) (*CreateDeviceRecoveryCodeResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateDeviceRecoveryCodeResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest RecoveryCode
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApprovalRequired
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest TooManyRequests
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers CreateDeviceRecoveryCodeResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
