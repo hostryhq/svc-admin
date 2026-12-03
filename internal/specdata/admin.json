@@ -4643,6 +4643,7 @@
           "device.read",
           "device.register",
           "device.activation_code.create",
+          "device.recover",
           "device.revoke",
           "member.read",
           "member.manage",

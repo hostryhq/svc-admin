@@ -3,9 +3,9 @@ module github.com/hostryhq/svc-admin
 go 1.27.1
 
 require (
-	github.com/hostryhq/api-specs v0.0.0-20261125021339-1462fb8dbe93
-	github.com/hostryhq/go-auth v0.0.0-20261125030157-94f1970efd79
-	github.com/hostryhq/go-common v0.0.0-20261125023102-c6c0fc763c5e
+	github.com/hostryhq/api-specs v0.0.0-20261203030054-7e0e15aeee90
+	github.com/hostryhq/go-auth v0.0.0-20261203030523-954ec4ae771e
+	github.com/hostryhq/go-common v0.0.0-20261203030519-ac032ef56644
 	github.com/oapi-codegen/runtime v1.9.1
 	gopkg.in/yaml.v3 v3.0.1
 )

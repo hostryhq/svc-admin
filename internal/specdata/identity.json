@@ -1,11 +1,13 @@
 {
  "service": "identity",
  "worlds": [
+  "activation-code-pending",
   "approval-approved",
   "approval-pending",
   "base",
   "co-owner",
   "device-drained",
+  "device-key-recovered",
   "device-revoked",
   "device-unregistered",
   "org-no-owner",
@@ -18,6 +20,7 @@
   "support-session-active",
   "vendor-approval-approved",
   "vendor-approval-pending",
+  "vendor-grant-approved",
   "vendor-session-active",
   "vendor-setup-pending"
  ],
@@ -44,13 +47,17 @@
         "name": "Counter 1",
         "outlet_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a61",
         "registered_at": "2026-11-24T13:05:11.120Z",
-        "state": "active"
+        "state": "active",
+        "store": "protected"
        },
        "offline_pack": {
         "claims": {
          "catalogue_version": 1,
          "device": {
+          "brand_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a6a",
+          "credential": "cred.jws.example",
           "device_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5e",
+          "kid": "dev-4a5e-1",
           "kind": "pos",
           "outlet_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a61",
           "public_key": {
@@ -58,7 +65,21 @@
            "kty": "EC",
            "x": "f83OJ3D2xF1Bg8vub9tLe1gHMzV76e8Tus9uPHvRVEU",
            "y": "x_FEzRu9m36HLN_tue659LNpXW6pCyStikYjKIWI5a0"
-          }
+          },
+          "store": "protected"
+         },
+         "entitlements": {
+          "as_of": "2026-11-24T13:05:11.120Z",
+          "entitlements_v": 2,
+          "features": [
+           "restaurant.core"
+          ],
+          "limits": {
+           "outlets": 1
+          },
+          "organisation_status": "active",
+          "plan_key": "table_service",
+          "plan_version": 1
          },
          "identity_public_keys": [
           {
@@ -74,6 +95,7 @@
          "idle_lock_minutes": 5,
          "intent_table_version": 3,
          "issued_at": "2026-11-24T13:05:11.120Z",
+         "issuer_env": "dev",
          "members": [
           {
            "display_name": "Asha",
@@ -161,6 +183,21 @@
        "status": 429,
        "title": "Too many requests",
        "type": "urn:hostry:problem:rate_limited"
+      }
+     },
+     "headers": [
+      "Retry-After"
+     ]
+    },
+    {
+     "status": 503,
+     "content_type": "application/problem+json",
+     "examples": {
+      "default": {
+       "code": "tenancy.unavailable",
+       "status": 503,
+       "title": "Tenancy unavailable",
+       "type": "urn:hostry:problem:tenancy.unavailable"
       }
      },
      "headers": [
@@ -1035,6 +1072,24 @@
      }
     },
     {
+     "status": 409,
+     "content_type": "application/problem+json",
+     "examples": {
+      "in_progress": {
+       "code": "idempotency.in_progress",
+       "status": 409,
+       "title": "Conflict",
+       "type": "urn:hostry:problem:idempotency.in_progress"
+      },
+      "replay_secret": {
+       "code": "idempotency.replay_secret",
+       "status": 409,
+       "title": "The result of this request is a secret and is not stored",
+       "type": "urn:hostry:problem:idempotency.replay_secret"
+      }
+     }
+    },
+    {
      "status": 422,
      "content_type": "application/problem+json",
      "examples": {
@@ -1086,9 +1141,9 @@
        "created_at": "2026-11-24T13:05:11.120Z",
        "expires_at": "2026-11-24T13:10:11.120Z",
        "id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a70",
-       "method": "POST",
        "operation_id": "createMember",
-       "path": "/v1/members",
+       "request_method": "POST",
+       "request_path": "/v1/members",
        "state": "pending",
        "subject": "Add member Latha (Cashier at Main Restaurant)",
        "target_hash": "sha256:6341349b74963991d1421fcadac42a1656c6d7028c4cc9c47c891d1aac460c1e"
@@ -1157,6 +1212,98 @@
       "default": {
        "expires_at": "2026-11-24T13:10:11.120Z",
        "nonce": "nonce_example_01"
+      }
+     }
+    },
+    {
+     "status": 429,
+     "content_type": "application/problem+json",
+     "examples": {
+      "default": {
+       "code": "rate_limited",
+       "status": 429,
+       "title": "Too many requests",
+       "type": "urn:hostry:problem:rate_limited"
+      }
+     },
+     "headers": [
+      "Retry-After"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "createDeviceRecoveryCode",
+   "method": "POST",
+   "path": "/v1/devices/{device_id}/recovery-codes",
+   "permission": "device.recover",
+   "security": [],
+   "responses": [
+    {
+     "status": 201,
+     "content_type": "application/json",
+     "examples": {
+      "default": {
+       "code": "7QK3M9XD",
+       "expires_at": "2026-11-24T13:10:11.120Z",
+       "id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4aa3",
+       "kind": "pos",
+       "old_device_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5e",
+       "outlet_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a61"
+      }
+     }
+    },
+    {
+     "status": 401,
+     "content_type": "application/problem+json",
+     "examples": {
+      "default": {
+       "code": "auth.invalid_token",
+       "status": 401,
+       "title": "Authentication required",
+       "type": "urn:hostry:problem:auth.invalid_token"
+      }
+     }
+    },
+    {
+     "status": 403,
+     "content_type": "application/problem+json",
+     "examples": {
+      "approval": {
+       "code": "approval_required",
+       "status": 403,
+       "title": "Approval required",
+       "type": "urn:hostry:problem:approval_required"
+      }
+     }
+    },
+    {
+     "status": 404,
+     "content_type": "application/problem+json",
+     "examples": {
+      "default": {
+       "code": "not_found",
+       "status": 404,
+       "title": "Not found",
+       "type": "urn:hostry:problem:not_found"
+      }
+     }
+    },
+    {
+     "status": 409,
+     "content_type": "application/problem+json",
+     "examples": {
+      "in_progress": {
+       "code": "idempotency.in_progress",
+       "status": 409,
+       "title": "Conflict",
+       "type": "urn:hostry:problem:idempotency.in_progress"
+      },
+      "replay_secret": {
+       "code": "idempotency.replay_secret",
+       "status": 409,
+       "title": "The result of this request is a secret and is not stored",
+       "type": "urn:hostry:problem:idempotency.replay_secret"
       }
      }
     },
@@ -2062,9 +2209,9 @@
        "created_at": "2026-11-24T13:05:11.120Z",
        "expires_at": "2026-11-24T13:10:11.120Z",
        "id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a70",
-       "method": "POST",
        "operation_id": "createMember",
-       "path": "/v1/members",
+       "request_method": "POST",
+       "request_path": "/v1/members",
        "state": "approved",
        "subject": "Add member Latha (Cashier at Main Restaurant)",
        "target_hash": "sha256:6341349b74963991d1421fcadac42a1656c6d7028c4cc9c47c891d1aac460c1e"
@@ -2388,9 +2535,9 @@
        "created_at": "2026-11-24T13:05:11.120Z",
        "expires_at": "2026-11-24T13:10:11.120Z",
        "id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a70",
-       "method": "POST",
        "operation_id": "createMember",
-       "path": "/v1/members",
+       "request_method": "POST",
+       "request_path": "/v1/members",
        "state": "approved",
        "subject": "Add member Latha (Cashier at Main Restaurant)",
        "target_hash": "sha256:6341349b74963991d1421fcadac42a1656c6d7028c4cc9c47c891d1aac460c1e"
@@ -2486,6 +2633,90 @@
    ]
   },
   {
+   "id": "getDeviceCredential",
+   "method": "GET",
+   "path": "/internal/v1/devices/{device_id}/credential",
+   "permission": "device.directory.read",
+   "world": "base",
+   "service_callers": [
+    "sync"
+   ],
+   "security": [
+    [
+     "serviceAuth"
+    ]
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "content_type": "application/json",
+     "examples": {
+      "default": {
+       "brand_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a6a",
+       "device_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5e",
+       "kid": "dev-4a5e-1",
+       "kind": "pos",
+       "outlet_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a61",
+       "pub": "BH2h0y2hJ3H0p0m1Yw7kP8cQxX1e0kqQb1d3Qk0YwK0c8m3B1w7V2m9R4s5T6u7V8w9X0y1Z2a3B4c5D6e7F8g9H0i",
+       "store": "protected",
+       "tenant_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a60"
+      }
+     }
+    },
+    {
+     "status": 401,
+     "content_type": "application/problem+json",
+     "examples": {
+      "default": {
+       "code": "auth.invalid_token",
+       "status": 401,
+       "title": "Authentication required",
+       "type": "urn:hostry:problem:auth.invalid_token"
+      }
+     }
+    },
+    {
+     "status": 403,
+     "content_type": "application/problem+json",
+     "examples": {
+      "default": {
+       "code": "forbidden",
+       "status": 403,
+       "title": "Permission denied",
+       "type": "urn:hostry:problem:forbidden"
+      }
+     }
+    },
+    {
+     "status": 404,
+     "content_type": "application/problem+json",
+     "examples": {
+      "default": {
+       "code": "not_found",
+       "status": 404,
+       "title": "Not found",
+       "type": "urn:hostry:problem:not_found"
+      }
+     }
+    },
+    {
+     "status": 503,
+     "content_type": "application/problem+json",
+     "examples": {
+      "default": {
+       "code": "tenancy.unavailable",
+       "status": 503,
+       "title": "Tenancy unavailable",
+       "type": "urn:hostry:problem:tenancy.unavailable"
+      }
+     },
+     "headers": [
+      "Retry-After"
+     ]
+    }
+   ]
+  },
+  {
    "id": "getDeviceOfflinePack",
    "method": "GET",
    "path": "/v1/devices/{device_id}/offline-packs/latest",
@@ -2500,7 +2731,10 @@
        "claims": {
         "catalogue_version": 1,
         "device": {
+         "brand_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a6a",
+         "credential": "cred.jws.example",
          "device_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5e",
+         "kid": "dev-4a5e-1",
          "kind": "pos",
          "outlet_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a61",
          "public_key": {
@@ -2508,7 +2742,21 @@
           "kty": "EC",
           "x": "f83OJ3D2xF1Bg8vub9tLe1gHMzV76e8Tus9uPHvRVEU",
           "y": "x_FEzRu9m36HLN_tue659LNpXW6pCyStikYjKIWI5a0"
-         }
+         },
+         "store": "protected"
+        },
+        "entitlements": {
+         "as_of": "2026-11-24T13:05:11.120Z",
+         "entitlements_v": 2,
+         "features": [
+          "restaurant.core"
+         ],
+         "limits": {
+          "outlets": 1
+         },
+         "organisation_status": "active",
+         "plan_key": "table_service",
+         "plan_version": 1
         },
         "identity_public_keys": [
          {
@@ -2524,6 +2772,7 @@
         "idle_lock_minutes": 5,
         "intent_table_version": 3,
         "issued_at": "2026-11-24T13:05:11.120Z",
+        "issuer_env": "dev",
         "members": [
          {
           "display_name": "Asha",
@@ -2616,6 +2865,73 @@
    ]
   },
   {
+   "id": "getDeviceRecovery",
+   "method": "GET",
+   "path": "/internal/v1/devices/{device_id}/recovery",
+   "permission": "device.directory.read",
+   "world": "device-key-recovered",
+   "service_callers": [
+    "sync"
+   ],
+   "security": [
+    [
+     "serviceAuth"
+    ]
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "content_type": "application/json",
+     "examples": {
+      "default": {
+       "approver_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a64",
+       "id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4aa2",
+       "new_device_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5f",
+       "old_device_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5e",
+       "recovered_at": "2026-11-24T13:15:11.120Z",
+       "state": "open"
+      }
+     }
+    },
+    {
+     "status": 401,
+     "content_type": "application/problem+json",
+     "examples": {
+      "default": {
+       "code": "auth.invalid_token",
+       "status": 401,
+       "title": "Authentication required",
+       "type": "urn:hostry:problem:auth.invalid_token"
+      }
+     }
+    },
+    {
+     "status": 403,
+     "content_type": "application/problem+json",
+     "examples": {
+      "default": {
+       "code": "forbidden",
+       "status": 403,
+       "title": "Permission denied",
+       "type": "urn:hostry:problem:forbidden"
+      }
+     }
+    },
+    {
+     "status": 404,
+     "content_type": "application/problem+json",
+     "examples": {
+      "default": {
+       "code": "not_found",
+       "status": 404,
+       "title": "Not found",
+       "type": "urn:hostry:problem:not_found"
+      }
+     }
+    }
+   ]
+  },
+  {
    "id": "getJwks",
    "method": "GET",
    "path": "/v1/jwks",
@@ -2669,6 +2985,74 @@
          "id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a8b",
          "role_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a65"
         }
+       ],
+       "status": "active"
+      }
+     }
+    },
+    {
+     "status": 401,
+     "content_type": "application/problem+json",
+     "examples": {
+      "default": {
+       "code": "auth.invalid_token",
+       "status": 401,
+       "title": "Authentication required",
+       "type": "urn:hostry:problem:auth.invalid_token"
+      }
+     }
+    },
+    {
+     "status": 403,
+     "content_type": "application/problem+json",
+     "examples": {
+      "default": {
+       "code": "forbidden",
+       "status": 403,
+       "title": "Permission denied",
+       "type": "urn:hostry:problem:forbidden"
+      }
+     }
+    },
+    {
+     "status": 404,
+     "content_type": "application/problem+json",
+     "examples": {
+      "default": {
+       "code": "not_found",
+       "status": 404,
+       "title": "Not found",
+       "type": "urn:hostry:problem:not_found"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "getMemberGrants",
+   "method": "GET",
+   "path": "/internal/v1/members/{member_id}/grants",
+   "permission": "device.directory.read",
+   "world": "base",
+   "service_callers": [
+    "sync"
+   ],
+   "security": [
+    [
+     "serviceAuth"
+    ]
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "content_type": "application/json",
+     "examples": {
+      "default": {
+       "member_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a64",
+       "outlet_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a61",
+       "permissions": [
+        "bill.void",
+        "order.create"
        ],
        "status": "active"
       }
@@ -2857,6 +3241,82 @@
    ]
   },
   {
+   "id": "getPackGrants",
+   "method": "GET",
+   "path": "/internal/v1/devices/{device_id}/packs/{pack_v}/grants",
+   "permission": "device.directory.read",
+   "world": "base",
+   "service_callers": [
+    "sync"
+   ],
+   "security": [
+    [
+     "serviceAuth"
+    ]
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "content_type": "application/json",
+     "examples": {
+      "default": {
+       "issued_at": "2026-11-24T13:05:11.120Z",
+       "members": [
+        {
+         "member_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a64",
+         "permissions": [
+          "bill.void",
+          "order.create"
+         ]
+        }
+       ],
+       "offline_valid_until": "2026-12-08T13:05:11.120Z",
+       "pack_v": 7,
+       "series_codes": [
+        "A7K"
+       ]
+      }
+     }
+    },
+    {
+     "status": 401,
+     "content_type": "application/problem+json",
+     "examples": {
+      "default": {
+       "code": "auth.invalid_token",
+       "status": 401,
+       "title": "Authentication required",
+       "type": "urn:hostry:problem:auth.invalid_token"
+      }
+     }
+    },
+    {
+     "status": 403,
+     "content_type": "application/problem+json",
+     "examples": {
+      "default": {
+       "code": "forbidden",
+       "status": 403,
+       "title": "Permission denied",
+       "type": "urn:hostry:problem:forbidden"
+      }
+     }
+    },
+    {
+     "status": 404,
+     "content_type": "application/problem+json",
+     "examples": {
+      "default": {
+       "code": "not_found",
+       "status": 404,
+       "title": "Not found",
+       "type": "urn:hostry:problem:not_found"
+      }
+     }
+    }
+   ]
+  },
+  {
    "id": "getRole",
    "method": "GET",
    "path": "/v1/roles/{role_id}",
@@ -2877,6 +3337,71 @@
         "device.read"
        ],
        "updated_at": "2026-11-24T13:05:11.120Z"
+      }
+     }
+    },
+    {
+     "status": 401,
+     "content_type": "application/problem+json",
+     "examples": {
+      "default": {
+       "code": "auth.invalid_token",
+       "status": 401,
+       "title": "Authentication required",
+       "type": "urn:hostry:problem:auth.invalid_token"
+      }
+     }
+    },
+    {
+     "status": 403,
+     "content_type": "application/problem+json",
+     "examples": {
+      "default": {
+       "code": "forbidden",
+       "status": 403,
+       "title": "Permission denied",
+       "type": "urn:hostry:problem:forbidden"
+      }
+     }
+    },
+    {
+     "status": 404,
+     "content_type": "application/problem+json",
+     "examples": {
+      "default": {
+       "code": "not_found",
+       "status": 404,
+       "title": "Not found",
+       "type": "urn:hostry:problem:not_found"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "getSession",
+   "method": "GET",
+   "path": "/internal/v1/sessions/{session_id}",
+   "permission": "device.directory.read",
+   "world": "session-open",
+   "service_callers": [
+    "sync"
+   ],
+   "security": [
+    [
+     "serviceAuth"
+    ]
+   ],
+   "responses": [
+    {
+     "status": 200,
+     "content_type": "application/json",
+     "examples": {
+      "default": {
+       "device_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5e",
+       "issued_at": "2026-11-24T13:05:11.120Z",
+       "member_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a64",
+       "session_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5d"
       }
      }
     },
@@ -3152,6 +3677,148 @@
    ]
   },
   {
+   "id": "issueVendorApprovalGrant",
+   "method": "POST",
+   "path": "/internal/v1/vendor/approvals/{approval_id}/grants",
+   "permission": "admin.approval.decide",
+   "permission_by_kind": {
+    "org_close": "admin.org.lifecycle.approve",
+    "org_reinstate": "admin.org.lifecycle.approve",
+    "org_suspend": "admin.org.lifecycle.approve",
+    "tax_rule_set_publish": "admin.taxrules.publish"
+   },
+   "world": "vendor-grant-approved",
+   "service_callers": [
+    "admin"
+   ],
+   "security": [
+    [
+     "serviceAuth",
+     "vendorBearerAuth"
+    ]
+   ],
+   "responses": [
+    {
+     "status": 201,
+     "content_type": "application/json",
+     "examples": {
+      "default": {
+       "expires_at": "2026-11-24T13:10:11.120Z",
+       "token": "grant.example"
+      }
+     }
+    },
+    {
+     "status": 401,
+     "content_type": "application/problem+json",
+     "examples": {
+      "default": {
+       "code": "auth.invalid_token",
+       "status": 401,
+       "title": "Authentication required",
+       "type": "urn:hostry:problem:auth.invalid_token"
+      }
+     }
+    },
+    {
+     "status": 403,
+     "content_type": "application/problem+json",
+     "examples": {
+      "default": {
+       "code": "forbidden",
+       "status": 403,
+       "title": "Permission denied",
+       "type": "urn:hostry:problem:forbidden"
+      }
+     }
+    },
+    {
+     "status": 404,
+     "content_type": "application/problem+json",
+     "examples": {
+      "default": {
+       "code": "not_found",
+       "status": 404,
+       "title": "Not found",
+       "type": "urn:hostry:problem:not_found"
+      }
+     }
+    },
+    {
+     "status": 409,
+     "content_type": "application/problem+json",
+     "examples": {
+      "lapsed": {
+       "code": "approval_not_executable",
+       "reason": "lapsed",
+       "status": 409,
+       "title": "The approval cannot be executed",
+       "type": "urn:hostry:problem:approval_not_executable"
+      },
+      "replay_secret": {
+       "code": "idempotency.replay_secret",
+       "status": 409,
+       "title": "The result of this request is a secret and is not stored",
+       "type": "urn:hostry:problem:idempotency.replay_secret"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "listActivationCodes",
+   "method": "GET",
+   "path": "/v1/activation-codes",
+   "permission": "device.activation_code.create",
+   "world": "activation-code-pending",
+   "security": [],
+   "responses": [
+    {
+     "status": 200,
+     "content_type": "application/json",
+     "examples": {
+      "default": {
+       "items": [
+        {
+         "created_at": "2026-11-24T13:05:11.120Z",
+         "created_by": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a64",
+         "expires_at": "2026-11-24T13:10:11.120Z",
+         "id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a75",
+         "kind": "pos",
+         "outlet_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a61",
+         "state": "pending"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "status": 401,
+     "content_type": "application/problem+json",
+     "examples": {
+      "default": {
+       "code": "auth.invalid_token",
+       "status": 401,
+       "title": "Authentication required",
+       "type": "urn:hostry:problem:auth.invalid_token"
+      }
+     }
+    },
+    {
+     "status": 403,
+     "content_type": "application/problem+json",
+     "examples": {
+      "approval": {
+       "code": "approval_required",
+       "status": 403,
+       "title": "Approval required",
+       "type": "urn:hostry:problem:approval_required"
+      }
+     }
+    }
+   ]
+  },
+  {
    "id": "listApprovalRequests",
    "method": "GET",
    "path": "/v1/approval-requests",
@@ -3170,9 +3837,9 @@
          "created_at": "2026-11-24T13:05:11.120Z",
          "expires_at": "2026-11-24T13:10:11.120Z",
          "id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a70",
-         "method": "POST",
          "operation_id": "createMember",
-         "path": "/v1/members",
+         "request_method": "POST",
+         "request_path": "/v1/members",
          "state": "pending",
          "subject": "Add member Latha (Cashier at Main Restaurant)",
          "target_hash": "sha256:6341349b74963991d1421fcadac42a1656c6d7028c4cc9c47c891d1aac460c1e"
@@ -3770,6 +4437,16 @@
          "support_viewable": false
         },
         {
+         "description_key": "perm.device.recover",
+         "key": "device.recover",
+         "owner_grant": true,
+         "sensitive": false,
+         "service": "identity",
+         "strong_only": true,
+         "support_actable": false,
+         "support_viewable": false
+        },
+        {
          "description_key": "perm.device.revoke",
          "key": "device.revoke",
          "owner_grant": true,
@@ -3911,6 +4588,7 @@
         {
          "id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a77",
          "organisation_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a60",
+         "reason": "revoked",
          "revoked_at": "2026-11-24T13:15:11.120Z",
          "subject_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5e",
          "subject_type": "device"
@@ -3983,6 +4661,7 @@
           "device.read",
           "device.register",
           "device.activation_code.create",
+          "device.recover",
           "device.revoke",
           "member.read",
           "member.manage",
@@ -4410,6 +5089,25 @@
        "type": "urn:hostry:problem:idempotency.in_progress"
       }
      }
+    },
+    {
+     "status": 422,
+     "content_type": "application/problem+json",
+     "examples": {
+      "default": {
+       "code": "validation",
+       "errors": [
+        {
+         "code": "required",
+         "field": "name",
+         "message": "must not be empty"
+        }
+       ],
+       "status": 422,
+       "title": "Validation failed",
+       "type": "urn:hostry:problem:validation"
+      }
+     }
     }
    ]
   },
@@ -4583,6 +5281,21 @@
        "status": 429,
        "title": "Too many requests",
        "type": "urn:hostry:problem:rate_limited"
+      }
+     },
+     "headers": [
+      "Retry-After"
+     ]
+    },
+    {
+     "status": 503,
+     "content_type": "application/problem+json",
+     "examples": {
+      "default": {
+       "code": "tenancy.unavailable",
+       "status": 503,
+       "title": "Tenancy unavailable",
+       "type": "urn:hostry:problem:tenancy.unavailable"
       }
      },
      "headers": [
@@ -5012,6 +5725,79 @@
        "status": 404,
        "title": "Not found",
        "type": "urn:hostry:problem:not_found"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "revokeActivationCode",
+   "method": "DELETE",
+   "path": "/v1/activation-codes/{activation_code_id}",
+   "permission": "device.activation_code.create",
+   "world": "activation-code-pending",
+   "security": [],
+   "responses": [
+    {
+     "status": 200,
+     "content_type": "application/json",
+     "examples": {
+      "default": {
+       "created_at": "2026-11-24T13:05:11.120Z",
+       "created_by": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a64",
+       "expires_at": "2026-11-24T13:10:11.120Z",
+       "id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a75",
+       "kind": "pos",
+       "outlet_id": "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a61",
+       "state": "revoked"
+      }
+     }
+    },
+    {
+     "status": 401,
+     "content_type": "application/problem+json",
+     "examples": {
+      "default": {
+       "code": "auth.invalid_token",
+       "status": 401,
+       "title": "Authentication required",
+       "type": "urn:hostry:problem:auth.invalid_token"
+      }
+     }
+    },
+    {
+     "status": 403,
+     "content_type": "application/problem+json",
+     "examples": {
+      "approval": {
+       "code": "approval_required",
+       "status": 403,
+       "title": "Approval required",
+       "type": "urn:hostry:problem:approval_required"
+      }
+     }
+    },
+    {
+     "status": 404,
+     "content_type": "application/problem+json",
+     "examples": {
+      "default": {
+       "code": "not_found",
+       "status": 404,
+       "title": "Not found",
+       "type": "urn:hostry:problem:not_found"
+      }
+     }
+    },
+    {
+     "status": 409,
+     "content_type": "application/problem+json",
+     "examples": {
+      "default": {
+       "code": "idempotency.in_progress",
+       "status": 409,
+       "title": "Conflict",
+       "type": "urn:hostry:problem:idempotency.in_progress"
       }
      }
     }
